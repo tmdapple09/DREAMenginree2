@@ -1,9 +1,9 @@
 {
-  "count": 121962,
+  "count": 122462,
   "first": 0.0,
-  "last": 89480.702152,
+  "last": 89808.7816,
   "min_gamma": 0.0,
-  "max_gamma": 89480.702152,
+  "max_gamma": 89808.7816,
   "mean_spacing_recent_30": 0.0,
   "std_spacing_recent_30": 0.0,
   "largest_gap_recent_30": 0.0,
@@ -15,6 +15,6 @@
   "_meta": {
     "role": "extractor",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-11-28T00:55:51Z"
+    "generated_at": "2026-11-28T14:49:05Z"
   }
 }
