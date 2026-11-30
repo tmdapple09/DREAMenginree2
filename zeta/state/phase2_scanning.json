@@ -3,56 +3,83 @@
     {
       "index_range": [
         0,
+        0
+      ],
+      "spacings": [
+        0.0
+      ],
+      "why_notable": "The first spacing is 0.0, which is unusual as it suggests no gap between the first two points."
+    },
+    {
+      "index_range": [
+        1,
+        13
+      ],
+      "spacings": [
+        0.501761,
+        0.69602,
+        0.923055,
+        1.100162,
+        1.259093,
+        0.49251,
+        0.539538,
+        0.862384,
+        0.400055,
+        0.230367,
+        0.745318,
+        0.890298,
+        0.9
+      ],
+      "why_notable": "This cluster has a mix of larger and smaller spacings, with no clear pattern."
+    },
+    {
+      "index_range": [
+        14,
         29
       ],
       "spacings": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0.689978,
+        0.2773,
+        0.3312,
+        0.809029,
+        1.002753,
+        0.74922,
+        0.34362,
+        0.3398,
+        1.589671,
+        0.399931,
+        0.440579,
+        0.3999,
+        0.768,
+        0.529593,
+        0.4499,
+        1.399996,
+        0.5,
+        0.739999,
+        0.74,
+        0.28,
+        0.999999,
+        0.4
       ],
-      "why_notable": "All spacings are zero, indicating no variation or change in the data over the recent 30 entries."
+      "why_notable": "This cluster includes a large gap of 1.589671 and a very small gap of 0.230367, indicating variability."
     }
   ],
   "large_gaps": [
     {
-      "index": 0,
-      "gap": 0.0,
+      "index": 22,
+      "gap": 1.589671,
       "relative_to_mean": 0.0
     }
   ],
   "periodicity_observed": false,
   "anomalies": [
-    "All spacings are zero, which is unusual and may indicate a lack of data variation or an issue with data collection."
+    "The first spacing of 0.0 is unusual and may indicate an anomaly or data collection issue.",
+    "The large gap of 1.589671 at index 22 is significantly larger than the others and stands out."
   ],
-  "notes": "The recent 30 spacings are all zero, suggesting a consistent or static pattern in the data. This could be due to a lack of variation in the underlying process or an error in data recording. Further investigation is needed to understand the cause of this pattern.",
+  "notes": "The spacings_recent_30 data shows a mix of small and large gaps with no clear periodic pattern. The first spacing being 0.0 is particularly notable, as it suggests no gap between the first two points. Additionally, the large gap of 1.589671 at index 22 is a significant anomaly in the dataset.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-11-30T04:58:46Z"
+    "generated_at": "2026-11-30T17:53:35Z"
   }
 }
