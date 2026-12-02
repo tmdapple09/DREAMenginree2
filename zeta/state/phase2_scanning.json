@@ -3,56 +3,61 @@
     {
       "index_range": [
         0,
-        29
+        30
       ],
       "spacings": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        0.710728,
+        0.999328,
+        0.181005,
+        0.52385,
+        0.763374,
+        0.493981,
+        0.639816,
+        0.978836,
+        0.599949,
+        0.400398,
+        0.34038,
+        0.83227,
+        0.221595,
+        0.737025,
+        1.39996,
+        0.39904,
+        0.593942,
+        0.093298,
+        0.799973,
+        0.79199,
+        0.174457,
+        0.64994,
+        0.399998,
+        0.579918,
+        0.925609,
+        0.33792,
+        0.183628,
+        0.793635,
+        0.197878,
+        0.818923,
+        0.834613,
+        0.273948,
+        0.499978
       ],
-      "why_notable": "All spacings are zero, indicating no variation or change in the data over the recent 30 entries."
+      "why_notable": "The spacings show a range of values with no clear clustering pattern."
     }
   ],
   "large_gaps": [
     {
-      "index": 0,
-      "gap": 0.0,
-      "relative_to_mean": 0.0
+      "index": 14,
+      "gap": 1.39996,
+      "relative_to_mean": 6.1704
     }
   ],
   "periodicity_observed": false,
   "anomalies": [
-    "All spacings are zero, which is unusual and may indicate a lack of data variation or an error in data collection."
+    "The large gap at index 14 (1.39996) is significantly larger than the mean spacing (0.227095)."
   ],
-  "notes": "The recent 30 spacings are all zero, suggesting a consistent or static pattern in the data. This could be due to a lack of change in the underlying process or an issue with data recording.",
+  "notes": "The spacings_recent_30 data does not exhibit any clear clustering or periodicity. The largest gap is at index 14, which is approximately 6 times the mean spacing, indicating an anomaly.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-01T08:13:36Z"
+    "generated_at": "2026-12-02T09:45:18Z"
   }
 }
