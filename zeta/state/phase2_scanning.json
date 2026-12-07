@@ -3,82 +3,61 @@
     {
       "index_range": [
         0,
-        10
-      ],
-      "spacings": [
-        0.40176,
-        0.330984,
-        0.472774,
-        0.353684,
-        0.410191,
-        0.509807,
-        0.66392,
-        0.49455,
-        0.679394,
-        0.72
-      ],
-      "why_notable": "This cluster has spacings that are relatively close to the mean spacing of 0.567096, with a standard deviation of 0.707107."
-    },
-    {
-      "index_range": [
-        11,
-        20
-      ],
-      "spacings": [
-        0.50905,
-        0.238651,
-        0.335248,
-        0.585236,
-        0.585199,
-        0.443325,
-        0.673677,
-        0.626233,
-        0.225593,
-        0.125781
-      ],
-      "why_notable": "This cluster includes a significant drop in spacing values, with the smallest gap being 0.125781, which is notably smaller than the mean spacing."
-    },
-    {
-      "index_range": [
-        21,
         30
       ],
       "spacings": [
-        0.57,
-        0.913952,
-        0.557897,
-        0.365729,
-        0.39694,
-        0.800457,
-        0.479478,
-        0.752483,
-        0.456576,
-        0.845464
+        0.58512,
+        0.680421,
+        0.579491,
+        0.579908,
+        0.900038,
+        0.357994,
+        0.88533,
+        0.989361,
+        0.38029,
+        0.69822,
+        0.319517,
+        0.355517,
+        0.333803,
+        1.31381,
+        0.799581,
+        0.390391,
+        0.678435,
+        0.591958,
+        0.620654,
+        0.919316,
+        0.366781,
+        0.599956,
+        0.86428,
+        0.415459,
+        0.877783,
+        0.317626,
+        0.73794,
+        0.284677,
+        0.916386,
+        0.309813,
+        0.838937,
+        0.49523,
+        0.709177
       ],
-      "why_notable": "This cluster has a larger range of spacings, with the largest gap being 0.913952, which is significantly larger than the mean spacing."
+      "why_notable": "The spacings show a range of values with no clear clustering pattern."
     }
   ],
   "large_gaps": [
     {
-      "index": 21,
-      "gap": 0.913952,
-      "relative_to_mean": 1.6123
-    },
-    {
-      "index": 29,
-      "gap": 0.845464,
-      "relative_to_mean": 1.4899
+      "index": 13,
+      "gap": 1.31381,
+      "relative_to_mean": 0.0
     }
   ],
   "periodicity_observed": false,
   "anomalies": [
-    "The spacing at index 11 (0.238651) is significantly smaller than the mean spacing, indicating a potential anomaly.",
-    "The spacing at index 21 (0.913952) is significantly larger than the mean spacing, indicating a potential anomaly."
+    "The large gap at index 13 (1.31381) is significantly larger than the other spacings."
   ],
-  "notes": "The spacings_recent_30 data shows a mix of relatively consistent spacing values and some notable variations. The largest gaps are observed at indices 21 and 29, which are significantly larger than the mean spacing. There is no clear periodicity observed in the data.",
+  "notes": "The spacings_recent_30 data does not exhibit any clear clustering or periodicity. The majority of the spacings are relatively small, with a notable large gap at index 13. This large gap could be an anomaly or a significant event in the data.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-06T23:56:48Z"
+    "generated_at": "2026-12-07T05:09:39Z"
   }
 }
