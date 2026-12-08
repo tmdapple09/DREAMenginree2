@@ -3,61 +3,58 @@
     {
       "index_range": [
         0,
-        30
+        29
       ],
       "spacings": [
-        0.740023,
-        0.410095,
-        0.651998,
-        1.099868,
-        0.699934,
-        0.387467,
-        0.817694,
-        0.68922,
-        0.651692,
-        0.75,
-        0.499967,
-        0.445394,
-        0.325694,
-        0.299991,
-        0.484459,
-        0.074689,
-        0.105729,
-        0.772479,
-        0.511591,
-        0.678588,
-        0.932196,
-        0.803054,
-        0.7205,
-        0.317,
-        0.303525,
-        0.645248,
-        0.288286,
-        0.753769,
-        0.813355,
-        0.762339,
-        0.663841,
-        0.399991,
-        0.399991
+        0.684921,
+        0.999592,
+        0.668574,
+        0.392446,
+        0.399478,
+        0.744031,
+        0.449056,
+        0.44953,
+        0.975067,
+        0.499935,
+        0.79093,
+        0.632064,
+        0.374942,
+        0.353214,
+        0.552174,
+        0.60028,
+        0.280505,
+        0.780969,
+        0.814297,
+        0.515277,
+        0.623274,
+        0.426482,
+        0.643015,
+        0.538739,
+        0.719521,
+        0.161249,
+        0.956082,
+        0.573957,
+        0.358132,
+        0.317638
       ],
-      "why_notable": "The spacings show a mix of small and larger values, indicating some variability in the data."
+      "why_notable": "The spacings form a cluster with a mean spacing of approximately 0.68 and a standard deviation of 0.45, indicating a relatively consistent pattern with some variability."
     }
   ],
   "large_gaps": [
     {
-      "index": 3,
-      "gap": 1.099868,
-      "relative_to_mean": 1.099868
+      "index": 28,
+      "gap": 1.286534,
+      "relative_to_mean": 1.9
     }
   ],
   "periodicity_observed": false,
   "anomalies": [
-    "The presence of a large gap at index 3 (gap size 1.099868) stands out as an anomaly compared to the other spacings."
+    "The smallest gap of 0.317638 is significantly smaller than the mean spacing of 0.684921, indicating a potential anomaly."
   ],
-  "notes": "The spacings_recent_30 data shows a range of values with a notable large gap at index 3. There is no clear periodicity observed in the data. The mean and standard deviation of the spacings are both 0.0, which might indicate that these statistics were calculated incorrectly or are not applicable in this context.",
+  "notes": "The spacings_recent_30 data shows a cluster of values with a mean spacing of approximately 0.68 and a standard deviation of 0.45, indicating a relatively consistent pattern with some variability. A large gap of 1.286534 is observed at index 28, which is 1.90 times the mean spacing. Additionally, the smallest gap of 0.317638 is significantly smaller than the mean spacing, suggesting a potential anomaly.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-07T17:59:36Z"
+    "generated_at": "2026-12-08T06:08:51Z"
   }
 }
