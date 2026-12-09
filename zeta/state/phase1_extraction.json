@@ -1,15 +1,14 @@
 {
-  "count": 132962,
+  "count": 133462,
   "first": 0.0,
-  "last": 96677.861045,
+  "last": 97003.69871,
   "min_gamma": 0.0,
-  "max_gamma": 96677.861045,
+  "max_gamma": 97003.69871,
   "mean_spacing_recent_30": 0.0,
   "std_spacing_recent_30": 0.0,
   "largest_gap_recent_30": 0.0,
   "smallest_gap_recent_30": 0.0,
   "spacings_recent_30": [
-    0.0,
     0.0,
     0.0,
     0.0,
@@ -46,6 +45,6 @@
   "_meta": {
     "role": "extractor",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-08T17:25:19Z"
+    "generated_at": "2026-12-09T03:04:40Z"
   }
 }
