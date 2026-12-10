@@ -1,0 +1,255 @@
+name: Lambda Calculus
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Next.js project directory (relative to repository root)"
+        required: false
+        default: "."
+        type: string
+      source_roots:
+        description: "Additional application directories or files, comma separated"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated TypeScript parser
+        run: npm install --prefix "$RUNNER_TEMP/lambda-parser" --no-audit --no-fund --ignore-scripts typescript@5.8.3
+      - name: Convert application code
+        env:
+          PROJECT_DIR: ${{ inputs.project }}
+          SOURCE_ROOTS: ${{ inputs.source_roots }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lambda-compiler"
+          export NODE_PATH="$RUNNER_TEMP/lambda-parser/node_modules"
+          cat > "$RUNNER_TEMP/lambda-compiler/parse.cjs" <<'END_JS_PARSER'
+          const ts = require('typescript');
+          const fs = require('fs');
+          const path = require('path');
+          const input = JSON.parse(fs.readFileSync(0,'utf8'));
+          const root = input.root;
+          const tracked = new Set(input.files);
+          const seen = new Set();
+          const queue = [...input.seeds];
+          const options = { allowJs:true, jsx:ts.JsxEmit.Preserve, moduleResolution:ts.ModuleResolutionKind.Bundler, module:ts.ModuleKind.ESNext, baseUrl:root };
+          const cfg = ts.findConfigFile(root,ts.sys.fileExists,'tsconfig.json') || ts.findConfigFile(root,ts.sys.fileExists,'jsconfig.json');
+          if (cfg) {
+            const config = ts.readConfigFile(cfg,ts.sys.readFile);
+            if (!config.error) Object.assign(options, ts.parseJsonConfigFileContent(config.config,ts.sys,path.dirname(cfg)).options);
+          }
+          const host = ts.sys;
+          const rel = f => path.relative(root,f).split(path.sep).join('/');
+          function tree(n,sf) {
+            const children = n.getChildren(sf).filter(c=>!ts.isJSDoc(c) && !ts.SyntaxKind[c.kind].startsWith('JSDoc'));
+            return [String(n.kind),children.length?'':n.getText(sf),children.map(c=>tree(c,sf))];
+          }
+          function boolExpr(n, env) {
+            if (ts.isParenthesizedExpression(n)) return boolExpr(n.expression,env);
+            if (n.kind===ts.SyntaxKind.TrueKeyword) return ['true'];
+            if (n.kind===ts.SyntaxKind.FalseKeyword) return ['false'];
+            if (ts.isIdentifier(n) && env.has(n.text)) return ['var',env.get(n.text)];
+            if (ts.isPrefixUnaryExpression(n) && n.operator===ts.SyntaxKind.ExclamationToken) return ['not',boolExpr(n.operand,env)];
+            if (ts.isConditionalExpression(n)) return ['if',boolExpr(n.condition,env),boolExpr(n.whenTrue,env),boolExpr(n.whenFalse,env)];
+            if (ts.isBinaryExpression(n)) {
+              const ops = new Map([[ts.SyntaxKind.AmpersandAmpersandToken,'and'],[ts.SyntaxKind.BarBarToken,'or'],[ts.SyntaxKind.EqualsEqualsEqualsToken,'eq'],[ts.SyntaxKind.ExclamationEqualsEqualsToken,'ne']]);
+              if (ops.has(n.operatorToken.kind)) return [ops.get(n.operatorToken.kind),boolExpr(n.left,env),boolExpr(n.right,env)];
+            }
+            throw Error('unsupported expression: '+ts.SyntaxKind[n.kind]);
+          }
+          function candidate(fn) {
+            if (!fn.body || fn.asteriskToken || (fn.modifiers||[]).some(m=>m.kind===ts.SyntaxKind.AsyncKeyword)) throw Error('non-pure function form');
+            const env=new Map(); let idx=0; const params=[];
+            for (const p of fn.parameters) {
+              if (!ts.isIdentifier(p.name)||p.type?.kind!==ts.SyntaxKind.BooleanKeyword||p.initializer||p.dotDotDotToken||p.questionToken) throw Error('requires explicit boolean parameters');
+              const id='v'+idx++; env.set(p.name.text,id); params.push(id);
+            }
+            function body(stmts,scope) {
+              if (!stmts.length) throw Error('missing return');
+              const [s,...rest]=stmts;
+              if (ts.isReturnStatement(s)&&s.expression) return boolExpr(s.expression,scope);
+              if (ts.isVariableStatement(s) && (s.declarationList.flags & ts.NodeFlags.Const)) {
+                const next=new Map(scope), bindings=[];
+                for (const d of s.declarationList.declarations) {
+                  if (!ts.isIdentifier(d.name)||!d.initializer||next.has(d.name.text)) throw Error('unsupported binding');
+                  const val=boolExpr(d.initializer,next), id='v'+idx++; next.set(d.name.text,id); bindings.push([id,val]);
+                }
+                return bindings.reduceRight((b,[id,val])=>['let',id,val,b],body(rest,next));
+              }
+              if (ts.isIfStatement(s)) {
+                const branch = n=> ts.isBlock(n)?body([...n.statements],new Map(scope)):body([n],new Map(scope));
+                return ['if',boolExpr(s.expression,scope),branch(s.thenStatement),s.elseStatement?branch(s.elseStatement):body(rest,scope)];
+              }
+              throw Error('unsupported statement: '+ts.SyntaxKind[s.kind]);
+            }
+            return ['fn',params,ts.isBlock(fn.body)?body([...fn.body.statements],env):boolExpr(fn.body,env)];
+          }
+          function collectFunctions(sf) {
+            const out=[];
+            function add(name,fn) { try { out.push({name,ir:candidate(fn)}); } catch(e) { out.push({name,reason:e.message}); } }
+            for (const s of sf.statements) {
+              if(ts.isFunctionDeclaration(s)&&s.body) add(s.name?.text||'default',s);
+              if(ts.isVariableStatement(s)) for(const d of s.declarationList.declarations) if(ts.isIdentifier(d.name)&&d.initializer&&(ts.isArrowFunction(d.initializer)||ts.isFunctionExpression(d.initializer))) add(d.name.text,d.initializer);
+              if(ts.isExportAssignment(s)&&(ts.isArrowFunction(s.expression)||ts.isFunctionExpression(s.expression))) add('default',s.expression);
+            }
+            return out;
+          }
+          while(queue.length) {
+            const f=queue.shift(); if(seen.has(f)||!tracked.has(f)) continue; seen.add(f);
+            try {
+              const abs=path.join(root,f), code=fs.readFileSync(abs,'utf8');
+              const sf=ts.createSourceFile(abs,code,ts.ScriptTarget.Latest,true);
+              if(sf.parseDiagnostics.length) throw Error(sf.parseDiagnostics.map(d=>`${d.start}: ${ts.flattenDiagnosticMessageText(d.messageText,' ')}`).join('; '));
+              const imports=[];
+              const specs=new Set();
+              function walk(n) {
+                if((ts.isImportDeclaration(n)||ts.isExportDeclaration(n)) && n.moduleSpecifier && ts.isStringLiteralLike(n.moduleSpecifier)) specs.add(n.moduleSpecifier.text);
+                if(ts.isImportEqualsDeclaration(n)&&ts.isExternalModuleReference(n.moduleReference)&&n.moduleReference.expression&&ts.isStringLiteralLike(n.moduleReference.expression)) specs.add(n.moduleReference.expression.text);
+                if(ts.isCallExpression(n)&&n.arguments.length&&ts.isStringLiteralLike(n.arguments[0])&&(n.expression.kind===ts.SyntaxKind.ImportKeyword||(ts.isIdentifier(n.expression)&&n.expression.text==='require'))) specs.add(n.arguments[0].text);
+                ts.forEachChild(n,walk);
+              } walk(sf);
+              for(const spec of specs) {
+                const r=ts.resolveModuleName(spec,abs,options,host).resolvedModule;
+                let p=r&&rel(r.resolvedFileName);
+                if(!p||!tracked.has(p)) {
+                  // Resolution fallback for extensionless relative imports and common @/ alias.
+                  const base=spec.startsWith('.')?path.resolve(path.dirname(abs),spec):spec.startsWith('@/')?path.join(root,'src',spec.slice(2)):null;
+                  if(base) p=['', '.ts','.tsx','.js','.jsx','.mts','.cts','.mjs','.cjs','/index.ts','/index.tsx','/index.js','/index.jsx'].map(x=>rel(base+x)).find(x=>tracked.has(x));
+                  if(!p||!tracked.has(p)) if(spec.startsWith('@/')) p=['','.ts','.tsx','.js','.jsx','/index.ts','/index.tsx','/index.js','/index.jsx'].map(x=>rel(path.join(root,spec.slice(2))+x)).find(x=>tracked.has(x));
+                }
+                if(p&&tracked.has(p)) {queue.push(p);imports.push({specifier:spec,local:p});}
+                else imports.push({specifier:spec,local:null});
+              }
+              process.stdout.write(JSON.stringify({file:f,tree:tree(sf,sf),imports,functions:collectFunctions(sf)})+'\n');
+            } catch(e) { process.stdout.write(JSON.stringify({file:f,error:String(e.message)})+'\n'); }
+          }
+          END_JS_PARSER
+          cat > "$RUNNER_TEMP/lambda-compiler/lambda_compile.py" <<'END_PYTHON_COMPILER'
+          #!/usr/bin/env python3
+          """Next.js application-only lambda-calculus exporter. No app code is executed."""
+          import argparse, json, os, re, subprocess, sys
+          from pathlib import Path, PurePosixPath
+
+          EXT={'.js','.jsx','.ts','.tsx','.mjs','.cjs','.mts','.cts'}
+          ROOTS={'app','pages','src','components','lib','hooks','utils','utilities','services','server','client','features','contexts','providers','store','stores','state','actions','api','layouts','views','models','domain','modules','shared','ui','types','schemas','auth','db','data','middleware','repositories','reducers','helpers','constants','config','i18n','locales'}
+          BLOCK={'node_modules','.git','.github','.next','.turbo','.vercel','.output','dist','build','out','coverage','public','assets','static','media','images','videos','audio','fonts','__tests__','__mocks__','__snapshots__','tests','test','e2e','fixtures','scripts','tools','tooling','docs','documentation','examples','storybook','.storybook','vendor','generated','migrations'}
+          ROOT_FILES={'middleware','proxy','instrumentation','instrumentation-client','mdx-components','auth'}
+
+          def eligible(p):
+              parts=PurePosixPath(p).parts; name=parts[-1].lower(); dirs=[x.lower() for x in parts[:-1]]
+              if PurePosixPath(p).suffix.lower() not in EXT or name.endswith(('.d.ts','.d.mts','.d.cts')): return False
+              # A route such as app/docs/page.tsx is application code, not documentation.
+              route=bool(dirs and (dirs[0] in ('app','pages') or dirs[:2] in (['src','app'],['src','pages'])))
+              if any(x in BLOCK and not (route and x in {'docs','documentation','examples','api','static','media','images','videos','audio','fonts','public'}) for x in dirs): return False
+              if any(x.startswith('.') for x in dirs): return False
+              if re.search(r'(^|[.\-_])(test|spec|stories|story)([.\-_]|$)',name): return False
+              if name=='next-env.ts': return False
+              if len(parts)==1 and re.search(r'\.config\.',name): return False
+              if re.match(r'^(eslint|prettier|postcss|tailwind|webpack|vite|vitest|jest|playwright|babel|next|tsup|rollup)\.',name): return False
+              return True
+
+          def seed(p,roots):
+              parts=PurePosixPath(p).parts
+              if len(parts)==1 and PurePosixPath(p).stem in ROOT_FILES: return True
+              return any(p==r or p.startswith(r.rstrip('/')+'/') for r in roots)
+
+          def apps(xs): return '('+' '.join(xs)+')' if len(xs)>1 else xs[0]
+          def lam(v,b): return '(Î»'+v+'.'+b+')'
+          def let(v,val,b): return apps([lam(v,b),val])
+          def seq(items):
+              # Scott list: nil = Î»n.Î»c.n, cons = Î»h.Î»t.Î»n.Î»c.c h t
+              return ''.join('(C '+x+' ' for x in items)+'N'+')'*len(items)
+          def string(s): return seq(['d'+x for x in s.encode('utf-8','surrogatepass').hex()])
+          def encode(t): return apps(['T',string(t[0]),string(t[1]),seq([encode(c) for c in t[2]])])
+          def numeral(n): return lam('f',lam('x','(f '*n+'x'+')'*n))
+          def close_tree(t):
+              term=encode(t)
+              for i in reversed(range(16)): term=let('d'+format(i,'x'),numeral(i),term)
+              for name,val in [('T','(Î»k.Î»v.Î»s.Î»z.(z k v s))'),('C','(Î»h.Î»t.Î»n.Î»c.(c h t))'),('N','(Î»n.Î»c.n)')]: term=let(name,val,term)
+              return term+'\n'
+          T='(Î»t.Î»f.t)'; F='(Î»t.Î»f.f)'
+          def compile_bool(ir):
+              op,*a=ir
+              if op=='true': return T
+              if op=='false': return F
+              if op=='var': return a[0]
+              if op=='fn':
+                  params,body=a; out=compile_bool(body)
+                  for p in reversed(params): out=lam(p,out)
+                  return out
+              if op=='let': return let(a[0],compile_bool(a[1]),compile_bool(a[2]))
+              b=[compile_bool(x) for x in a]
+              if op=='not': return apps([b[0],F,T])
+              if op=='if': return apps(b)
+              if op=='and': return apps([b[0],b[1],F])
+              if op=='or': return apps([b[0],T,b[1]])
+              if op=='eq': return apps([b[0],b[1],apps([b[1],F,T])])
+              if op=='ne': return apps([b[0],apps([b[1],F,T]),b[1]])
+              raise ValueError(op)
+
+          def main():
+              ap=argparse.ArgumentParser(); ap.add_argument('--project',default='.'); ap.add_argument('--roots',default=''); ap.add_argument('--output',required=True); ap.add_argument('--require-semantic',action='store_true'); args=ap.parse_args()
+              repo=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip()).resolve(); root=(repo/args.project).resolve()
+              if not root.is_relative_to(repo) or not root.is_dir(): raise SystemExit('Invalid project directory')
+              out=Path(args.output).resolve(); out.mkdir(parents=True,exist_ok=True)
+              raw=subprocess.check_output(['git','-C',str(root),'ls-files','-z','--','.']).decode('utf-8','surrogateescape').split('\0')
+              candidates=sorted(p for p in set(raw) if p and eligible(p) and (root/p).is_file() and not (root/p).is_symlink() and (root/p).resolve().is_relative_to(root))
+              roots=sorted(ROOTS|{x.strip().strip('/') for x in args.roots.split(',') if x.strip()})
+              seeds=[p for p in candidates if seed(p,roots)]
+              if not seeds: raise SystemExit('No application source found. Set project / roots inputs.')
+              payload=json.dumps(dict(root=str(root),files=candidates,seeds=seeds))
+              parser=Path(__file__).with_name('parse.cjs')
+              proc=subprocess.Popen(['node',str(parser)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf-8')
+              proc.stdin.write(payload); proc.stdin.close()
+              report={'format':'pure-lambda-syntax-tree-v1','typescript_version':'5.8.3','project':args.project,'files':[],'not_selected':[],'excluded_count':len([p for p in raw if p])-len(candidates),'semantic_translation_complete':False}
+              seen=set(); errors=0; compiled=0
+              for line in proc.stdout:
+                  r=json.loads(line); p=r['file']; seen.add(p); item={'source':p}
+                  if 'error' in r: item['parse_error']=r['error']; errors+=1
+                  else:
+                      dst=out/'syntax'/ (p+'.lambda'); dst.parent.mkdir(parents=True,exist_ok=True); dst.write_text(close_tree(r['tree']),encoding='utf-8')
+                      item['syntax']=str(dst.relative_to(out)); item['imports']=r['imports']; item['functions']=[]
+                      for i,fn in enumerate(r['functions']):
+                          rec={'name':fn['name']}
+                          if 'ir' in fn:
+                              target=out/'semantic'/(p+'.functions')/(str(i)+'.lambda'); target.parent.mkdir(parents=True,exist_ok=True); target.write_text(compile_bool(fn['ir'])+'\n',encoding='utf-8'); rec['term']=str(target.relative_to(out)); rec['domain']='boolean parameters and result only'; compiled+=1
+                          else: rec['unsupported']=fn['reason']
+                          item['functions'].append(rec)
+                  report['files'].append(item)
+              if proc.wait()!=0: errors+=1; report['parser_failed']=True
+              report['not_selected']=sorted(set(candidates)-seen); report['syntax_files']=len(seen)-sum('parse_error' in x for x in report['files']); report['semantic_functions']=compiled; report['parse_errors']=errors
+              (out/'conversion-report.json').write_text(json.dumps(report,indent=2,ensure_ascii=True)+'\n',encoding='utf-8')
+              print(f"Application syntax terms: {report['syntax_files']}; semantic boolean functions: {compiled}; parse errors: {errors}; unselected candidate files: {len(report['not_selected'])}")
+              if errors or args.require_semantic: return 1
+              return 0
+          if __name__=='__main__':
+              sys.setrecursionlimit(10000); raise SystemExit(main())
+          END_PYTHON_COMPILER
+          python "$RUNNER_TEMP/lambda-compiler/lambda_compile.py" \
+            --project "$PROJECT_DIR" --roots "$SOURCE_ROOTS" \
+            --output "$RUNNER_TEMP/nextjs-lambda-output"
+      - name: Upload application lambda terms and conversion report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-application-lambda-calculus
+          path: ${{ runner.temp }}/nextjs-lambda-output
+          if-no-files-found: warn
