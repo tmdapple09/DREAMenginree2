@@ -1,0 +1,375 @@
+name: DREAMengin application lambda translation
+on:
+  workflow_dispatch:
+    inputs:
+      output_format:
+        description: Individual translated file format
+        required: true
+        type: choice
+        default: txt
+        options: [txt, csv]
+permissions:
+  contents: read
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      DREAM_WORK: ${{ runner.temp }}/dream-lambda
+      OUTPUT_FORMAT: ${{ inputs.output_format }}
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          check-latest: true
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Install locked application dependencies and WebAssembly decoder
+        shell: bash
+        run: |
+          set -euo pipefail
+          manager=$(node -p "require('./package.json').packageManager")
+          [[ "$manager" =~ ^pnpm@[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm install -g "$manager" --no-audit --no-fund
+          pnpm install --frozen-lockfile
+          sudo apt-get update
+          sudo apt-get install -y wabt
+      - name: Create Python translation pipeline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$DREAM_WORK/tools" "$DREAM_WORK/export"
+          cat > "$DREAM_WORK/tools/frontend.cjs" <<'DREAM_FRONTEND_CJS_EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const ts = require(require.resolve('typescript',{paths:[process.cwd()]}));
+          const readline = require('node:readline');
+          // Named syntax kinds avoid TypeScript enum aliases (FirstStatement, etc.).
+          const names = new Map(Object.keys(ts.SyntaxKind).filter(k=>!/^\d|^(First|Last|Count)/.test(k)).map(k=>[ts.SyntaxKind[k],k]));
+          const kind = n=>names.get(n.kind)||ts.SyntaxKind[n.kind];
+          // Project named syntax fields, not source strings. Retain AssemblyScript types.
+          const fields = `statements declarationList declarations name initializer parameters body expression arguments left right operand condition whenTrue whenFalse thenStatement elseStatement statement incrementor label caseBlock clauses tryBlock catchClause finallyBlock block variableDeclaration elements properties argumentExpression modifiers template head templateSpans literal tag type typeArguments typeParameters members heritageClauses types moduleSpecifier importClause namedBindings importSpecifier exportClause attributes assertClause propertyName openingElement closingElement children tagName openingFragment closingFragment objectAssignmentInitializer questionToken dotDotDotToken questionDotToken asteriskToken exclamationToken constraint default qualifier argument indexType objectType checkType extendsType trueType falseType elementType literalType typeName exprName types clause token argumentExpression awaitModifier importAttributes`.split(' ');
+          function project(n,sf){
+           const k=kind(n), o={k};
+           if(typeof n.text==='string')o.text=n.text;
+           if(k==='RegularExpressionLiteral'||k==='NumericLiteral'||k==='BigIntLiteral')o.text=n.getText(sf);
+           if(n.operator!==undefined)o.op=ts.tokenToString(n.operator)||kind({kind:n.operator});
+           if(n.operatorToken)o.op=ts.tokenToString(n.operatorToken.kind)||kind(n.operatorToken);
+           if(ts.isVariableDeclarationList(n))o.decl=(n.flags&ts.NodeFlags.Const)?'const':(n.flags&ts.NodeFlags.Let)?'let':'var';
+           if(k==='HeritageClause')o.op=ts.tokenToString(n.token)||String(n.token);
+           if(k==='MetaProperty')o.op=ts.tokenToString(n.keywordToken)||String(n.keywordToken);
+           if(n.isTypeOnly!==undefined)o.typeOnly=n.isTypeOnly;
+           if(n.isExportEquals!==undefined)o.exportEquals=n.isExportEquals;
+           for(const f of new Set(fields)){
+             const v=n[f]; if(Array.isArray(v))o[f]=v.filter(x=>x&&typeof x.kind==='number').map(x=>project(x,sf));
+             else if(v&&typeof v==='object'&&typeof v.kind==='number')o[f]=project(v,sf);
+           }
+           // Preserve any child that is not in the named field projection, for explicit diagnostics.
+           const covered=new Set();for(const f of new Set(fields)){const v=n[f];if(Array.isArray(v))v.forEach(x=>covered.add(x));else if(v&&typeof v==='object')covered.add(v);}
+           const extra=[];ts.forEachChild(n,c=>{if(!covered.has(c)&&c!==n.operatorToken&&c.kind!==ts.SyntaxKind.EndOfFileToken)extra.push(project(c,sf));});if(extra.length)o.extra=extra;
+           return o;
+          }
+          const rl=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
+          (async()=>{for await(const line of rl){try{const file=JSON.parse(line);const code=fs.readFileSync(file,'utf8');const sf=ts.createSourceFile(file,code,ts.ScriptTarget.Latest,true);const errors=sf.parseDiagnostics.map(d=>ts.flattenDiagnosticMessageText(d.messageText,' '));process.stdout.write(JSON.stringify({file,errors,ast:errors.length?null:project(sf,sf)})+'\n');}catch(e){process.stdout.write(JSON.stringify({error:String(e.stack||e)})+'\n');}}})().catch(e=>{console.error(e);process.exitCode=1;});
+          DREAM_FRONTEND_CJS_EOF
+          cat > "$DREAM_WORK/tools/translate.py" <<'DREAM_TRANSLATE_PY_EOF'
+          #!/usr/bin/env python3
+          """Direct operational lambda notation, not an executable JS interpreter.
+          All operation symbols are bound as parameters of the translation's algebra.
+          Literal text is a balanced tree of Church hexadecimal digits. No source blobs.
+          """
+          import csv, json, os, re, subprocess, sys, tempfile, shutil
+          from pathlib import Path, PurePosixPath
+          from collections import Counter
+
+          EXT={'.js','.jsx','.ts','.tsx','.mjs','.cjs','.mts','.cts'}
+          ROOTS=set('app pages src components lib hooks utils utilities services server client features contexts providers store stores state actions api layouts views models domain modules shared ui types schemas auth db data middleware repositories reducers helpers constants i18n locales engine engins dreamr dreamdmbar dr-eams daydreams coresurfaces assembly optimizer supabase'.split())
+          ROOT_FILES={'middleware.ts','proxy.ts','instrumentation.ts','instrumentation-client.ts','mdx-components.tsx','auth.ts','supabaseClient.ts'}
+          BLOCK=set('node_modules .git .github .ci .next .turbo .vercel .output dist coverage __tests__ __mocks__ __snapshots__ tests test e2e fixtures tooling docs documentation storybook vendor research research-and-development build-memory repo-visualizer zeta fonts styles'.split())
+
+          def eligible(p):
+              q=PurePosixPath(p);d=[x.lower() for x in q.parts[:-1]];n=q.name.lower()
+              if q.suffix.lower() not in EXT or any(x in BLOCK or x.startswith('.') for x in d):return False
+              if re.search(r'\.(test|spec|stories|story)\.[cm]?[jt]sx?$',n) or re.search(r'\.d\.[cm]?ts$',n):return False
+              if re.match(r'^(eslint|prettier|postcss|tailwind|webpack|vite|vitest|jest|playwright|babel|next|tsup|rollup|tsconfig)\.',n):return False
+              if not d:return p in ROOT_FILES
+              if d[0]=='public':return True # executable scripts only; assets excluded by extension
+              if d[0]=='supabase' and len(d)>1 and d[1] in {'migrations','scripts','seed','seeds'}:return False
+              return d[0] in ROOTS
+
+          def app(f,*args):return '('+' '.join([f,*args])+')' if args else f
+          def lam(v,b):return '(λ'+v+'.'+b+')'
+          def bind(v,a,b):return app(lam(v,b),a)
+          def church(n):return lam('f',lam('x','(f '*n+'x'+')'*n))
+          I=lam('x','x'); TRUE=lam('a',lam('b','a')); FALSE=lam('a',lam('b','b'))
+          NIL=lam('n',lam('c','n')); CONS=lam('a',lam('b',lam('n',lam('c',app('c','a','b')))))
+          Z=lam('z',lam('l',lam('b','z'))); L=lam('a',lam('z',lam('l',lam('b',app('l','a'))))); B=lam('a',lam('b',lam('z',lam('l',lam('c',app('c','a','b'))))))
+
+          def tree(xs):
+              if not xs:return 'emptyTree'
+              if len(xs)==1:return app('leaf',xs[0])
+              m=len(xs)//2;return app('branch',tree(xs[:m]),tree(xs[m:]))
+
+          class Lower:
+              def __init__(self,as_mode=False):self.ops=set();self.as_mode=as_mode;self.unknown=Counter()
+              def op(self,name,*a):
+                  name='o_'+re.sub('[^a-zA-Z0-9_]','_',name);self.ops.add(name);return app(name,*a)
+              def text(self,s):return self.op('text',tree(['d'+c for c in str(s).encode('utf-8','surrogatepass').hex()]))
+              def vec(self,seq):return tree([self.go(x) for x in seq])
+              def thunk(self,x):return lam('unit',self.go(x))
+              def seq(self,xs):return self.op('sequence',tree([self.thunk(x) for x in xs]))
+              def go(self,n):
+                  if n is None:return self.op('absent',I)
+                  if isinstance(n,list):return self.vec(n)
+                  k=n['k']; g=lambda f:self.go(n.get(f)); v=lambda f:self.vec(n.get(f,[])); t=lambda f:self.thunk(n.get(f)); a=lambda f:self.text(n.get(f,'')); op=self.op
+                  if k=='SourceFile':return op('module',self.seq(n.get('statements',[])))
+                  if k in ('Block','ModuleBlock'):return op('lexicalBlock',self.seq(n.get('statements',[])))
+                  if k in ('Identifier','PrivateIdentifier'):return op('lookup',a('text'))
+                  if k in ('StringLiteral','NoSubstitutionTemplateLiteral','JsxText'):return self.text(n.get('text',''))
+                  if k in ('NumericLiteral','BigIntLiteral','RegularExpressionLiteral'):return op(k,a('text'))
+                  if k=='TrueKeyword':return op('boolean',TRUE)
+                  if k=='FalseKeyword':return op('boolean',FALSE)
+                  if k in ('NullKeyword','ThisKeyword','SuperKeyword','ImportKeyword','OmittedExpression'):return op(k,I)
+                  if k in ('ParenthesizedExpression','NonNullExpression','SatisfiesExpression','PartiallyEmittedExpression'):return g('expression')
+                  if k in ('AsExpression','TypeAssertionExpression'):return op('typedCast',g('type'),g('expression')) if self.as_mode else g('expression')
+                  if k=='ExpressionStatement':return g('expression')
+                  if k=='VariableStatement':return op('declarations',v('modifiers'),g('declarationList'))
+                  if k=='VariableDeclarationList':return op('declare_'+n.get('decl','var'),v('declarations'))
+                  if k=='VariableDeclaration':return op('binding',self.pattern(n.get('name')),g('type') if self.as_mode else I,t('initializer'))
+                  if k in ('FunctionDeclaration','FunctionExpression','ArrowFunction','MethodDeclaration','Constructor','GetAccessor','SetAccessor'):
+                      return op('function_'+k,self.pattern(n.get('name')),v('modifiers'),v('parameters'),g('type') if self.as_mode else I,lam('arguments',lam('environment',t('body'))),TRUE if n.get('asteriskToken') else FALSE)
+                  if k=='Parameter':return op('parameter',self.pattern(n.get('name')),g('type') if self.as_mode else I,t('initializer'),TRUE if n.get('dotDotDotToken') else FALSE,v('modifiers'))
+                  if k in ('ObjectBindingPattern','ArrayBindingPattern','BindingElement'):return self.pattern(n)
+                  if k=='ReturnStatement':return op('return',g('expression'))
+                  if k=='ThrowStatement':return op('throw',g('expression'))
+                  if k=='IfStatement':return op('branch',g('expression'),t('thenStatement'),t('elseStatement'))
+                  if k=='ConditionalExpression':return op('branch',g('condition'),t('whenTrue'),t('whenFalse'))
+                  if k=='BinaryExpression':
+                      symbol=n.get('op','');name={'+':'add','-':'subtract','*':'multiply','/':'divide','%':'remainder','**':'power','===':'strictEqual','!==':'strictNotEqual','==':'equal','!=':'notEqual','<':'less','>':'greater','<=':'lessEqual','>=':'greaterEqual','&':'bitAnd','|':'bitOr','^':'bitXor','<<':'shiftLeft','>>':'shiftRight','>>>':'shiftUnsigned','in':'hasProperty','instanceof':'instanceOf'}.get(symbol)
+                      if symbol in ('&&','||','??'):return op({'&&':'logicalAnd','||':'logicalOr','??':'nullish'}[symbol],g('left'),t('right'))
+                      if symbol=='=' or symbol.endswith('=') and symbol not in ('==','===','!=','!==','<=','>='):return op('assign',a('op'),self.reference(n.get('left')),t('right'))
+                      if symbol==',':return self.seq([n['left'],n['right']])
+                      return op(name or 'binary',g('left'),g('right')) if name else op('binary',a('op'),g('left'),g('right'))
+                  if k in ('PrefixUnaryExpression','PostfixUnaryExpression'):
+                      if n.get('op') in ('++','--'):return op('update',a('op'),TRUE if k.startswith('Prefix') else FALSE,self.reference(n['operand']))
+                      return op('unary',a('op'),g('operand'))
+                  if k in ('TypeOfExpression','VoidExpression','DeleteExpression','AwaitExpression','YieldExpression','SpreadElement','SpreadAssignment'):return op(k,g('expression'),TRUE if n.get('asteriskToken') else FALSE)
+                  if k in ('PropertyAccessExpression','ElementAccessExpression'):return op('optionalRead' if n.get('questionDotToken') else 'readProperty',g('expression'),self.key(n.get('name')) if 'name' in n else t('argumentExpression'))
+                  if k in ('CallExpression','NewExpression','TaggedTemplateExpression'):
+                      callee=n.get('expression',n.get('tag'));return op('construct' if k=='NewExpression' else 'taggedCall' if k=='TaggedTemplateExpression' else 'optionalCall' if n.get('questionDotToken') else 'call',self.reference(callee),v('typeArguments') if self.as_mode else I,tree([self.thunk(x) for x in n.get('arguments',[])]),t('template'))
+                  if k=='ArrayLiteralExpression':return op('array',tree([self.thunk(x) for x in n.get('elements',[])]))
+                  if k=='ObjectLiteralExpression':return op('object',v('properties'))
+                  if k in ('PropertyAssignment','ShorthandPropertyAssignment','PropertyDeclaration','PropertySignature'):return op(k,self.key(n.get('name')),t('initializer'),t('objectAssignmentInitializer'),v('modifiers'),g('type') if self.as_mode else I)
+                  if k=='ComputedPropertyName':return g('expression')
+                  if k=='ForStatement':return op('forLoop',t('initializer'),t('condition'),t('incrementor'),t('statement'))
+                  if k in ('ForOfStatement','ForInStatement'):return op(k,t('initializer'),t('expression'),t('statement'),TRUE if n.get('awaitModifier') else FALSE)
+                  if k in ('WhileStatement','DoStatement'):return op(k,t('expression'),t('statement'))
+                  if k in ('BreakStatement','ContinueStatement'):return op(k,self.key(n.get('label')))
+                  if k=='LabeledStatement':return op('label',self.key(n.get('label')),t('statement'))
+                  if k=='SwitchStatement':return op('switch',g('expression'),g('caseBlock'))
+                  if k=='CaseBlock':return v('clauses')
+                  if k in ('CaseClause','DefaultClause'):return op(k,t('expression'),self.seq(n.get('statements',[])))
+                  if k=='TryStatement':return op('tryCatchFinally',t('tryBlock'),t('catchClause'),t('finallyBlock'))
+                  if k=='CatchClause':return op('catch',g('variableDeclaration'),t('block'))
+                  if k in ('ClassDeclaration','ClassExpression'):return op('class',self.pattern(n.get('name')),v('modifiers'),v('heritageClauses'),v('members'))
+                  if k=='HeritageClause':return op('heritage',a('op'),v('types'))
+                  if k=='ExpressionWithTypeArguments':return op('specialize',g('expression'),v('typeArguments')) if self.as_mode else g('expression')
+                  if k=='TemplateExpression':return op('template',g('head'),v('templateSpans'))
+                  if k=='TemplateSpan':return op('templateAppend',g('expression'),g('literal'))
+                  if k in ('TemplateHead','TemplateMiddle','TemplateTail'):return a('text')
+                  if k in ('JsxElement','JsxSelfClosingElement','JsxFragment','JsxOpeningElement','JsxAttributes','JsxAttribute','JsxSpreadAttribute','JsxExpression'):
+                      return op(k,*[self.go(n[f]) for f in ('openingElement','tagName','attributes','properties','children','name','initializer','expression') if f in n])
+                  if k in ('ImportDeclaration','ExportDeclaration','ImportClause','NamespaceImport','NamespaceExport','NamedImports','NamedExports','ImportSpecifier','ExportSpecifier','ExportAssignment','ImportEqualsDeclaration','ExternalModuleReference','ImportAttributes','ImportAttribute'):
+                      if n.get('typeOnly') and not self.as_mode:return I
+                      return op(k,*[self.go(n[f]) if f not in ('name','propertyName') else self.key(n[f]) for f in ('modifiers','moduleSpecifier','importClause','name','propertyName','namedBindings','elements','exportClause','expression','attributes','extra') if f in n],TRUE if n.get('exportEquals') else FALSE)
+                  if k in ('InterfaceDeclaration','TypeAliasDeclaration','TypeParameter','IndexSignature','CallSignature','ConstructSignature','MethodSignature','NamespaceExportDeclaration','JSDocComment'):return I
+                  if k in ('EmptyStatement','SemicolonClassElement','EndOfFileToken'):return I
+                  if k=='DebuggerStatement':return op('debugger',I)
+                  if k=='CommaListExpression':return self.seq(n.get('elements',[]))
+                  if k=='MetaProperty':return op('meta',a('op'),self.key(n.get('name')))
+                  if k in ('EnumDeclaration','EnumMember','ModuleDeclaration','Decorator','ClassStaticBlockDeclaration','WithStatement'):
+                      return op(k,*[self.go(n[f]) for f in ('name','members','initializer','modifiers','body','expression','statement','extra') if f in n])
+                  if k.endswith('Keyword') or k.endswith('Token'):return op('token',self.text(k))
+                  if k.endswith('Type') or k.endswith('TypeNode') or k in ('TypeReference','QualifiedName','LiteralType','TypeLiteral'):
+                      if not self.as_mode:return I
+                      return op('type_'+k,*[self.go(n[f]) for f in ('typeName','typeArguments','name','left','right','type','types','elementType','literal','members','extra') if f in n])
+                  # Explicitly marked extension: retained, not claimed as a semantic lowering.
+                  self.unknown[k]+=1
+                  return op('unlowered_'+k,*[op('field',self.text(f),self.go(x)) for f,x in n.items() if f!='k' and isinstance(x,(dict,list))],*[op('attribute',self.text(f),self.text(x)) for f,x in n.items() if f!='k' and not isinstance(x,(dict,list))])
+              def key(self,n):
+                  if n is None:return self.op('absent',I)
+                  if n['k']=='ComputedPropertyName':return self.go(n['expression'])
+                  if 'text' in n:return self.text(n['text'])
+                  return self.go(n)
+              def pattern(self,n):
+                  if n is None:return self.op('absent',I)
+                  if n['k'] in ('Identifier','PrivateIdentifier'):return self.text(n['text'])
+                  if n['k'] in ('ObjectBindingPattern','ArrayBindingPattern'):return self.op(n['k'],tree([self.pattern(x) for x in n.get('elements',[])]))
+                  if n['k']=='BindingElement':return self.op('bindingElement',self.key(n.get('propertyName')),self.pattern(n.get('name')),self.thunk(n.get('initializer')),TRUE if n.get('dotDotDotToken') else FALSE)
+                  if n['k']=='OmittedExpression':return self.op('hole',I)
+                  return self.go(n)
+              def reference(self,n):
+                  if n is None:return self.op('absent',I)
+                  if n['k']=='Identifier':return self.op('reference',self.text(n['text']))
+                  if n['k'] in ('PropertyAccessExpression','ElementAccessExpression'):return self.op('propertyReference',self.thunk(n.get('expression')),self.key(n.get('name')) if 'name' in n else self.thunk(n.get('argumentExpression')),TRUE if n.get('questionDotToken') else FALSE)
+                  if n['k']=='ParenthesizedExpression':return self.reference(n['expression'])
+                  return self.op('valueReference',self.thunk(n))
+              def close(self,b):
+                  for n,t in reversed([('emptyTree',Z),('leaf',L),('branch',B)]+[('d'+format(i,'x'),church(i)) for i in range(16)]):b=bind(n,t,b)
+                  for n in reversed(sorted(self.ops)):b=lam(n,b)
+                  return b
+
+          # WAT decoder: preserve instruction order, structured blocks and typed immediates.
+          # An instruction becomes a named stack/state transformation, not a binary string.
+          def wat_tokens(s):
+              i=0
+              while i<len(s):
+                  if s[i].isspace():i+=1;continue
+                  if s.startswith(';;',i):j=s.find('\n',i);i=len(s) if j<0 else j+1;continue
+                  if s.startswith('(;',i):
+                      depth=1;i+=2
+                      while depth and i<len(s):
+                          if s.startswith('(;',i):depth+=1;i+=2
+                          elif s.startswith(';)',i):depth-=1;i+=2
+                          else:i+=1
+                      if depth:raise ValueError('Unclosed WAT comment')
+                      continue
+                  if s[i] in '()':yield s[i];i+=1;continue
+                  if s[i]=='"':
+                      j=i+1
+                      while j<len(s):
+                          if s[j]=='\\':j+=2;continue
+                          if s[j]=='"':break
+                          j+=1
+                      if j>=len(s):raise ValueError('Unclosed WAT string')
+                      yield s[i:j+1];i=j+1;continue
+                  j=i+1
+                  while j<len(s) and not s[j].isspace() and s[j] not in '()':j+=1
+                  yield s[i:j];i=j
+
+          def wat_tree(s):
+              stack=[[]]
+              for tok in wat_tokens(s):
+                  if tok=='(':x=[];stack[-1].append(x);stack.append(x)
+                  elif tok==')':
+                      if len(stack)==1:raise ValueError('WAT close')
+                      stack.pop()
+                  else:stack[-1].append(tok)
+              if len(stack)!=1:raise ValueError('WAT open')
+              return stack[0]
+
+          def wasm_term(p):
+              # wasm2wat --fold-exprs produces nested instruction expressions.
+              wat=subprocess.check_output(['wasm2wat','--enable-all','--fold-exprs',str(p)],text=True)
+              c=Lower(True)
+              def go(x):
+                  if isinstance(x,str):return c.text(x)
+                  if not x:return I
+                  name=x[0]
+                  if not isinstance(name,str):return c.op('wasmSequence',tree([go(z) for z in x]))
+                  # Preserve exact opcode even when sanitizing symbolic algebra names.
+                  return c.op('wasm_'+name,c.text(name),tree([go(z) for z in x[1:]]))
+              return c.close(c.op('wasmModule',tree([go(z) for z in wat_tree(wat)])))
+
+          def write(dest,p,term,fmt):
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              if fmt=='txt':dest.write_text(term+'\n',encoding='utf-8')
+              else:
+                  with dest.open('w',newline='',encoding='utf-8') as f:
+                      w=csv.writer(f);w.writerow(['source_path','lambda_expression']);w.writerow([p,term])
+
+          def phase(files,root,out,fmt):
+              if not files:raise RuntimeError('No application files found')
+              fails=[];unlowered=Counter();js=[p for p in files if not p.endswith('.wasm')]
+              # Use a temporary input stream instead of two mutually blocking subprocess pipes.
+              with tempfile.TemporaryFile(mode='w+',encoding='utf-8') as inp:
+                  for p in js:inp.write(json.dumps(str(root/p))+'\n')
+                  inp.seek(0)
+                  proc=subprocess.Popen(['node',str(Path(__file__).with_name('frontend.cjs'))],stdin=inp,stdout=subprocess.PIPE,text=True,encoding='utf-8')
+                  seen=set()
+                  for line in proc.stdout:
+                      try:
+                          r=json.loads(line);p=Path(r['file']).relative_to(root).as_posix();seen.add(p)
+                          if r['errors']:raise ValueError('; '.join(r['errors']))
+                          c=Lower(p.startswith('assembly/'));term=c.close(c.go(r['ast']));unlowered.update(c.unknown)
+                          write(out/(p+'.'+fmt),p,term,fmt)
+                      except Exception as e:fails.append(locals().get('p','parser'));print('TRANSLATION ERROR:',fails[-1],str(e),flush=True)
+                  if proc.wait():fails.append('parser process')
+                  fails.extend(sorted(set(js)-seen))
+              for p in files:
+                  if p.endswith('.wasm'):
+                      try:write(out/(p+'.'+fmt),p,wasm_term(root/p),fmt)
+                      except Exception as e:fails.append(p);print('WASM ERROR:',p,str(e),flush=True)
+              print(f'{out.name}: {len(files)} input paths; errors={len(fails)}; unlowered syntax={dict(unlowered)}',flush=True)
+              for p in fails:print('FAILED:',p,flush=True)
+              return bool(fails or unlowered)
+
+          def main():
+              sys.setrecursionlimit(20000);mode,work,fmt=sys.argv[1:];work=Path(work).resolve();root=Path.cwd();out=work/'export'/mode
+              if mode=='source':
+                  paths=sorted({os.fsdecode(x) for x in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if x})
+                  files=[p for p in paths if eligible(p) and (root/p).is_file() and not (root/p).is_symlink() and (root/p).resolve().is_relative_to(root)]
+              else:
+                  files=[]
+                  for folder in ('.next/server','.next/static/chunks','public','engine'):
+                      for x in (root/folder).rglob('*'):
+                          if x.is_file() and not x.is_symlink() and x.resolve().is_relative_to(root) and x.suffix.lower() in (EXT|{'.wasm'}):
+                              p=x.relative_to(root).as_posix()
+                              if folder.startswith('.next') and (x.name.endswith('.map') or x.name.endswith('.nft.json')):continue
+                              if folder=='public' and x.suffix!='.wasm' and not eligible(p):continue
+                              if folder=='engine' and x.suffix!='.wasm':continue
+                              files.append(p)
+                  files=sorted(set(files))
+                  if not any(p.startswith('.next/') for p in files):raise RuntimeError('Next build produced no executable application files')
+              if phase(files,root,out,fmt):(work/(mode+'.issues')).touch()
+
+          if __name__=='__main__':main()
+          DREAM_TRANSLATE_PY_EOF
+      - name: 1 — Translate original application source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$DREAM_WORK/tools/translate.py" source "$DREAM_WORK" "$OUTPUT_FORMAT"
+      - name: 2 — Build original DREAMengin project
+        shell: bash
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          # Keep the project's own compiler options and normal Next.js build.
+          mkdir -p public/workers public/cartridges/mad-maxi/logic
+          pnpm run asbuild:release
+          pnpm run asbuild:mad-maxi
+          pnpm exec asc assembly/bus.ts --enable threads --enable bulk-memory --optimize --outFile engine/bus.wasm
+          pnpm run build
+      - name: 3 — Translate built application code and WebAssembly instructions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$DREAM_WORK/tools/translate.py" built "$DREAM_WORK" "$OUTPUT_FORMAT"
+      - name: One ZIP — source and built directory trees
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: DREAMengin-lambda
+          path: ${{ runner.temp }}/dream-lambda/export/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 9
+      - name: Report incomplete translations in job status after upload
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if [[ -f "$DREAM_WORK/source.issues" || -f "$DREAM_WORK/built.issues" ]]; then
+            echo '::error::Translation errors or unlowered operations; consult the job log. The available translation ZIP was uploaded.'
+            exit 1
+          fi
