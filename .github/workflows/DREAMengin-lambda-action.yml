@@ -18,15 +18,17 @@ jobs:
     timeout-minutes: 120
     steps:
       - name: Checkout selected branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
+          check-latest: true
+          package-manager-cache: false
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install isolated compiler dependencies
@@ -79,7 +81,7 @@ jobs:
               for b in xs[1:]:a=f'({a} {b})'
               return a
           
-          def lam(v,b):return f'(λ{v}.{b})'
+          def lam(v,b):return f'(Î»{v}.{b})'
           def multi(vs,b):
               for v in reversed(vs):b=lam(v,b)
               return b
@@ -87,9 +89,9 @@ jobs:
           def bind(v,a,b):return app(lam(v,b),a)
           def thunk(a):return lam('ignored',a)
           def num(n):return multi(['f','x'],'(f '*n+'x'+')'*n)
-          NIL='(λn.(λc.n))'; CONS='(λa.(λb.(λn.(λc.((c a) b)))))'
-          EMPTY='(λz.(λl.(λb.z)))'; LEAF='(λa.(λz.(λl.(λb.(l a)))))'; BRANCH='(λa.(λb.(λz.(λl.(λc.((c a) b))))))'
-          TRUE='(λt.(λf.t))';FALSE='(λt.(λf.f))'; UNIT='(λu.u)'
+          NIL='(Î»n.(Î»c.n))'; CONS='(Î»a.(Î»b.(Î»n.(Î»c.((c a) b)))))'
+          EMPTY='(Î»z.(Î»l.(Î»b.z)))'; LEAF='(Î»a.(Î»z.(Î»l.(Î»b.(l a)))))'; BRANCH='(Î»a.(Î»b.(Î»z.(Î»l.(Î»c.((c a) b))))))'
+          TRUE='(Î»t.(Î»f.t))';FALSE='(Î»t.(Î»f.f))'; UNIT='(Î»u.u)'
           
           def tree(xs):
               if not xs:return 'Z'
@@ -431,8 +433,8 @@ jobs:
           function parse(s){
            let i=0; const ws=()=>{while(i<s.length&&/\s/u.test(s[i]))i++;};
            function name(){ws();let start=i;while(i<s.length&&/[A-Za-z0-9_]/.test(s[i]))i++;if(start===i)throw SyntaxError('Expected variable at '+i);return s.slice(start,i);}
-           // Grammar: x | (λx.M) | (M N). No primitive literals or AST instructions.
-           function term(){ws();if(s[i]!=='(')return ['v',name()];i++;ws();let a;if(s[i]==='λ'){i++;const n=name();if(s[i++]!=='.')throw SyntaxError('Expected dot');a=['l',n,term()];}else a=['a',term(),term()];ws();if(s[i++]!==')')throw SyntaxError('Expected ) at '+i);return a;}
+           // Grammar: x | (Î»x.M) | (M N). No primitive literals or AST instructions.
+           function term(){ws();if(s[i]!=='(')return ['v',name()];i++;ws();let a;if(s[i]==='Î»'){i++;const n=name();if(s[i++]!=='.')throw SyntaxError('Expected dot');a=['l',n,term()];}else a=['a',term(),term()];ws();if(s[i++]!==')')throw SyntaxError('Expected ) at '+i);return a;}
            const t=term();ws();if(i!==s.length)throw SyntaxError('Trailing text');return t;
           }
           function evaluate(t,env=null){
@@ -529,7 +531,7 @@ jobs:
           export function catchscope(){let x=1;try{throw 2}catch(x){var y=x+1}return [x,y]}
           export function finallyReturn(){try{return 1}finally{return 2}}
           export function regex(){return /a+/i.test('AA')}
-          export function unicode(){return 'λ 😀 漢字'}
+          export function unicode(){return 'Î» ð æ¼¢å­'}
           export const Jsx=()=> <main data-id="a">Hello</main>;
           '''
           CHECK=r'''const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
@@ -575,7 +577,7 @@ jobs:
           cp "$RUNNER_TEMP/dream-lambda-compiler/runtime.cjs" "$RUNNER_TEMP/dream-lambda-output/report/runtime.cjs"
       - name: Upload application lambda terms only
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: DREAMengin-application-lambda-terms
           path: ${{ runner.temp }}/dream-lambda-output/terms/**/*.lambda
@@ -583,7 +585,7 @@ jobs:
           compression-level: 9
       - name: Upload separate diagnostics and reference runtime
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: DREAMengin-lambda-diagnostics
           path: ${{ runner.temp }}/dream-lambda-output/report/
