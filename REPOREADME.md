@@ -2,14 +2,14 @@
 
 > Generated repository-wide documentation. Every tracked non-generated file receives a clickable path, classification, and concise explanation.
 
-Source: [`eb542b8`](https://github.com/tmdapple09/DREAMenginree2/commit/eb542b866a98b16483b008da625338ebf2b2c1aa) on `completedream` â 2026-08-05T06:14:08Z.
+Source: [`b016ada`](https://github.com/tmdapple09/DREAMenginree2/commit/b016ada25ca90adcd445d9f42e610fee3fe2ed5a) on `completedream` â 2026-12-09T19:51:40Z.
 
 Primary product documentation: [`README.md`](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/README.md).
 
 ## Documentation Contract
 
-- Documented files: 2276.
-- User-facing UI or logic files: 1213.
+- Documented files: 2304.
+- User-facing UI or logic files: 1212.
 - User-facing coverage includes direct surfaces and transitive local dependencies.
 - README.md and REPOREADME.md are intentionally excluded from inventory inputs to prevent generated-document feedback loops.
 - Every path links to the selected GitHub branch.
@@ -27,7 +27,7 @@ Every deterministically detected user-facing file is marked in the **User-facing
 |---|---:|
 | Client interaction logic | 390 |
 | Engin UI/capability logic | 225 |
-| User-facing logic dependency | 166 |
+| User-facing logic dependency | 165 |
 | User-facing UI surface | 131 |
 | User-facing API logic | 125 |
 | User-facing runtime logic | 46 |
@@ -234,6 +234,8 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`.github/scripts/validate_report_agent_spec.py`](./.github/scripts/validate_report_agent_spec.py) | Executable/source utility | Implements validate report agent spec logic. | â |
 | [`.github/workflows/256inv.yml`](./.github/workflows/256inv.yml) | GitHub Actions workflow | Automates SHA-256 Inverted 36-Step Chain. | â |
 | [`.github/workflows/256lr.yml`](./.github/workflows/256lr.yml) | GitHub Actions workflow | Automates SHA-256 36-Step Chain. | â |
+| [`.github/workflows/aiport.yml`](./.github/workflows/aiport.yml) | GitHub Actions workflow | Automates AI Codebase Packager. | â |
+| [`.github/workflows/Annotate.yml`](./.github/workflows/Annotate.yml) | GitHub Actions workflow | Automates Annotate codebase with cascading Qwen models. | â |
 | [`.github/workflows/autofixvercelbuild.yml`](./.github/workflows/autofixvercelbuild.yml) | GitHub Actions workflow | Automates Autofix Vercel Build. | â |
 | [`.github/workflows/basecode.yml`](./.github/workflows/basecode.yml) | GitHub Actions workflow | Automates DREAMengin Repo Minus Exclusions Zip. | â |
 | [`.github/workflows/bot-pr-automerge.yml`](./.github/workflows/bot-pr-automerge.yml) | GitHub Actions workflow | Automates Bot PR — Approve, Resolve Conflicts & Auto-Merge. | â |
@@ -271,7 +273,6 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`.github/workflows/dream-train-semantic-pascal-llm-model.yml`](./.github/workflows/dream-train-semantic-pascal-llm-model.yml) | GitHub Actions workflow | Automates DREAM Train Semantic Pascal LLM Model. | â |
 | [`.github/workflows/dream-utf8-code-geometry.yml`](./.github/workflows/dream-utf8-code-geometry.yml) | GitHub Actions workflow | Automates DREAM UTF-8 Code Geometry. | â |
 | [`.github/workflows/dream-utf8-code-structure-map.yml`](./.github/workflows/dream-utf8-code-structure-map.yml) | GitHub Actions workflow | Automates DREAM UTF-8 Code Structure Map. | â |
-| [`.github/workflows/dream-utf8-pascal-lattice-paths.yml`](./.github/workflows/dream-utf8-pascal-lattice-paths.yml) | GitHub Actions workflow | Automates DREAM UTF-8 Pascal Lattice Paths Fixed. | â |
 | [`.github/workflows/DREAMengin-feature-tree.yml`](./.github/workflows/DREAMengin-feature-tree.yml) | GitHub Actions workflow | Automates Export DREAMengin Feature Tree. | â |
 | [`.github/workflows/DreamenginEncode.yml`](./.github/workflows/DreamenginEncode.yml) | GitHub Actions workflow | Automates DREAMengin Encode Codebase. | â |
 | [`.github/workflows/dreamengintaxonomy.yml`](./.github/workflows/dreamengintaxonomy.yml) | GitHub Actions workflow | Automates Build Repo Modelpack. | â |
@@ -295,10 +296,12 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`.github/workflows/garbageman.yml`](./.github/workflows/garbageman.yml) | GitHub Actions workflow | Automates Cleanup Repo. | â |
 | [`.github/workflows/generatesupabasetypes.yml`](./.github/workflows/generatesupabasetypes.yml) | GitHub Actions workflow | Automates Sync Types. | â |
 | [`.github/workflows/github-actions.yml`](./.github/workflows/github-actions.yml) | GitHub Actions workflow | Automates DREAMengin CI/CD Pipeline. | â |
+| [`.github/workflows/GRUT_Bullet_Geometry_Compiled.yml`](./.github/workflows/GRUT_Bullet_Geometry_Compiled.yml) | GitHub Actions workflow | Automates GRUT Bullet Cluster geometric optical evolution. | â |
 | [`.github/workflows/humanai-army-audit.yml`](./.github/workflows/humanai-army-audit.yml) | GitHub Actions workflow | Automates humanAI Army SICC Audit. | â |
 | [`.github/workflows/humanai-audit.yml`](./.github/workflows/humanai-audit.yml) | GitHub Actions workflow | Automates humanAI Website Audit. | â |
 | [`.github/workflows/idari-daily.yml`](./.github/workflows/idari-daily.yml) | GitHub Actions workflow | Automates Idari Daily Improvement Cycle. | â |
 | [`.github/workflows/issue-bot.yml`](./.github/workflows/issue-bot.yml) | GitHub Actions workflow | Automates 🤖 Issue Fix Bot — Consolidated PR. | â |
+| [`.github/workflows/latexcode.yml`](./.github/workflows/latexcode.yml) | GitHub Actions workflow | Automates Generate Inline Application Code LaTeX. | â |
 | [`.github/workflows/massivejson.yml`](./.github/workflows/massivejson.yml) | GitHub Actions workflow | Automates Export DREAMengin core files into one massive JSON. | â |
 | [`.github/workflows/mobile-nextgen-spec-evolution.yml`](./.github/workflows/mobile-nextgen-spec-evolution.yml) | GitHub Actions workflow | Automates Mobile Next-Gen Spec Evolution. | â |
 | [`.github/workflows/mobile-ps5-spec-evolution.yml`](./.github/workflows/mobile-ps5-spec-evolution.yml) | GitHub Actions workflow | Automates Mobile PS5 Spec Evolution. | â |
@@ -308,6 +311,8 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`.github/workflows/orphan-guard.yml`](./.github/workflows/orphan-guard.yml) | GitHub Actions workflow | Automates Orphan Guard. | â |
 | [`.github/workflows/preflight.yml`](./.github/workflows/preflight.yml) | GitHub Actions workflow | Automates Preflight (staging). | â |
 | [`.github/workflows/print-codebase.yml`](./.github/workflows/print-codebase.yml) | GitHub Actions workflow | Automates Print Codebase (code only). | â |
+| [`.github/workflows/pyjson.yml`](./.github/workflows/pyjson.yml) | GitHub Actions workflow | Automates Dump Python sources to JSON. | â |
+| [`.github/workflows/pyyamldump.yml`](./.github/workflows/pyyamldump.yml) | GitHub Actions workflow | Automates Dump Python and YAML sources to JSON. | â |
 | [`.github/workflows/readme-autosync.yml`](./.github/workflows/readme-autosync.yml) | GitHub Actions workflow | Automates README and Repository Inventory Autosync. | â |
 | [`.github/workflows/rebase-zip-replace-existing-repo-files-skip-workflows-proper.yml`](./.github/workflows/rebase-zip-replace-existing-repo-files-skip-workflows-proper.yml) | GitHub Actions workflow | Automates Rebase ZIP Into Existing Repo Paths. | â |
 | [`.github/workflows/refreshlock.yml`](./.github/workflows/refreshlock.yml) | GitHub Actions workflow | Automates Create/Update pnpm lockfile (push). | â |
@@ -337,6 +342,8 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`.github/workflows/visual-schematicpages.yml`](./.github/workflows/visual-schematicpages.yml) | GitHub Actions workflow | Automates Visual Schematic. | â |
 | [`.github/workflows/VOCAB.yml`](./.github/workflows/VOCAB.yml) | GitHub Actions workflow | Automates Strip Human-Readable Repo ZIPs. | â |
 | [`.github/workflows/website-feature-.yml`](./.github/workflows/website-feature-.yml) | GitHub Actions workflow | Automates Recursive Website. | â |
+| [`.github/workflows/zerro.yml`](./.github/workflows/zerro.yml) | GitHub Actions workflow | Automates Zeta zeros role-based multi-model pipeline. | â |
+| [`.github/workflows/ZetaZE.yml`](./.github/workflows/ZetaZE.yml) | GitHub Actions workflow | Automates ZetaZE zeros pipeline. | â |
 
 ### [agents/](./agents/)
 
@@ -1932,12 +1939,6 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`hooks/useTick.ts`](./hooks/useTick.ts) | React/client hook | Provides reusable client state or interaction behavior. Exports useTick. Uses useTick, useRef, useCallback. | Client interaction logic |
 | [`hooks/useViewCounter.ts`](./hooks/useViewCounter.ts) | React/client hook | Provides reusable client state or interaction behavior. Exports useViewCounter. Uses useViewCounter, useRef, useEffect. | Client interaction logic |
 
-### [lib/](./lib/)
-
-| File | Classification | Quick explanation | User-facing role |
-|---|---|---|---|
-| [`lib/gameReadyIntegrity.ts`](./lib/gameReadyIntegrity.ts) | Source logic | Implements game Ready Integrity logic. Exports sha256Hex, stableStringify, digestObject, computeIndexedGeometryDigest, certificatePayload, verifySha256Integritâ¦ | User-facing logic dependency |
-
 ### [misc/](./misc/)
 
 | File | Classification | Quick explanation | User-facing role |
@@ -2452,6 +2453,16 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`tests/widget-install-flow.test.ts`](./tests/widget-install-flow.test.ts) | Test/specification | Verifies WIDGET_REGISTRY — stable IDs (req 43); has no duplicate IDs; every entry has required fields (req 44). | â |
 | [`tests/youtube-provider.test.ts`](./tests/youtube-provider.test.ts) | Test/specification | Verifies youtube provider discovery helpers; reads the Vercel YOUTUBEAPI key for public YouTube requests and analytics fallback; prefers the explicit YouTube aâ¦ | â |
 
+### [TopologicalRelationalSystemsDynamics/](./TopologicalRelationalSystemsDynamics/)
+
+| File | Classification | Quick explanation | User-facing role |
+|---|---|---|---|
+| [`TopologicalRelationalSystemsDynamics/initialDRAFTS/GRUT_v1_23_2.pdf`](./TopologicalRelationalSystemsDynamics/initialDRAFTS/GRUT_v1_23_2.pdf) | Binary or media asset | Provides the PDF asset used by repository or product surfaces. | â |
+| [`TopologicalRelationalSystemsDynamics/initialDRAFTS/GRUT_v1_23_2.txt`](./TopologicalRelationalSystemsDynamics/initialDRAFTS/GRUT_v1_23_2.txt) | Documentation | Documents GRUT v1 23 2. | â |
+| [`TopologicalRelationalSystemsDynamics/initialDRAFTS/TRSD_v1_16_2.pdf`](./TopologicalRelationalSystemsDynamics/initialDRAFTS/TRSD_v1_16_2.pdf) | Binary or media asset | Provides the PDF asset used by repository or product surfaces. | â |
+| [`TopologicalRelationalSystemsDynamics/initialDRAFTS/TRSD_v1_16_2.txt`](./TopologicalRelationalSystemsDynamics/initialDRAFTS/TRSD_v1_16_2.txt) | Documentation | Documents TRSD v1 16 2. | â |
+| [`TopologicalRelationalSystemsDynamics/initialDRAFTS/TRSDTheoryProtoTypeFile`](./TopologicalRelationalSystemsDynamics/initialDRAFTS/TRSDTheoryProtoTypeFile) | Repository file | Tracked repository file for TRSDTheory Proto Type File. | â |
+
 ### [types/](./types/)
 
 | File | Classification | Quick explanation | User-facing role |
@@ -2484,5 +2495,27 @@ Every deterministically detected user-facing file is marked in the **User-facing
 | [`utils/Agents-MUST-READ-ARCHITECTURE.md`](./utils/Agents-MUST-READ-ARCHITECTURE.md) | Documentation | Documents DREAMengin Canonical AI Contract. | â |
 | [`utils/index.ts`](./utils/index.ts) | Source logic | Implements index logic. Exports cn, formatDate, formatRelativeTime, generateDedupeHash, debounce, throttle, clamp, truncate. | User-facing logic dependency |
 | [`utils/supabase/server.ts`](./utils/supabase/server.ts) | Source logic | Implements server logic. Exports createClient. | â |
+
+### [zeta/](./zeta/)
+
+| File | Classification | Quick explanation | User-facing role |
+|---|---|---|---|
+| [`zeta/data/rar_format.txt`](./zeta/data/rar_format.txt) | Documentation | Documents rar format. | â |
+| [`zeta/data/summary.json`](./zeta/data/summary.json) | Structured data/configuration | Stores structured summary data or configuration. | â |
+| [`zeta/data/tables2_format.txt`](./zeta/data/tables2_format.txt) | Documentation | Documents tables2 format. | â |
+| [`zeta/data/torridity_table.csv`](./zeta/data/torridity_table.csv) | Structured data/configuration | Stores structured torridity table data or configuration. | â |
+| [`zeta/DETAILED_REPORT.md`](./zeta/DETAILED_REPORT.md) | Documentation | Documents DETAILED REPORT. | â |
+| [`zeta/latest.json`](./zeta/latest.json) | Structured data/configuration | Stores structured latest data or configuration. | â |
+| [`zeta/latest.md`](./zeta/latest.md) | Documentation | Documents Zeta Zeros Analysis. | â |
+| [`zeta/pipeline.py`](./zeta/pipeline.py) | Executable/source utility | Implements pipeline logic. | â |
+| [`zeta/README.md`](./zeta/README.md) | Documentation | Documents Zeta zeros state. | â |
+| [`zeta/state/available_models.txt`](./zeta/state/available_models.txt) | Documentation | Documents available models. | â |
+| [`zeta/state/phase1_extraction.json`](./zeta/state/phase1_extraction.json) | Structured data/configuration | Stores structured phase1 extraction data or configuration. | â |
+| [`zeta/state/phase2_scanning.json`](./zeta/state/phase2_scanning.json) | Structured data/configuration | Stores structured phase2 scanning data or configuration. | â |
+| [`zeta/state/phase3_analysis.json`](./zeta/state/phase3_analysis.json) | Structured data/configuration | Stores structured phase3 analysis data or configuration. | â |
+| [`zeta/state/phase4_synthesis.json`](./zeta/state/phase4_synthesis.json) | Structured data/configuration | Stores structured phase4 synthesis data or configuration. | â |
+| [`zeta/state/skip.txt`](./zeta/state/skip.txt) | Documentation | Documents skip. | â |
+| [`zeta/state/torridity.json`](./zeta/state/torridity.json) | Structured data/configuration | Stores structured torridity data or configuration. | â |
+| [`zeta/zeros.txt`](./zeta/zeros.txt) | Documentation | Documents zeros. | â |
 
 <!-- DREAMENGIN_REPOSITORY_INVENTORY:END -->

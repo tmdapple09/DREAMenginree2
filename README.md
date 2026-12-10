@@ -12,7 +12,7 @@ This README is generated from tracked repository evidence. It must not claim dec
 [![TypeScript](https://img.shields.io/badge/TypeScript-%5E6.0.0-blue)](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/tsconfig.json)
 [![Next.js](https://img.shields.io/badge/Next.js-%5E16.2.3-black)](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/next.config.mjs)
 
-Generated from [`eb542b8`](https://github.com/tmdapple09/DREAMenginree2/commit/eb542b866a98b16483b008da625338ebf2b2c1aa) on `completedream`. Commit date: 2026-08-05T06:14:08Z.
+Generated from [`b016ada`](https://github.com/tmdapple09/DREAMenginree2/commit/b016ada25ca90adcd445d9f42e610fee3fe2ed5a) on `completedream`. Commit date: 2026-12-09T19:51:40Z.
 
 ## Table of Contents
 
@@ -48,14 +48,14 @@ DREAMengin is one connected web-native creative environment. Engins own domain c
 
 | Metric | Current tracked value |
 |---|---:|
-| Tracked documentable files | 2276 |
+| Tracked documentable files | 2304 |
 | App pages | 113 |
 | API route handlers | 125 |
 | Component files | 326 |
 | Engin files | 368 |
 | Tests/specs | 240 |
 | Supabase migrations | 60 |
-| GitHub workflows | 105 |
+| GitHub workflows | 112 |
 
 ### Detected technology
 
@@ -139,7 +139,7 @@ LIVEKIT_API_SECRET=
 | [`app/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/app) | 278 |
 | [`engine/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/engine) | 272 |
 | [`tests/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/tests) | 247 |
-| [`.github/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/.github) | 223 |
+| [`.github/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/.github) | 230 |
 | [`docs/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/docs) | 100 |
 | [`supabase/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/supabase) | 80 |
 | [`scripts/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/scripts) | 57 |
@@ -149,11 +149,11 @@ LIVEKIT_API_SECRET=
 | [`types/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/types) | 20 |
 | [`public/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/public) | 19 |
 | [`dreamdmbar/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/dreamdmbar) | 17 |
+| [`zeta/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/zeta) | 17 |
 | [`research/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/research) | 16 |
 | [`src/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/src) | 15 |
 | [`hooks/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/hooks) | 14 |
 | [`agents/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/agents) | 9 |
-| [`build-memory/`](https://github.com/tmdapple09/DREAMenginree2/tree/completedream/build-memory) | 9 |
 
 ### Representative application routes
 
@@ -201,17 +201,17 @@ The exhaustive file-by-file repository reference is [`REPOREADME.md`](https://gi
 
 The complete README and repository inventory are written by [`scripts/generate-readme.ts`](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/scripts/generate-readme.ts). Semantic product evidence is computed by [`scripts/readme-autosync.ts`](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/scripts/readme-autosync.ts). The workflow entry point is [`.github/workflows/readme-autosync.yml`](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/.github/workflows/readme-autosync.yml).
 
-Source snapshot: [`eb542b8`](https://github.com/tmdapple09/DREAMenginree2/commit/eb542b866a98b16483b008da625338ebf2b2c1aa) â chore: repair TypeScript errors until green [skip ci].
+Source snapshot: [`b016ada`](https://github.com/tmdapple09/DREAMenginree2/commit/b016ada25ca90adcd445d9f42e610fee3fe2ed5a) â zeta: run 266, total 133962 zeros.
 
 ## User-Facing UI and Interaction Logic Coverage
 
-Detected and documented 1213 files that directly or transitively power user-visible behavior. The exhaustive file-by-file explanations and UI/logic classifications are in [`REPOREADME.md`](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/REPOREADME.md) under **Complete Repository Inventory**.
+Detected and documented 1212 files that directly or transitively power user-visible behavior. The exhaustive file-by-file explanations and UI/logic classifications are in [`REPOREADME.md`](https://github.com/tmdapple09/DREAMenginree2/blob/completedream/REPOREADME.md) under **Complete Repository Inventory**.
 
 | Coverage class | Files |
 |---|---:|
 | Client interaction logic | 390 |
 | Engin UI/capability logic | 225 |
-| User-facing logic dependency | 166 |
+| User-facing logic dependency | 165 |
 | User-facing UI surface | 131 |
 | User-facing API logic | 125 |
 | User-facing runtime logic | 46 |
@@ -2570,14 +2570,14 @@ Supporting files:
 
 | Commit | Date | Author | Change |
 |---|---|---|---|
-| [`eb542b8`](https://github.com/tmdapple09/DREAMenginree2/commit/eb542b866a98b16483b008da625338ebf2b2c1aa) | 2026-08-05T06:14:08Z | DREAMengin-Bot | chore: repair TypeScript errors until green [skip ci] |
-| [`4a80768`](https://github.com/tmdapple09/DREAMenginree2/commit/4a80768898ac13c31e6b85d99f4925982cc726d7) | 2026-08-05T06:12:28Z | github-actions[bot] | chore(repo): update repository state [skip ci] |
-| [`8f58419`](https://github.com/tmdapple09/DREAMenginree2/commit/8f58419cc7cb9be015bd42e1528e91675a8c9485) | 2026-08-04T23:11:42-07:00 | tmdapple09 | Enhance sorting and add determinism strategy comments |
-| [`c2e625e`](https://github.com/tmdapple09/DREAMenginree2/commit/c2e625e2afcc7148613138a3a95b84d12b9ebd56) | 2026-08-05T06:00:31Z | DREAMengin-Bot | chore: repair TypeScript errors until green [skip ci] |
-| [`01cb025`](https://github.com/tmdapple09/DREAMenginree2/commit/01cb025af4dbb4fb4ba4fcb34ca17533cad609fa) | 2026-08-05T05:58:33Z | github-actions[bot] | chore(visual-schematic): auto-update file-level schematic [skip ci] [skip vercel] |
-| [`6218413`](https://github.com/tmdapple09/DREAMenginree2/commit/6218413df533dec00cfd4e8f09503c3f1a0d5501) | 2026-08-04T22:57:50-07:00 | tmdapple09 | Create semantic model reverse engineering workflow |
-| [`f985d1b`](https://github.com/tmdapple09/DREAMenginree2/commit/f985d1bd294a8e026c922231b08ed9e718296cff) | 2026-08-02T04:17:31Z | DREAMengin-Bot | chore: repair TypeScript errors until green [skip ci] |
-| [`2496016`](https://github.com/tmdapple09/DREAMenginree2/commit/24960169ee1eab96108395f1a6aa61bb1b6a95b9) | 2026-08-02T04:15:34Z | github-actions[bot] | chore(repo): update repository state [skip ci] |
+| [`b016ada`](https://github.com/tmdapple09/DREAMenginree2/commit/b016ada25ca90adcd445d9f42e610fee3fe2ed5a) | 2026-12-09T19:51:40Z | zeta-pipeline-bot | zeta: run 266, total 133962 zeros |
+| [`3bebc78`](https://github.com/tmdapple09/DREAMenginree2/commit/3bebc78db79140d398111a6cd9d31f7c47bf6cea) | 2026-12-09T03:12:04Z | zeta-pipeline-bot | zeta: run 265, total 133462 zeros |
+| [`38d4252`](https://github.com/tmdapple09/DREAMenginree2/commit/38d42523075c073d4008cba67729fc406796c6bd) | 2026-12-08T17:33:08Z | zeta-pipeline-bot | zeta: run 264, total 132962 zeros |
+| [`3f34b58`](https://github.com/tmdapple09/DREAMenginree2/commit/3f34b58abad59969655a72e6f462e75df6fb9022) | 2026-12-08T06:27:02Z | zeta-pipeline-bot | zeta: run 263, total 132462 zeros |
+| [`e7cb6fe`](https://github.com/tmdapple09/DREAMenginree2/commit/e7cb6fe9d3daacfae27f518450d3395b18a6de12) | 2026-12-07T18:16:05Z | zeta-pipeline-bot | zeta: run 262, total 131962 zeros |
+| [`fa84aaf`](https://github.com/tmdapple09/DREAMenginree2/commit/fa84aafaabe6bb5f178828dfbae5d7974e248d4a) | 2026-12-07T05:26:44Z | zeta-pipeline-bot | zeta: run 261, total 131462 zeros |
+| [`1cbe088`](https://github.com/tmdapple09/DREAMenginree2/commit/1cbe088ad95b788ca6e3dfc0ba358eaf411d1fd3) | 2026-12-07T00:10:03Z | zeta-pipeline-bot | zeta: run 260, total 130962 zeros |
+| [`fce95db`](https://github.com/tmdapple09/DREAMenginree2/commit/fce95db3d140c98d072a70ceb99e1be1b27132bb) | 2026-12-06T15:13:43Z | zeta-pipeline-bot | zeta: run 259, total 130462 zeros |
 
 ## README Generation Contract
 
