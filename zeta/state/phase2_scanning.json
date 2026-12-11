@@ -3,72 +3,87 @@
     {
       "index_range": [
         0,
-        29
+        0
       ],
       "spacings": [
-        0.743784,
-        0.420744,
-        0.557888,
-        0.402392,
-        0.4,
-        0.727738,
-        0.752072,
-        0.519212,
-        0.638058,
-        0.739998,
-        0.919103,
-        0.098587,
-        1.155417,
-        0.704958,
-        0.536983,
-        0.870612,
-        0.452578,
-        0.616938,
-        0.52092,
-        0.523345,
-        1.139231,
-        0.29127,
-        0.864639,
-        0.338939,
-        1.3,
-        0.559845,
-        0.380804,
-        0.751124,
-        0.298886,
-        0.789555,
-        0.235855,
-        0.940658,
-        0.359484
+        0.0
       ],
-      "why_notable": "The spacings show a range of values with no clear clustering pattern."
+      "why_notable": "The first spacing is 0.0, which is unusual and may indicate a starting point or a data collection issue."
+    },
+    {
+      "index_range": [
+        1,
+        10
+      ],
+      "spacings": [
+        0.753061,
+        0.4178,
+        0.570237,
+        0.590003,
+        0.392937,
+        1.027341,
+        0.670303,
+        0.503854,
+        0.530342,
+        0.340002
+      ],
+      "why_notable": "This cluster has a mix of small to moderate spacings, with no clear pattern."
+    },
+    {
+      "index_range": [
+        11,
+        20
+      ],
+      "spacings": [
+        0.240003,
+        1.39944,
+        0.597325,
+        0.578002,
+        0.739959,
+        0.624995,
+        0.633001,
+        1.198999,
+        0.29422,
+        0.160002
+      ],
+      "why_notable": "This cluster includes a large gap of 1.39944 and very small gaps like 0.160002, indicating variability."
+    },
+    {
+      "index_range": [
+        21,
+        30
+      ],
+      "spacings": [
+        0.499999,
+        0.999997,
+        1.039999,
+        0.941417,
+        0.360001,
+        0.570002,
+        0.732001,
+        0.333333,
+        0.599999,
+        1.000001
+      ],
+      "why_notable": "This cluster has spacings close to 1.0, which is notable given the previous variability."
     }
   ],
   "large_gaps": [
     {
       "index": 11,
-      "gap": 0.098587,
-      "relative_to_mean": 0.0419
-    },
-    {
-      "index": 12,
-      "gap": 1.155417,
-      "relative_to_mean": 0.4884
-    },
-    {
-      "index": 24,
-      "gap": 1.3,
-      "relative_to_mean": 0.5515
+      "gap": 1.39944,
+      "relative_to_mean": 0.591
     }
   ],
   "periodicity_observed": false,
   "anomalies": [
-    "The spacing at index 12 (1.155417) is significantly larger than the mean spacing.",
-    "The spacing at index 24 (1.3) is also notably larger than the mean spacing."
+    "The first spacing of 0.0 is unusual and may indicate a data collection issue.",
+    "The large gap of 1.39944 at index 11 is significantly larger than the mean spacing."
   ],
-  "notes": "The recent 30 spacings show a varied distribution with no clear periodicity. There are a few large gaps, particularly at indices 12 and 24, which are significantly larger than the mean spacing. These large gaps could indicate anomalies or outliers in the data.",
+  "notes": "The spacings_recent_30 data shows a mix of small, moderate, and large gaps, with no clear periodic pattern. The first spacing is 0.0, which is unusual and may indicate a starting point or a data collection issue. The largest gap of 1.39944 at index 11 is significantly larger than the mean spacing, indicating a potential anomaly.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-10T12:04:27Z"
+    "generated_at": "2026-12-11T05:08:50Z"
   }
 }
