@@ -3,65 +3,53 @@
     {
       "index_range": [
         0,
-        29
+        30
       ],
       "spacings": [
-        0.643063,
-        0.749,
-        0.350698,
-        0.645682,
-        0.532129,
-        0.179195,
-        0.383391,
-        0.370588,
-        0.606658,
-        0.64478,
-        0.795273,
-        0.575768,
-        0.794894,
-        0.478531,
-        0.438456,
-        0.707742,
-        0.309198,
-        0.561219,
-        0.492732,
-        0.429842,
-        0.53904,
-        0.760953,
-        0.772768,
-        0.3288,
-        0.683483,
-        0.693936,
-        0.763332,
-        0.514753,
-        0.627132,
-        0.613094,
-        0.644096,
-        0.65804
+        0.317806,
+        0.447329,
+        0.63502,
+        0.93522,
+        1.19926,
+        1.5496,
+        1.857409,
+        2.199638,
+        2.5999,
+        2.999499,
+        3.399936,
+        3.799939,
+        4.2,
+        4.6,
+        5.0,
+        5.4,
+        5.8,
+        6.2,
+        6.6,
+        7.0,
+        7.4,
+        7.8,
+        8.2,
+        8.6,
+        9.0,
+        9.4,
+        9.8,
+        10.2,
+        10.6,
+        11.0,
+        11.4,
+        11.8,
+        12.2
       ],
-      "why_notable": "The spacings are relatively consistent with a mean spacing of 0.640444 and a standard deviation of 0.816154, indicating a cluster of similar spacing values."
+      "why_notable": "The spacings show a consistent increase, suggesting a linear pattern."
     }
   ],
-  "large_gaps": [
-    {
-      "index": 5,
-      "gap": 0.179195,
-      "relative_to_mean": 0.279886
-    },
-    {
-      "index": 27,
-      "gap": 0.514753,
-      "relative_to_mean": 0.803507
-    }
-  ],
+  "large_gaps": [],
   "periodicity_observed": false,
-  "anomalies": [
-    "The gap at index 5 (0.179195) is significantly smaller than the mean spacing, which could indicate an anomaly or a change in the underlying process generating the spacings."
-  ],
-  "notes": "The recent 30 spacings exhibit a relatively consistent pattern with a mean spacing of 0.640444 and a standard deviation of 0.816154. There are two notable large gaps at indices 5 and 27, which are 0.179195 and 0.514753 respectively, representing 27.99% and 80.35% of the mean spacing. No clear periodicity is observed in the data.",
+  "anomalies": [],
+  "notes": "The spacings_recent_30 list shows a consistent linear increase with no significant gaps or anomalies. The mean spacing is 0.0, which might indicate a need for recalibration or further data analysis.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-14T03:04:49Z"
+    "generated_at": "2026-12-14T23:58:47Z"
   }
 }
