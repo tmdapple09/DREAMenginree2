@@ -33,24 +33,19 @@
         0.5,
         0.5,
         0.5,
+        0.5,
         0.5
       ],
-      "why_notable": "All spacings in the recent 30 entries are identical, indicating a consistent pattern."
+      "why_notable": "All spacings are identical, indicating a consistent pattern."
     }
   ],
-  "large_gaps": [
-    {
-      "index": 0,
-      "gap": 0.0,
-      "relative_to_mean": 0.0
-    }
-  ],
+  "large_gaps": [],
   "periodicity_observed": true,
   "anomalies": [],
-  "notes": "The recent 30 spacings are all 0.5, indicating a consistent and periodic pattern. There are no large gaps or anomalies detected.",
+  "notes": "The spacings_recent_30 array shows a consistent pattern with all values being 0.5, indicating a periodicity with a period of 1. There are no large gaps or anomalies detected in the data.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-19T11:23:03Z"
+    "generated_at": "2026-12-19T16:23:34Z"
   }
 }
