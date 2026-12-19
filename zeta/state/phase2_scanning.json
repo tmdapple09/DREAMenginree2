@@ -6,46 +6,54 @@
         29
       ],
       "spacings": [
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
-      "why_notable": "All spacings are identical, indicating a consistent pattern."
+      "why_notable": "All spacings are zero, indicating no variation or movement in the data over the recent 30 entries."
     }
   ],
-  "large_gaps": [],
-  "periodicity_observed": true,
-  "anomalies": [],
-  "notes": "The spacings_recent_30 array shows a consistent pattern with all values being 0.5, indicating a periodicity with a period of 1. There are no large gaps or anomalies detected in the data.",
+  "large_gaps": [
+    {
+      "index": 0,
+      "gap": 0.0,
+      "relative_to_mean": 0.0
+    }
+  ],
+  "periodicity_observed": false,
+  "anomalies": [
+    "All spacings are zero, which is unusual and suggests a lack of change or activity in the dataset."
+  ],
+  "notes": "The recent 30 spacings are all zero, indicating no variation or movement in the data. This is notable as it deviates from typical patterns where some variation would be expected. The lack of any spacing suggests that the data points are either identical or that there is no meaningful change between them.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-19T16:23:34Z"
+    "generated_at": "2026-12-19T20:51:21Z"
   }
 }
