@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-19T21:01:49Z",
-  "run_stamp": "20261219T210149Z",
+  "generated_at": "2026-12-20T02:45:42Z",
+  "run_stamp": "20261220T024542Z",
   "first_run": false,
-  "zeros_total": 144962,
+  "zeros_total": 145462,
   "zeros_added_this_run": 500,
   "model": "qwen2.5-coder:14b",
   "torridity": {
@@ -10,68 +10,38 @@
     "rho_c": 0.3613191634702832,
     "rho_c_source": "rho_obs at gamma_8",
     "rho_obs_first": 0.12903606048273306,
-    "rho_obs_last": 1.546785723949317,
+    "rho_obs_last": 1.5472778566788206,
     "rho_N_first": 0.034841593421766195,
-    "rho_N_last": 1.2811774934890807,
+    "rho_N_last": 1.2816581075619393,
     "residual_first": 0.09419446706096686,
-    "residual_last": 0.2656082304602363,
-    "residual_mean": 0.2615304326534091,
-    "residual_std": 0.005072700330548151,
+    "residual_last": 0.26561974911688124,
+    "residual_mean": 0.2615444692085866,
+    "residual_std": 0.0050696114953716325,
     "ratio_first": 3.7035062926290223,
-    "ratio_last": 1.2073157168386521,
-    "ratio_mean": 1.2320137105819604,
-    "ratio_std": 0.03284378496636347,
+    "ratio_last": 1.2072469620015605,
+    "ratio_mean": 1.2319286971329928,
+    "ratio_std": 0.032819227382895555,
     "ratio_max": 3.7035062926290223,
-    "ratio_min": 1.2073157168386521
+    "ratio_min": 1.2072469620015605
   },
   "phase1_extraction": {
-    "count": 144962,
+    "count": 145462,
     "first": 0.0,
-    "last": 104464.853812,
+    "last": 104789.678835,
     "min_gamma": 0.0,
-    "max_gamma": 104464.853812,
+    "max_gamma": 104789.678835,
     "mean_spacing_recent_30": 0.0,
     "std_spacing_recent_30": 0.0,
     "largest_gap_recent_30": 0.0,
     "smallest_gap_recent_30": 0.0,
     "spacings_recent_30": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
       0.0
     ],
     "predicted_mean_spacing": 0.0,
     "_meta": {
       "role": "extractor",
       "model": "qwen2.5-coder:14b",
-      "generated_at": "2026-12-19T20:48:48Z"
+      "generated_at": "2026-12-20T02:39:23Z"
     }
   },
   "phase2_scanning": {
@@ -79,40 +49,12 @@
       {
         "index_range": [
           0,
-          29
+          0
         ],
         "spacings": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
           0.0
         ],
-        "why_notable": "All spacings are zero, indicating no variation or movement in the data over the recent 30 entries."
+        "why_notable": "The spacing is consistently 0.0, indicating no variation or movement."
       }
     ],
     "large_gaps": [
@@ -124,13 +66,13 @@
     ],
     "periodicity_observed": false,
     "anomalies": [
-      "All spacings are zero, which is unusual and suggests a lack of change or activity in the dataset."
+      "The data shows no variation or movement, which is unusual given the count of 145462 entries."
     ],
-    "notes": "The recent 30 spacings are all zero, indicating no variation or movement in the data. This is notable as it deviates from typical patterns where some variation would be expected. The lack of any spacing suggests that the data points are either identical or that there is no meaningful change between them.",
+    "notes": "The data appears to be static, with all spacings being 0.0. This suggests that there is no change or progression in the values over the observed period, which is notable given the large count of entries.",
     "_meta": {
       "role": "scanner",
       "model": "qwen2.5-coder:14b",
-      "generated_at": "2026-12-19T20:51:21Z"
+      "generated_at": "2026-12-20T02:40:17Z"
     }
   },
   "phase3_analysis": {
@@ -141,78 +83,78 @@
     "spacing_consistent_with_gue": false,
     "mathematical_observations": [
       "The observed mean spacing is 0.0, which is significantly different from the predicted mean spacing based on the Riemann-von Mangoldt formula.",
-      "The standard deviation of the observed spacings is 0.0, which is far below the expected standard deviation of approximately 0.422 for the Gaussian Unitary Ensemble (GUE).",
-      "The data shows no variation or movement, which is unusual and deviates from typical patterns where some variation would be expected."
+      "The standard deviation of the observed spacing is 0.0, which is far below the expected standard deviation of approximately 0.422 for the Gaussian Unitary Ensemble (GUE).",
+      "The data shows no variation or movement, which is unusual given the large count of 145462 entries."
     ],
     "rh_status": {
       "is_proven": false,
       "is_disproven": false,
       "can_this_data_decide": false,
-      "reasoning": "The data consists of 30 entries with all spacings being zero, indicating no variation or movement. This lack of variation is not sufficient to either prove or disprove the Riemann Hypothesis. The Riemann Hypothesis is a statement about the distribution of prime numbers and their relationship to the zeros of the Riemann zeta function, which cannot be decided by a finite dataset."
+      "reasoning": "The data is static with no variation, which does not provide any information relevant to the Riemann Hypothesis. Finite data cannot decide the truth of the Riemann Hypothesis."
     },
     "what_would_be_needed": [
-      "A larger dataset with meaningful variation in spacings to make meaningful comparisons with theoretical predictions.",
-      "Data that exhibits the expected statistical properties of the Gaussian Unitary Ensemble (GUE) or other relevant statistical models.",
-      "Further analysis of the data to identify any underlying patterns or structures that could provide insights into the Riemann Hypothesis."
+      "Data that exhibits variation and follows the expected statistical distributions of the Riemann-zeta function.",
+      "A larger dataset with meaningful spacing variations to analyze the distribution and periodicity.",
+      "Further theoretical insights or computational methods to test the Riemann Hypothesis."
     ],
     "honest_limits": [
-      "Finite data cannot decide the Riemann Hypothesis due to the complexity and depth of the mathematical problem.",
-      "The current dataset lacks the necessary variation and complexity to draw meaningful conclusions about the Riemann Hypothesis.",
-      "Further research and data collection are required to make any progress on the Riemann Hypothesis."
+      "The current data does not provide any meaningful insights into the Riemann Hypothesis.",
+      "Finite data cannot be used to prove or disprove the Riemann Hypothesis.",
+      "The observed static nature of the data is not consistent with the expected behavior of the Riemann-zeta function."
     ],
     "_meta": {
       "role": "analyst",
       "model": "qwen2.5-coder:14b",
-      "generated_at": "2026-12-19T20:55:46Z"
+      "generated_at": "2026-12-20T02:42:32Z"
     }
   },
   "phase4_synthesis": {
     "final_status": {
       "riemann_hypothesis_solved": false,
       "confidence": 0.99,
-      "reasoning": "The dataset provided shows no variation or movement in the data over the recent 30 entries, with all spacings being zero. This lack of variation is insufficient to either prove or disprove the Riemann Hypothesis, which is a statement about the distribution of prime numbers and their relationship to the zeros of the Riemann zeta function. Finite data cannot decide such a complex mathematical problem."
+      "reasoning": "The data provided shows no variation or movement, which is inconsistent with the expected behavior of the Riemann-zeta function. Finite data cannot be used to prove or disprove the Riemann Hypothesis."
     },
     "confirmed_findings": [
       {
-        "finding": "The recent 30 spacings are all zero, indicating no variation or movement in the data.",
+        "finding": "The data is static with all spacings being 0.0, indicating no variation or movement.",
         "confidence": 1.0
       }
     ],
     "open_questions": [
-      "How can meaningful variation be introduced into the dataset to make comparisons with theoretical predictions?",
-      "What underlying patterns or structures in the data could provide insights into the Riemann Hypothesis?"
+      "What could cause such static data in the context of the Riemann-zeta function?",
+      "How can we generate meaningful data that exhibits variation and follows the expected statistical distributions?"
     ],
     "numerology_speculations": [
       {
-        "speculation": "The zeros of the Riemann zeta function might exhibit a hidden pattern that becomes apparent with a larger and more varied dataset.",
+        "speculation": "The static nature of the data might be related to a deeper mathematical pattern or symmetry in the Riemann-zeta function.",
         "confidence": 0.3,
         "speculative": true
       }
     ],
     "coding_practice_speculations": [
       {
-        "speculation": "Advanced AI models could potentially identify subtle patterns in the data that are not immediately apparent.",
+        "speculation": "The AI model used for extraction and analysis might benefit from more sophisticated algorithms to handle static or non-variant data.",
         "confidence": 0.3,
         "speculative": true
       }
     ],
     "physics_speculations": [
       {
-        "speculation": "There might be a connection between the distribution of zeros of the Riemann zeta function and physical phenomena, such as quantum systems.",
+        "speculation": "The static data could have implications for understanding the distribution of prime numbers and their connection to quantum systems.",
         "confidence": 0.3,
         "speculative": true
       }
     ],
-    "honest_summary": "The dataset provided shows no variation or movement in the data over the recent 30 entries, with all spacings being zero. This lack of variation is insufficient to either prove or disprove the Riemann Hypothesis, which is a statement about the distribution of prime numbers and their relationship to the zeros of the Riemann zeta function. Finite data cannot decide such a complex mathematical problem. Further research and data collection are required to make any progress on the Riemann Hypothesis.",
+    "honest_summary": "The provided data is static with no variation, which is inconsistent with the expected behavior of the Riemann-zeta function. This static nature does not provide any meaningful insights into the Riemann Hypothesis, and finite data cannot be used to prove or disprove it. Further theoretical insights or computational methods are needed to test the Riemann Hypothesis.",
     "next_realistic_steps": [
-      "Collect a larger dataset with meaningful variation in spacings to make meaningful comparisons with theoretical predictions.",
-      "Analyze the data to identify any underlying patterns or structures that could provide insights into the Riemann Hypothesis.",
-      "Explore the use of advanced AI models to identify subtle patterns in the data."
+      "Generate a larger dataset with meaningful spacing variations to analyze the distribution and periodicity.",
+      "Develop more sophisticated algorithms to handle static or non-variant data in AI models.",
+      "Explore the implications of the static data for understanding the distribution of prime numbers and their connection to quantum systems."
     ],
     "_meta": {
       "role": "synthesizer",
       "model": "qwen2.5-coder:14b",
-      "generated_at": "2026-12-19T21:01:42Z"
+      "generated_at": "2026-12-20T02:45:37Z"
     }
   }
 }
