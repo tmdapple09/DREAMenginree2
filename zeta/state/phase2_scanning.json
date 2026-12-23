@@ -3,221 +3,80 @@
     {
       "index_range": [
         0,
+        0
+      ],
+      "spacings": [
+        0.0
+      ],
+      "why_notable": "The first spacing is 0.0, which is unusual as it suggests no gap between the first two points."
+    },
+    {
+      "index_range": [
+        1,
+        10
+      ],
+      "spacings": [
+        0.629416,
+        0.498949,
+        0.817255,
+        0.940538,
+        0.639973,
+        0.399269,
+        0.38027,
+        0.660503,
+        0.759996
+      ],
+      "why_notable": "This cluster has a range of spacings that are relatively close to each other, with most values between 0.38 and 0.94."
+    },
+    {
+      "index_range": [
+        11,
         30
       ],
       "spacings": [
-        0.842777,
-        0.642677,
-        0.332539,
-        0.399954,
-        0.691748,
-        0.37996,
-        0.438162,
-        0.92985,
-        0.995586,
-        0.302392,
-        0.810839,
-        0.778751,
-        0.312092,
-        0.301508,
-        0.699999,
-        0.299999,
-        0.849082,
-        0.648965,
-        0.399999,
-        0.369999,
-        0.580551,
-        0.890342,
-        0.399999,
-        0.789999,
-        0.829999,
-        0.219999,
-        0.350001,
-        0.450001,
-        0.680001,
-        0.250001,
-        0.690001,
-        0.310001,
-        0.610001
+        0.154837,
+        0.891528,
+        0.714219,
+        0.326966,
+        0.17731,
+        0.760537,
+        0.819093,
+        0.565135,
+        0.204255,
+        0.892232,
+        0.3169,
+        0.533734,
+        0.68705,
+        0.397158,
+        0.350451,
+        0.61649,
+        0.283802,
+        0.39118,
+        0.850183,
+        0.401869,
+        0.788873,
+        0.317238,
+        0.313158,
+        0.571299
       ],
-      "why_notable": "The spacings show a mix of short and long intervals, with no clear clustering pattern."
+      "why_notable": "This cluster has a wider range of spacings, with some values as low as 0.15 and as high as 0.89."
     }
   ],
   "large_gaps": [
     {
       "index": 0,
-      "gap": 0.842777,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 1,
-      "gap": 0.642677,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 2,
-      "gap": 0.332539,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 3,
-      "gap": 0.399954,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 4,
-      "gap": 0.691748,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 5,
-      "gap": 0.37996,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 6,
-      "gap": 0.438162,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 7,
-      "gap": 0.92985,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 8,
-      "gap": 0.995586,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 9,
-      "gap": 0.302392,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 10,
-      "gap": 0.810839,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 11,
-      "gap": 0.778751,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 12,
-      "gap": 0.312092,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 13,
-      "gap": 0.301508,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 14,
-      "gap": 0.699999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 15,
-      "gap": 0.299999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 16,
-      "gap": 0.849082,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 17,
-      "gap": 0.648965,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 18,
-      "gap": 0.399999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 19,
-      "gap": 0.369999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 20,
-      "gap": 0.580551,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 21,
-      "gap": 0.890342,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 22,
-      "gap": 0.399999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 23,
-      "gap": 0.789999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 24,
-      "gap": 0.829999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 25,
-      "gap": 0.219999,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 26,
-      "gap": 0.350001,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 27,
-      "gap": 0.450001,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 28,
-      "gap": 0.680001,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 29,
-      "gap": 0.250001,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 30,
-      "gap": 0.690001,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 31,
-      "gap": 0.310001,
-      "relative_to_mean": 0.0
-    },
-    {
-      "index": 32,
-      "gap": 0.610001,
+      "gap": 0.0,
       "relative_to_mean": 0.0
     }
   ],
   "periodicity_observed": false,
   "anomalies": [
-    "The spacings show a mix of short and long intervals, with no clear clustering pattern."
+    "The first spacing of 0.0 is an anomaly as it indicates no gap between the first two points."
   ],
-  "notes": "The spacings_recent_30 data shows a variety of intervals with no clear clustering or periodic pattern. The large gaps are noted, but there is no significant periodicity observed. The mean and standard deviation of the spacings are both zero, which may indicate an issue with the data collection or processing.",
+  "notes": "The spacings_recent_30 data shows a mix of clusters with varying spacing values. The first spacing is notably 0.0, which is an anomaly. The subsequent spacings are more varied, with some clusters having relatively consistent spacing and others with larger variations. There is no clear periodicity observed in the data.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-23T04:11:50Z"
+    "generated_at": "2026-12-23T13:02:15Z"
   }
 }
