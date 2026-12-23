@@ -3,29 +3,221 @@
     {
       "index_range": [
         0,
-        0
+        30
       ],
       "spacings": [
-        0.0
+        0.842777,
+        0.642677,
+        0.332539,
+        0.399954,
+        0.691748,
+        0.37996,
+        0.438162,
+        0.92985,
+        0.995586,
+        0.302392,
+        0.810839,
+        0.778751,
+        0.312092,
+        0.301508,
+        0.699999,
+        0.299999,
+        0.849082,
+        0.648965,
+        0.399999,
+        0.369999,
+        0.580551,
+        0.890342,
+        0.399999,
+        0.789999,
+        0.829999,
+        0.219999,
+        0.350001,
+        0.450001,
+        0.680001,
+        0.250001,
+        0.690001,
+        0.310001,
+        0.610001
       ],
-      "why_notable": "The spacing is consistently zero, indicating no change or event occurred."
+      "why_notable": "The spacings show a mix of short and long intervals, with no clear clustering pattern."
     }
   ],
   "large_gaps": [
     {
       "index": 0,
-      "gap": 0.0,
+      "gap": 0.842777,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 1,
+      "gap": 0.642677,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 2,
+      "gap": 0.332539,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 3,
+      "gap": 0.399954,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 4,
+      "gap": 0.691748,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 5,
+      "gap": 0.37996,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 6,
+      "gap": 0.438162,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 7,
+      "gap": 0.92985,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 8,
+      "gap": 0.995586,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 9,
+      "gap": 0.302392,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 10,
+      "gap": 0.810839,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 11,
+      "gap": 0.778751,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 12,
+      "gap": 0.312092,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 13,
+      "gap": 0.301508,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 14,
+      "gap": 0.699999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 15,
+      "gap": 0.299999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 16,
+      "gap": 0.849082,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 17,
+      "gap": 0.648965,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 18,
+      "gap": 0.399999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 19,
+      "gap": 0.369999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 20,
+      "gap": 0.580551,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 21,
+      "gap": 0.890342,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 22,
+      "gap": 0.399999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 23,
+      "gap": 0.789999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 24,
+      "gap": 0.829999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 25,
+      "gap": 0.219999,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 26,
+      "gap": 0.350001,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 27,
+      "gap": 0.450001,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 28,
+      "gap": 0.680001,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 29,
+      "gap": 0.250001,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 30,
+      "gap": 0.690001,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 31,
+      "gap": 0.310001,
+      "relative_to_mean": 0.0
+    },
+    {
+      "index": 32,
+      "gap": 0.610001,
       "relative_to_mean": 0.0
     }
   ],
   "periodicity_observed": false,
   "anomalies": [
-    "The data shows no variation or change, which is unusual given the count of 149962 entries."
+    "The spacings show a mix of short and long intervals, with no clear clustering pattern."
   ],
-  "notes": "The dataset appears to have a consistent spacing of zero across all recent entries, which is unusual and may indicate a lack of activity or an error in data collection.",
+  "notes": "The spacings_recent_30 data shows a variety of intervals with no clear clustering or periodic pattern. The large gaps are noted, but there is no significant periodicity observed. The mean and standard deviation of the spacings are both zero, which may indicate an issue with the data collection or processing.",
   "_meta": {
     "role": "scanner",
     "model": "qwen2.5-coder:14b",
-    "generated_at": "2026-12-22T22:46:57Z"
+    "generated_at": "2026-12-23T04:11:50Z"
   }
 }
