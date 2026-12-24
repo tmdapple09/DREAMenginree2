@@ -7,7 +7,7 @@ import {
   flushQueue,
   getQueueStatus,
   isOnline,
-} from '../lib/runtime/offlineQueue';
+} from '../engine/runtime/offlineQueue';
 
 
 const localStorageStore: Record<string, string> = {};

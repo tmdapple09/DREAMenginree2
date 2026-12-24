@@ -10,7 +10,7 @@ import {
   getP95Latency,
   groupTracesByTraceId,
   getLogCountsBySeverity,
-} from '../lib/observability/collector';
+} from '../engine/observability/collector';
 
 beforeEach(() => { clearBuffers(); });
 

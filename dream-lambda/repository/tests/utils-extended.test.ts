@@ -12,7 +12,7 @@ import {
   groupBy,
   unique,
   assert,
-} from '../lib/utils';
+} from '../utils';
 
 
 describe('debounce', () => {

@@ -1,8 +1,8 @@
 
 
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { dropTargetRegistry } from '../lib/runtime/dropTargetRegistry';
-import type { DreamDrop } from '../lib/runtime/coercionTable';
+import { dropTargetRegistry } from '../engine/runtime/dropTargetRegistry';
+import type { DreamDrop } from '../engine/runtime/coercionTable';
 
 
 function makeDrop(type: DreamDrop['type'] = 'image'): DreamDrop {

@@ -197,22 +197,22 @@ describe('POST /api/gal', () => {
 
 describe('platform index revenue split', () => {
   it('exports logPhysicsExperiment', async () => {
-    const mod = await import('../lib/platform/index');
+    const mod = await import('../engins/gameengin/platform');
     expect(typeof mod.logPhysicsExperiment).toBe('function');
   });
 
   it('exports getFeed', async () => {
-    const mod = await import('../lib/platform/index');
+    const mod = await import('../engins/gameengin/platform');
     expect(typeof mod.getFeed).toBe('function');
   });
 
   it('exports syncToGlobalRegistry', async () => {
-    const mod = await import('../lib/platform/index');
+    const mod = await import('../engins/gameengin/platform');
     expect(typeof mod.syncToGlobalRegistry).toBe('function');
   });
 
   it('exports processAdOrder', async () => {
-    const mod = await import('../lib/platform/index');
+    const mod = await import('../engins/gameengin/platform');
     expect(typeof mod.processAdOrder).toBe('function');
   });
 });

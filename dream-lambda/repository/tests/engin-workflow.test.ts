@@ -12,7 +12,7 @@ import {
   WORKFLOW_CATALOG,
   HANDOFF_PATHS,
   STAGE_LABELS,
-} from '../lib/engins/workflowEngine';
+} from '../engins/rulesets/workflowEngine';
 
 const NOW = '2026-04-12T08:00:00.000Z';
 const LATER = '2026-04-12T09:00:00.000Z';

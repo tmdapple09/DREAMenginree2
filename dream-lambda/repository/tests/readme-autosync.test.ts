@@ -16,7 +16,7 @@ import {
   type DreamRenderMode,
   type DreamSurface,
   type DrEamsIntentType,
-} from '../lib/dreams/types';
+} from '../engine/dreams/types';
 
 
 

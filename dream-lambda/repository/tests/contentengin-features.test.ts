@@ -37,7 +37,7 @@ afterEach(() => {
 
 describe('transcriptEditor – parseSRT', () => {
   it('parses a basic SRT file into segments', async () => {
-    const { parseSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT } = await import('../engins/contentengin/content/transcriptEditor');
     const srt = `1\n00:00:00,000 --> 00:00:02,500\nHello world\n\n2\n00:00:03,000 --> 00:00:05,000\nFoo bar baz\n`;
     const segs = parseSRT(srt);
     expect(segs).toHaveLength(2);
@@ -50,20 +50,20 @@ describe('transcriptEditor – parseSRT', () => {
   });
 
   it('returns empty array for invalid SRT', async () => {
-    const { parseSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT } = await import('../engins/contentengin/content/transcriptEditor');
     expect(parseSRT('')).toHaveLength(0);
     expect(parseSRT('not an srt file at all')).toHaveLength(0);
   });
 
   it('strips HTML tags from subtitle text', async () => {
-    const { parseSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT } = await import('../engins/contentengin/content/transcriptEditor');
     const srt = `1\n00:00:00,000 --> 00:00:02,000\n<i>Hello</i> <b>world</b>\n`;
     const segs = parseSRT(srt);
     expect(segs[0].text).toBe('Hello world');
   });
 
   it('uses syllable-proportional timing (longer words get more time)', async () => {
-    const { parseSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT } = await import('../engins/contentengin/content/transcriptEditor');
     const srt = `1\n00:00:00,000 --> 00:00:06,000\na extraordinary\n`;
     const segs = parseSRT(srt);
     const [a, extraordinary] = segs[0].words;
@@ -71,7 +71,7 @@ describe('transcriptEditor – parseSRT', () => {
   });
 
   it('handles multi-line subtitle blocks', async () => {
-    const { parseSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT } = await import('../engins/contentengin/content/transcriptEditor');
     const srt = `1\n00:00:00,000 --> 00:00:03,000\nLine one\nLine two\n`;
     const segs = parseSRT(srt);
     expect(segs[0].text).toContain('Line one');
@@ -84,7 +84,7 @@ describe('transcriptEditor – parseSRT', () => {
 
 describe('transcriptEditor – parseVTT', () => {
   it('parses a WebVTT file into segments', async () => {
-    const { parseVTT } = await import('../lib/content/transcriptEditor');
+    const { parseVTT } = await import('../engins/contentengin/content/transcriptEditor');
     const vtt = `WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nOne two three\n\n00:00:03.000 --> 00:00:05.000\nFour five\n`;
     const segs = parseVTT(vtt);
     expect(segs).toHaveLength(2);
@@ -95,7 +95,7 @@ describe('transcriptEditor – parseVTT', () => {
   });
 
   it('strips VTT cue tags', async () => {
-    const { parseVTT } = await import('../lib/content/transcriptEditor');
+    const { parseVTT } = await import('../engins/contentengin/content/transcriptEditor');
     const vtt = `WEBVTT\n\n00:00:00.000 --> 00:00:02.000\n<v Speaker>Hello world</v>\n`;
     const segs = parseVTT(vtt);
     expect(segs[0].text).not.toContain('<v');
@@ -107,13 +107,13 @@ describe('transcriptEditor – parseVTT', () => {
 
 describe('transcriptEditor – computeCuts', () => {
   it('returns empty cuts when no words are deleted', async () => {
-    const { parseSRT, computeCuts } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, computeCuts } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHello world\n`);
     expect(computeCuts(segs, new Set())).toHaveLength(0);
   });
 
   it('computes a single cut when one word is deleted', async () => {
-    const { parseSRT, computeCuts } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, computeCuts } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHello world\n`);
     const firstWordIdx = segs[0].words[0].index;
     const cuts = computeCuts(segs, new Set([firstWordIdx]));
@@ -122,14 +122,14 @@ describe('transcriptEditor – computeCuts', () => {
   });
 
   it('merges adjacent word deletions into a single cut', async () => {
-    const { parseSRT, computeCuts } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, computeCuts } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:03,000\nOne two three\n`);
     const cuts = computeCuts(segs, new Set(segs[0].words.map((w) => w.index)));
     expect(cuts).toHaveLength(1);
   });
 
   it('produces separate cuts for non-adjacent deletions', async () => {
-    const { parseSRT, computeCuts } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, computeCuts } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:01:00,000\nA B C D E F G\n`);
     const words = segs[0].words;
     
@@ -143,7 +143,7 @@ describe('transcriptEditor – computeCuts', () => {
 
 describe('transcriptEditor – applyEditsToSegments', () => {
   it('removes deleted words from segment text', async () => {
-    const { parseSRT, applyEditsToSegments } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, applyEditsToSegments } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:03,000\nHello world foo\n`);
     const toDelete = new Set([segs[0].words[1].index]); 
     const result = applyEditsToSegments(segs, toDelete);
@@ -152,7 +152,7 @@ describe('transcriptEditor – applyEditsToSegments', () => {
   });
 
   it('drops an entire segment if all words are deleted', async () => {
-    const { parseSRT, applyEditsToSegments } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, applyEditsToSegments } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHello\n\n2\n00:00:02,000 --> 00:00:04,000\nworld\n`);
     const toDelete = new Set([segs[0].words[0].index]);
     const result = applyEditsToSegments(segs, toDelete);
@@ -161,7 +161,7 @@ describe('transcriptEditor – applyEditsToSegments', () => {
   });
 
   it('returns all segments unchanged when deletedIdx is empty', async () => {
-    const { parseSRT, applyEditsToSegments } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, applyEditsToSegments } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHello world\n`);
     const result = applyEditsToSegments(segs, new Set());
     expect(result).toHaveLength(1);
@@ -174,7 +174,7 @@ describe('transcriptEditor – applyEditsToSegments', () => {
 
 describe('transcriptEditor – exportSRT', () => {
   it('produces valid SRT text that can be re-parsed', async () => {
-    const { parseSRT, exportSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, exportSRT } = await import('../engins/contentengin/content/transcriptEditor');
     const orig = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHello world\n\n2\n00:00:03,000 --> 00:00:05,000\nFoo bar\n`);
     const exported = exportSRT(orig);
     const reparsed = parseSRT(exported);
@@ -184,13 +184,13 @@ describe('transcriptEditor – exportSRT', () => {
   });
 
   it('SRT output contains --> arrow separators', async () => {
-    const { parseSRT, exportSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, exportSRT } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nTest\n`);
     expect(exportSRT(segs)).toContain('-->');
   });
 
   it('renumbers segments sequentially from 1', async () => {
-    const { parseSRT, applyEditsToSegments, exportSRT } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, applyEditsToSegments, exportSRT } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:01,000\nHello\n\n2\n00:00:01,000 --> 00:00:02,000\nWorld\n`);
     const edited = applyEditsToSegments(segs, new Set());
     const srt = exportSRT(edited);
@@ -203,7 +203,7 @@ describe('transcriptEditor – exportSRT', () => {
 
 describe('transcriptEditor – searchTranscript', () => {
   it('returns matching word entries', async () => {
-    const { parseSRT, searchTranscript } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, searchTranscript } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHello world\n\n2\n00:00:02,000 --> 00:00:04,000\nworld again\n`);
     const results = searchTranscript(segs, 'world');
     expect(results).toHaveLength(2);
@@ -211,14 +211,14 @@ describe('transcriptEditor – searchTranscript', () => {
   });
 
   it('returns empty array for empty query', async () => {
-    const { parseSRT, searchTranscript } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, searchTranscript } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHello world\n`);
     expect(searchTranscript(segs, '')).toHaveLength(0);
     expect(searchTranscript(segs, '   ')).toHaveLength(0);
   });
 
   it('is case-insensitive', async () => {
-    const { parseSRT, searchTranscript } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, searchTranscript } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:02,000\nHELLO\n`);
     expect(searchTranscript(segs, 'hello')).toHaveLength(1);
   });
@@ -229,20 +229,20 @@ describe('transcriptEditor – searchTranscript', () => {
 
 describe('transcriptEditor – utilities', () => {
   it('segmentsToPlainText joins segment texts with spaces', async () => {
-    const { parseSRT, segmentsToPlainText } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, segmentsToPlainText } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:00,000 --> 00:00:01,000\nHello\n\n2\n00:00:01,000 --> 00:00:02,000\nworld\n`);
     expect(segmentsToPlainText(segs)).toBe('Hello world');
   });
 
   it('totalDurationMs returns end minus start of first/last segment', async () => {
-    const { parseSRT, totalDurationMs } = await import('../lib/content/transcriptEditor');
+    const { parseSRT, totalDurationMs } = await import('../engins/contentengin/content/transcriptEditor');
     const segs = parseSRT(`1\n00:00:01,000 --> 00:00:03,000\nHello world\n`);
     
     expect(totalDurationMs(segs)).toBe(2000);
   });
 
   it('totalDurationMs returns 0 for empty segments', async () => {
-    const { totalDurationMs } = await import('../lib/content/transcriptEditor');
+    const { totalDurationMs } = await import('../engins/contentengin/content/transcriptEditor');
     expect(totalDurationMs([])).toBe(0);
   });
 });
@@ -346,19 +346,19 @@ describe('seoScorer – generateReport', () => {
 
 describe('voiceClone – estimateDurationSeconds', () => {
   it('returns positive duration for non-empty text', async () => {
-    const { estimateDurationSeconds } = await import('../lib/content/voiceClone');
+    const { estimateDurationSeconds } = await import('../engins/contentengin/content/voiceClone');
     expect(estimateDurationSeconds('Hello world this is a test')).toBeGreaterThan(0);
   });
 
   it('is proportional to word count', async () => {
-    const { estimateDurationSeconds } = await import('../lib/content/voiceClone');
+    const { estimateDurationSeconds } = await import('../engins/contentengin/content/voiceClone');
     const short = estimateDurationSeconds('one two');
     const long = estimateDurationSeconds('one two three four five six seven eight');
     expect(long).toBeGreaterThan(short);
   });
 
   it('returns 0 for empty string', async () => {
-    const { estimateDurationSeconds } = await import('../lib/content/voiceClone');
+    const { estimateDurationSeconds } = await import('../engins/contentengin/content/voiceClone');
     expect(estimateDurationSeconds('')).toBe(0);
   });
 });

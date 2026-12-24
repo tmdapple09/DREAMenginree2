@@ -10,7 +10,7 @@ import {
     isBelow,
     pickByBreakpoint,
     readViewportWidth,
-} from '../ui/responsive';
+} from '../components/ui-system/responsive';
 import { readInteractiveViewportHeight, readInteractiveViewportWidth } from '@/components/ui-system/runtimeViewport';
 
 

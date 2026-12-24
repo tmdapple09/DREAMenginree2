@@ -21,14 +21,14 @@ import {
   GlobalIllumProbes,
   AssetStreamManager,
   PhysicsMaterialSystem,
-} from '../lib/gameengin/power-systems';
+} from '../engins/gameengin/power-systems';
 import type {
   BTContext,
   BTNode,
   AnimationClip,
   LODObject,
   LODLevel,
-} from '../lib/gameengin/power-systems';
+} from '../engins/gameengin/power-systems';
 
 
 

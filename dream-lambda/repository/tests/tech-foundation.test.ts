@@ -378,7 +378,7 @@ describe('Client-heavy rendering strategy', () => {
 
 describe('AI Triad consensus derivation', () => {
   it('correctly derives consensus from votes', async () => {
-    const { deriveConsensus } = await import('../lib/supabase/vector');
+    const { deriveConsensus } = await import('../supabase/vector');
 
     
     expect(deriveConsensus('approve', 'approve', 'reject')).toBe('approved');

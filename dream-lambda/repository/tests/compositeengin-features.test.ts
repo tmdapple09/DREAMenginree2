@@ -36,7 +36,7 @@ ${frameData}`;
 
 describe('motionCapture – parseBVH', () => {
   it('parses a valid BVH string into a MocapClip', async () => {
-    const { parseBVH } = await import('../lib/composite/motionCapture');
+    const { parseBVH } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(3));
     expect(clip.root.name).toBe('Hips');
     expect(clip.frameCount).toBe(3);
@@ -47,12 +47,12 @@ describe('motionCapture – parseBVH', () => {
   });
 
   it('throws a descriptive error on invalid BVH', async () => {
-    const { parseBVH } = await import('../lib/composite/motionCapture');
+    const { parseBVH } = await import('../engins/contentengin/composite/motionCapture');
     expect(() => parseBVH('not a bvh file')).toThrow();
   });
 
   it('builds correct channelOffsets map', async () => {
-    const { parseBVH } = await import('../lib/composite/motionCapture');
+    const { parseBVH } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(2));
     expect(clip.channelOffsets.get('Hips')).toBe(0);
     expect(clip.channelOffsets.get('Spine')).toBe(6);
@@ -64,7 +64,7 @@ describe('motionCapture – parseBVH', () => {
 
 describe('motionCapture – getFramePose', () => {
   it('extracts correct transforms for frame 0', async () => {
-    const { parseBVH, getFramePose } = await import('../lib/composite/motionCapture');
+    const { parseBVH, getFramePose } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(3));
     const pose = getFramePose(clip, 0);
     expect(pose.frame).toBe(0);
@@ -72,7 +72,7 @@ describe('motionCapture – getFramePose', () => {
   });
 
   it('extracts different translation for frame 2', async () => {
-    const { parseBVH, getFramePose } = await import('../lib/composite/motionCapture');
+    const { parseBVH, getFramePose } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(3));
     const p0 = getFramePose(clip, 0);
     const p2 = getFramePose(clip, 2);
@@ -84,14 +84,14 @@ describe('motionCapture – getFramePose', () => {
   });
 
   it('clamps out-of-bounds frames to valid range', async () => {
-    const { parseBVH, getFramePose } = await import('../lib/composite/motionCapture');
+    const { parseBVH, getFramePose } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(3));
     expect(getFramePose(clip, -10).frame).toBe(0);
     expect(getFramePose(clip, 999).frame).toBe(2);
   });
 
   it('returns one joint transform per joint in the skeleton', async () => {
-    const { parseBVH, getFramePose } = await import('../lib/composite/motionCapture');
+    const { parseBVH, getFramePose } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(2));
     const pose = getFramePose(clip, 0);
     expect(pose.joints).toHaveLength(2); 
@@ -103,7 +103,7 @@ describe('motionCapture – getFramePose', () => {
 
 describe('motionCapture – retargetClip', () => {
   it('scales positional channels proportionally', async () => {
-    const { parseBVH, getFramePose, retargetClip } = await import('../lib/composite/motionCapture');
+    const { parseBVH, getFramePose, retargetClip } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(2));
     const orig = getFramePose(clip, 1).joints.find((j) => j.jointName === 'Hips')!.translation;
     const scaled = retargetClip(clip, 2.0);
@@ -113,7 +113,7 @@ describe('motionCapture – retargetClip', () => {
   });
 
   it('scale=1.0 produces identical motion data', async () => {
-    const { parseBVH, retargetClip } = await import('../lib/composite/motionCapture');
+    const { parseBVH, retargetClip } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(2));
     const scaled = retargetClip(clip, 1.0);
     expect(scaled.motion).toEqual(clip.motion);
@@ -122,7 +122,7 @@ describe('motionCapture – retargetClip', () => {
 
 describe('motionCapture – exportBVH', () => {
   it('produces a round-trip parseable BVH string', async () => {
-    const { parseBVH, exportBVH } = await import('../lib/composite/motionCapture');
+    const { parseBVH, exportBVH } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(3));
     const exported = exportBVH(clip);
     const reparse = parseBVH(exported);
@@ -132,7 +132,7 @@ describe('motionCapture – exportBVH', () => {
   });
 
   it('contains HIERARCHY and MOTION sections', async () => {
-    const { parseBVH, exportBVH } = await import('../lib/composite/motionCapture');
+    const { parseBVH, exportBVH } = await import('../engins/contentengin/composite/motionCapture');
     const text = exportBVH(parseBVH(makeBVH(2)));
     expect(text).toContain('HIERARCHY');
     expect(text).toContain('MOTION');
@@ -142,7 +142,7 @@ describe('motionCapture – exportBVH', () => {
 
 describe('motionCapture – clipSummary', () => {
   it('returns correct joint count and duration', async () => {
-    const { parseBVH, clipSummary } = await import('../lib/composite/motionCapture');
+    const { parseBVH, clipSummary } = await import('../engins/contentengin/composite/motionCapture');
     const clip = parseBVH(makeBVH(30));
     const s = clipSummary(clip);
     expect(s.jointCount).toBe(2);
@@ -157,7 +157,7 @@ describe('motionCapture – clipSummary', () => {
 
 describe('compositor – node graph', () => {
   it('creates a node with correct defaults', async () => {
-    const { createNode } = await import('../lib/composite/compositor');
+    const { createNode } = await import('../engins/contentengin/composite/compositor');
     const n = createNode('Over', 'My Over');
     expect(n.type).toBe('Over');
     expect(n.label).toBe('My Over');
@@ -168,7 +168,7 @@ describe('compositor – node graph', () => {
   });
 
   it('addNode appends to nodes array', async () => {
-    const { createGraph, createNode, addNode } = await import('../lib/composite/compositor');
+    const { createGraph, createNode, addNode } = await import('../engins/contentengin/composite/compositor');
     let g = createGraph('Test');
     const n = createNode('MediaIn');
     g = addNode(g, n);
@@ -176,7 +176,7 @@ describe('compositor – node graph', () => {
   });
 
   it('connectNodes wires input slot', async () => {
-    const { createGraph, createNode, addNode, connectNodes } = await import('../lib/composite/compositor');
+    const { createGraph, createNode, addNode, connectNodes } = await import('../engins/contentengin/composite/compositor');
     let g = createGraph();
     const a = createNode('MediaIn', 'A');
     const b = createNode('MediaIn', 'B');
@@ -187,7 +187,7 @@ describe('compositor – node graph', () => {
   });
 
   it('disconnectInput removes connection', async () => {
-    const { createGraph, createNode, addNode, connectNodes, disconnectInput } = await import('../lib/composite/compositor');
+    const { createGraph, createNode, addNode, connectNodes, disconnectInput } = await import('../engins/contentengin/composite/compositor');
     let g = createGraph();
     const a = createNode('MediaIn');
     const over = createNode('Over');
@@ -198,7 +198,7 @@ describe('compositor – node graph', () => {
   });
 
   it('setParam updates parameter value', async () => {
-    const { createGraph, createNode, addNode, setParam } = await import('../lib/composite/compositor');
+    const { createGraph, createNode, addNode, setParam } = await import('../engins/contentengin/composite/compositor');
     let g = createGraph();
     const n = createNode('ColorCorrect');
     g = addNode(g, n);
@@ -207,7 +207,7 @@ describe('compositor – node graph', () => {
   });
 
   it('topologicalSort orders source before sink', async () => {
-    const { createGraph, createNode, addNode, connectNodes, topologicalSort } = await import('../lib/composite/compositor');
+    const { createGraph, createNode, addNode, connectNodes, topologicalSort } = await import('../engins/contentengin/composite/compositor');
     let g = createGraph();
     const src = createNode('MediaIn', 'Source');
     const out = createNode('Output', 'Output');
@@ -218,7 +218,7 @@ describe('compositor – node graph', () => {
   });
 
   it('graphSummary returns a non-empty string', async () => {
-    const { createGraph, createNode, addNode, graphSummary } = await import('../lib/composite/compositor');
+    const { createGraph, createNode, addNode, graphSummary } = await import('../engins/contentengin/composite/compositor');
     let g = createGraph('My Comp');
     g = addNode(g, createNode('MediaIn'));
     expect(graphSummary(g).length).toBeGreaterThan(5);
@@ -230,14 +230,14 @@ describe('compositor – node graph', () => {
 
 describe('rotoscope', () => {
   it('createProject returns empty layer list', async () => {
-    const { createProject } = await import('../lib/composite/rotoscope');
+    const { createProject } = await import('../engins/contentengin/composite/rotoscope');
     const p = createProject('Test', 1920, 1080, 100, 24);
     expect(p.layers).toHaveLength(0);
     expect(p.frameCount).toBe(100);
   });
 
   it('addLayer appends a visible layer', async () => {
-    const { createProject, addLayer } = await import('../lib/composite/rotoscope');
+    const { createProject, addLayer } = await import('../engins/contentengin/composite/rotoscope');
     const p = addLayer(createProject('Test', 1920, 1080, 50, 24), 'Actor A');
     expect(p.layers).toHaveLength(1);
     expect(p.layers[0].name).toBe('Actor A');
@@ -245,7 +245,7 @@ describe('rotoscope', () => {
   });
 
   it('setKeyframe stores shape on the correct frame', async () => {
-    const { createProject, addLayer, setKeyframe } = await import('../lib/composite/rotoscope');
+    const { createProject, addLayer, setKeyframe } = await import('../engins/contentengin/composite/rotoscope');
     let p = addLayer(createProject('T', 1920, 1080, 50, 24), 'Actor');
     const layerId = p.layers[0].id;
     const shape = { frame: 10, points: [], inverted: false, feather: 0 };
@@ -255,13 +255,13 @@ describe('rotoscope', () => {
   });
 
   it('interpolateShape returns null when no keyframes exist', async () => {
-    const { createProject, addLayer, interpolateShape } = await import('../lib/composite/rotoscope');
+    const { createProject, addLayer, interpolateShape } = await import('../engins/contentengin/composite/rotoscope');
     const p = addLayer(createProject('T', 1920, 1080, 50, 24), 'Empty');
     expect(interpolateShape(p.layers[0], 5)).toBeNull();
   });
 
   it('interpolateShape returns exact keyframe points at a keyframe', async () => {
-    const { createProject, addLayer, setKeyframe, interpolateShape } = await import('../lib/composite/rotoscope');
+    const { createProject, addLayer, setKeyframe, interpolateShape } = await import('../engins/contentengin/composite/rotoscope');
     let p = addLayer(createProject('T', 1920, 1080, 50, 24), 'Layer');
     const id = p.layers[0].id;
     const pts = [{ x: 0.3, y: 0.4, inTanX: 0, inTanY: 0, outTanX: 0, outTanY: 0 }];
@@ -271,7 +271,7 @@ describe('rotoscope', () => {
   });
 
   it('interpolateShape tweens between two keyframes', async () => {
-    const { createProject, addLayer, setKeyframe, interpolateShape } = await import('../lib/composite/rotoscope');
+    const { createProject, addLayer, setKeyframe, interpolateShape } = await import('../engins/contentengin/composite/rotoscope');
     let p = addLayer(createProject('T', 1920, 1080, 50, 24), 'L');
     const id = p.layers[0].id;
     const pt0 = { x: 0.0, y: 0.0, inTanX: 0, inTanY: 0, outTanX: 0, outTanY: 0 };
@@ -284,7 +284,7 @@ describe('rotoscope', () => {
   });
 
   it('removeKeyframe removes the keyframe from the layer', async () => {
-    const { createProject, addLayer, setKeyframe, removeKeyframe } = await import('../lib/composite/rotoscope');
+    const { createProject, addLayer, setKeyframe, removeKeyframe } = await import('../engins/contentengin/composite/rotoscope');
     let p = addLayer(createProject('T', 1920, 1080, 50, 24), 'L');
     const id = p.layers[0].id;
     p = setKeyframe(p, id, { frame: 5, points: [], inverted: false, feather: 0 });
@@ -293,7 +293,7 @@ describe('rotoscope', () => {
   });
 
   it('exportShapeSVG produces an SVG path string', async () => {
-    const { exportShapeSVG } = await import('../lib/composite/rotoscope');
+    const { exportShapeSVG } = await import('../engins/contentengin/composite/rotoscope');
     const shape = {
       frame: 0, inverted: false, feather: 0,
       points: [
@@ -308,7 +308,7 @@ describe('rotoscope', () => {
   });
 
   it('keyframeList returns sorted frame numbers', async () => {
-    const { createProject, addLayer, setKeyframe, keyframeList } = await import('../lib/composite/rotoscope');
+    const { createProject, addLayer, setKeyframe, keyframeList } = await import('../engins/contentengin/composite/rotoscope');
     let p = addLayer(createProject('T', 1920, 1080, 50, 24), 'L');
     const id = p.layers[0].id;
     p = setKeyframe(p, id, { frame: 20, points: [], inverted: false, feather: 0 });
@@ -322,7 +322,7 @@ describe('rotoscope', () => {
 
 describe('fxSimulation', () => {
   it('FX_PRESETS covers all 6 categories', async () => {
-    const { allCategories, FX_PRESETS } = await import('../lib/composite/fxSimulation');
+    const { allCategories, FX_PRESETS } = await import('../engins/contentengin/composite/fxSimulation');
     const cats = allCategories();
     expect(cats).toContain('fire');
     expect(cats).toContain('water');
@@ -334,14 +334,14 @@ describe('fxSimulation', () => {
   });
 
   it('presetsByCategory returns only presets of that category', async () => {
-    const { presetsByCategory } = await import('../lib/composite/fxSimulation');
+    const { presetsByCategory } = await import('../engins/contentengin/composite/fxSimulation');
     const fire = presetsByCategory('fire');
     expect(fire.every((p) => p.category === 'fire')).toBe(true);
     expect(fire.length).toBeGreaterThanOrEqual(1);
   });
 
   it('createSimulation creates idle sim with correct presetId', async () => {
-    const { createSimulation } = await import('../lib/composite/fxSimulation');
+    const { createSimulation } = await import('../engins/contentengin/composite/fxSimulation');
     const sim = createSimulation('fire_campfire', 'My Fire', 10, 30);
     expect(sim.state).toBe('idle');
     expect(sim.presetId).toBe('fire_campfire');
@@ -350,25 +350,25 @@ describe('fxSimulation', () => {
   });
 
   it('createSimulation throws for unknown preset id', async () => {
-    const { createSimulation } = await import('../lib/composite/fxSimulation');
+    const { createSimulation } = await import('../engins/contentengin/composite/fxSimulation');
     expect(() => createSimulation('not_a_real_preset')).toThrow();
   });
 
   it('setSimParam overrides a parameter', async () => {
-    const { createSimulation, setSimParam, getSimParam } = await import('../lib/composite/fxSimulation');
+    const { createSimulation, setSimParam, getSimParam } = await import('../engins/contentengin/composite/fxSimulation');
     const sim = createSimulation('fire_campfire');
     const updated = setSimParam(sim, 'intensity', 0.99);
     expect(getSimParam(updated, 'intensity')).toBe(0.99);
   });
 
   it('getSimParam returns preset default when not overridden', async () => {
-    const { createSimulation, getSimParam } = await import('../lib/composite/fxSimulation');
+    const { createSimulation, getSimParam } = await import('../engins/contentengin/composite/fxSimulation');
     const sim = createSimulation('fire_campfire');
     expect(getSimParam(sim, 'intensity')).toBe(0.6);
   });
 
   it('resetSimParams clears all overrides', async () => {
-    const { createSimulation, setSimParam, resetSimParams } = await import('../lib/composite/fxSimulation');
+    const { createSimulation, setSimParam, resetSimParams } = await import('../engins/contentengin/composite/fxSimulation');
     let sim = createSimulation('fire_campfire');
     sim = setSimParam(sim, 'intensity', 0.99);
     const reset = resetSimParams(sim);
@@ -381,7 +381,7 @@ describe('fxSimulation', () => {
 
 describe('matchmover', () => {
   it('createTrack returns empty unsolved track', async () => {
-    const { createTrack } = await import('../lib/composite/matchmover');
+    const { createTrack } = await import('../engins/contentengin/composite/matchmover');
     const t = createTrack('Shot 001', 1920, 1080, 100, 24);
     expect(t.trackPoints).toHaveLength(0);
     expect(t.isSolved).toBe(false);
@@ -389,7 +389,7 @@ describe('matchmover', () => {
   });
 
   it('addTrackPoint appends a named point', async () => {
-    const { createTrack, addTrackPoint } = await import('../lib/composite/matchmover');
+    const { createTrack, addTrackPoint } = await import('../engins/contentengin/composite/matchmover');
     const t = addTrackPoint(createTrack('S', 1920, 1080, 100), 'Corner A');
     expect(t.trackPoints).toHaveLength(1);
     expect(t.trackPoints[0].name).toBe('Corner A');
@@ -397,7 +397,7 @@ describe('matchmover', () => {
   });
 
   it('addSample appends and sorts samples by frame', async () => {
-    const { createTrack, addTrackPoint, addSample } = await import('../lib/composite/matchmover');
+    const { createTrack, addTrackPoint, addSample } = await import('../engins/contentengin/composite/matchmover');
     let t = addTrackPoint(createTrack('S', 1920, 1080, 100), 'Pt');
     const id = t.trackPoints[0].id;
     t = addSample(t, id, { frame: 10, x: 0.5, y: 0.3, confidence: 0.9 });
@@ -406,7 +406,7 @@ describe('matchmover', () => {
   });
 
   it('estimateCameraMotion returns motion estimates for tracked points', async () => {
-    const { createTrack, addTrackPoint, addSample, estimateCameraMotion } = await import('../lib/composite/matchmover');
+    const { createTrack, addTrackPoint, addSample, estimateCameraMotion } = await import('../engins/contentengin/composite/matchmover');
     let t = addTrackPoint(createTrack('S', 1920, 1080, 100), 'Pt');
     const id = t.trackPoints[0].id;
     t = addSample(t, id, { frame: 0, x: 0.1, y: 0.1, confidence: 1 });
@@ -418,7 +418,7 @@ describe('matchmover', () => {
   });
 
   it('exportTrackCSV contains header and sample rows', async () => {
-    const { createTrack, addTrackPoint, addSample, exportTrackCSV } = await import('../lib/composite/matchmover');
+    const { createTrack, addTrackPoint, addSample, exportTrackCSV } = await import('../engins/contentengin/composite/matchmover');
     let t = addTrackPoint(createTrack('S', 1920, 1080, 100), 'Wall');
     const id = t.trackPoints[0].id;
     t = addSample(t, id, { frame: 0, x: 0.5, y: 0.5, confidence: 0.95 });
@@ -428,14 +428,14 @@ describe('matchmover', () => {
   });
 
   it('trackSummary returns a non-empty descriptive string', async () => {
-    const { createTrack, trackSummary } = await import('../lib/composite/matchmover');
+    const { createTrack, trackSummary } = await import('../engins/contentengin/composite/matchmover');
     const s = trackSummary(createTrack('Shot 001', 1920, 1080, 100, 24));
     expect(s).toContain('Shot 001');
     expect(s).toContain('Unsolved');
   });
 
   it('computeHomography returns a 9-element array', async () => {
-    const { computeHomography } = await import('../lib/composite/matchmover');
+    const { computeHomography } = await import('../engins/contentengin/composite/matchmover');
     const src: [[number,number],[number,number],[number,number],[number,number]] = [
       [0, 0], [1, 0], [1, 1], [0, 1],
     ];

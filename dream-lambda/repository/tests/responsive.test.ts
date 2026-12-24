@@ -10,7 +10,7 @@ import {
   isBelow,
   pickByBreakpoint,
   readViewportWidth,
-} from '../lib/ui/responsive';
+} from '../components/ui-system/responsive';
 
 describe('responsive utilities', () => {
   describe('getBreakpoint', () => {

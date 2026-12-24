@@ -11,7 +11,7 @@ import {
   VERIFICATION_STRENGTH,
   SKIP_CREDIT_REWARDS,
   CPV_PRICING,
-} from '../lib/activity/types';
+} from '../dreamr/activity/types';
 import {
   calculateActivityPoints,
   getTierMultiplier,
@@ -21,14 +21,14 @@ import {
   getTierDisplayName,
   calculateDecayDate,
   isDecayed,
-} from '../lib/activity/scoring';
+} from '../dreamr/activity/scoring';
 import {
   calculateRealShitRate,
   formatRealShitRate,
   getAQSTier,
   formatAQS,
-} from '../lib/activity/aqs';
-import { estimateVisibilityScore } from '../lib/activity/visibility-score';
+} from '../dreamr/activity/aqs';
+import { estimateVisibilityScore } from '../dreamr/activity/visibility-score';
 
 describe('Activity-First Protocol - Tier System', () => {
   it('should have correct tier multipliers', () => {

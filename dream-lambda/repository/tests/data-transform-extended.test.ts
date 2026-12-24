@@ -7,7 +7,7 @@ import {
   normalizeBuffer,
   computeBufferStats,
   zscore,
-} from '../lib/data-transform';
+} from '../engine/data-transform';
 
 
 describe('encodeToLedger (improvement 1)', () => {

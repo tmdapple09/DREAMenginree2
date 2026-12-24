@@ -68,12 +68,12 @@ describe('instanceManager — source API surface', () => {
 
 describe('instanceManager — logic validation', () => {
   it('buildInstanceKey produces expected format', async () => {
-    const { buildInstanceKey } = await import('../lib/runtime/instanceManager');
+    const { buildInstanceKey } = await import('../engine/runtime/instanceManager');
     expect(buildInstanceKey('StarMakerEngin', 'abc-123')).toBe('StarMakerEngin:abc-123');
   });
 
   it('spawn returns same instance for duplicate key', async () => {
-    const { useInstanceManager } = await import('../lib/runtime/instanceManager');
+    const { useInstanceManager } = await import('../engine/runtime/instanceManager');
     const { spawn } = useInstanceManager.getState();
     const a = spawn('LabEngin', 'test-dup', 'homedream', 'solo');
     const b = spawn('LabEngin', 'test-dup', 'dreamspace', 'coop');
@@ -83,7 +83,7 @@ describe('instanceManager — logic validation', () => {
   });
 
   it('destroy removes instance from store', async () => {
-    const { useInstanceManager } = await import('../lib/runtime/instanceManager');
+    const { useInstanceManager } = await import('../engine/runtime/instanceManager');
     const { spawn, destroy } = useInstanceManager.getState();
     spawn('CodeEngin', 'destroy-test', 'homedream', 'solo');
     destroy('CodeEngin:destroy-test');
@@ -92,7 +92,7 @@ describe('instanceManager — logic validation', () => {
   });
 
   it('getInstancesForEngin filters by enginName', async () => {
-    const { useInstanceManager } = await import('../lib/runtime/instanceManager');
+    const { useInstanceManager } = await import('../engine/runtime/instanceManager');
     const { spawn, getInstancesForEngin } = useInstanceManager.getState();
     spawn('BrandingEngin', 'filter-a', 'homedream', 'solo');
     spawn('BrandingEngin', 'filter-b', 'dreamspace', 'solo');

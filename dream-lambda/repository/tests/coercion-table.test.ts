@@ -5,7 +5,7 @@ import {
   coerceRawPayload,
   classifyDrop,
   type DreamDrop,
-} from '../lib/runtime/coercionTable';
+} from '../engine/runtime/coercionTable';
 
 describe('coerceRawPayload', () => {
   it('passes through an already-coerced DreamDrop', () => {
