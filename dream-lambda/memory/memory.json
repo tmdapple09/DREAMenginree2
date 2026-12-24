@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 122,
+ "rounds": 123,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -41,7 +41,20 @@
   "fold 2ca57e0d025dec38": "leans on a private type",
   "share RUNTIME_PATHS b05fdd909cbcf463": "leans on something private",
   "fold ee11299917aa86cb": "each one is kept apart by a key",
-  "share LIBRARY_SPOTLIGHT 4021d614967256c6": "leans on something private"
+  "share LIBRARY_SPOTLIGHT 4021d614967256c6": "leans on something private",
+  "fold 2bb3bb53bce43b0b": "leans on a private type",
+  "fold dd876a6dd1aa1afd": "each one is kept apart by a key",
+  "fold 5234ad67c0058d07": "leans on a private type",
+  "fold 2bfcd0ae6b719008": "leans on a private type",
+  "fold a856524200c9870f": "leans on a private type",
+  "fold 9b3e55a8bef600c0": "it leans on something that changes later",
+  "fold 8a67ce76d70929b4": "leans on a private type",
+  "fold 5f7dcc51b4588ab4": "leans on a private type",
+  "share readHistory 20c73ce296339bbb": "leans on something private",
+  "share FEATURES de80bf882c7f64c2": "leans on something private",
+  "fold 1e39873f11039fda": "leans on a private type",
+  "fold 3a7ee0d3eda68b4e": "too many kinds of input",
+  "fold 306e320575ed7073": "leans on a private type"
  },
  "jobs": {
   "write": {
@@ -61,16 +74,16 @@
    "kept": 16
   },
   "fold jsx": {
-   "tried": 17,
-   "kept": 17
+   "tried": 20,
+   "kept": 20
   },
   "fold sum": {
-   "tried": 14,
-   "kept": 12
+   "tried": 18,
+   "kept": 16
   },
   "fold style": {
-   "tried": 18,
-   "kept": 18
+   "tried": 20,
+   "kept": 20
   },
   "share hook": {
    "tried": 1,
@@ -83,6 +96,10 @@
   "share value": {
    "tried": 3,
    "kept": 3
+  },
+  "fold data": {
+   "tried": 2,
+   "kept": 2
   }
  },
  "history": [
@@ -182,6 +199,18 @@
    ],
    "asked": 55,
    "size": 721632
+  },
+  {
+   "round": 123,
+   "first": 0.4836,
+   "ten": 0.9084,
+   "bits": 2.9561,
+   "kept": 11,
+   "grew": [
+    "the file it is in → files those lean on → the parts in there"
+   ],
+   "asked": 55,
+   "size": 721178
   }
  ],
  "made": [
@@ -1071,6 +1100,120 @@
    "files": [
     "engins/engin.GameEngin.tsx"
    ]
+  },
+  {
+   "round": 123,
+   "how": "fold dc50277d5fde386f",
+   "what": "Wrote `SideCard` in `components/ui/dream.SideCard.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.SideCard.tsx",
+    "app/daydream/games/page.tsx",
+    "daydreams/games/page.tsx"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold 8a9fc35f2389ae05",
+   "what": "Wrote `SparklesCard` in `components/ui/dream.SparklesCard.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.SparklesCard.tsx",
+    "app/daydream/games/page.tsx",
+    "daydreams/games/page.tsx"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold aec4c69dd49ac06e",
+   "what": "Wrote `centeredCardStyle` in `engins/engin.BrandingEngin.tsx`. The same code was written out in 3 places in one file; they all use it now.",
+   "files": [
+    "engins/engin.BrandingEngin.tsx"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold 1e15195147a197e3",
+   "what": "Wrote `settledOf` in `utils/shared.ts`. The same code was written out in 3 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/edit-profiledream/page.tsx",
+    "components/panels/dream.panel.ProfilePanel.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold b70b72b9f2ed96c0",
+   "what": "Wrote `linkCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/about/page.tsx",
+    "app/settings/safety/page.tsx",
+    "components/panels/dream.panel.SafetyPanel.tsx"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold 354fdcf564c0d417",
+   "what": "Wrote `loadedOf` in `utils/shared.ts`. The same code was written out in 3 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/edit-profiledream/page.tsx",
+    "components/panels/dream.panel.ProfilePanel.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold b3aac880a088ab36",
+   "what": "Wrote `PencilBox` in `components/ui/dream.PencilBox.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.PencilBox.tsx",
+    "app/view-profile/page.tsx",
+    "coresurfaces/dreamsurface.ViewProfile.tsx"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold e7c529a13991e016",
+   "what": "Wrote `messageResponse` in `utils/messageResponse.ts`. The same code was written out in 10 places in 8 files; they all use it now.",
+   "files": [
+    "utils/messageResponse.ts",
+    "app/api/dreams/transfer/route.ts",
+    "app/api/home-layout/route.ts",
+    "app/api/platform/errors/route.ts",
+    "app/api/settings/appearance/route.ts",
+    "app/api/settings/feed/route.ts",
+    "app/api/settings/notifications/route.ts",
+    "app/api/settings/privacy/route.ts",
+    "app/api/user/layout/route.ts"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold 3dbfdda285e323ae",
+   "what": "Wrote `filesOf` in `engins/gameengin/brain-reader.ts`. The same code was written out in 8 places in one file; they all use it now.",
+   "files": [
+    "engins/gameengin/brain-reader.ts"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold 73a356a6c9f71143",
+   "what": "Wrote `crossOf` in `utils/shared.ts`. The same code was written out in 3 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "engine/navigation/manifold.ts",
+    "engins/isosurfaceDualContouring.ts",
+    "engins/shared.ts"
+   ]
+  },
+  {
+   "round": 123,
+   "how": "fold 39c2587a8827d9e4",
+   "what": "Wrote `binaryOf` in `engins/isosurfaceAssetPipeline.ts`. The same code was written out in 7 places in one file; they all use it now.",
+   "files": [
+    "engins/isosurfaceAssetPipeline.ts"
+   ]
   }
  ],
  "grown": [
@@ -1142,6 +1285,11 @@
    "file leans on file",
    "file holds part",
    "part uses part"
+  ],
+  [
+   "file",
+   "file leans on file",
+   "file holds part"
   ]
  ],
  "neurons_refused": {
@@ -1150,7 +1298,7 @@
   "file > file leans on file > file leaned on by file > file holds part": 1
  },
  "known": {
-  "print": "b0cafdae8c7f718c",
+  "print": "f4f2e108170919a5",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -1169,16 +1317,16 @@
   ]
  },
  "built": {
-  "print": "b0cafdae8c7f718c",
+  "print": "f4f2e108170919a5",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 480,
+ "tick": 520,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 480
+ "tick16": 520
 }

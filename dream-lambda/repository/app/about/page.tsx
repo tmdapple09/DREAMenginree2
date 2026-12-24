@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
+import { linkCardStyle } from '@/utils/shared';
 
 
 
@@ -275,7 +276,7 @@ export default function AboutPage( ){
             <div className="de-widget-body" style={{ padding: '6px 8px' }}>
               {spaces.map((page) => (
                 <Link key={page.name} href={page.path} style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", minHeight: 52, cursor: "pointer", borderRadius: 10, transition: "background 0.12s", textDecoration: "none" }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(42,138,184,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={linkCardStyle}>
                     <page.icon className="w-4 h-4" style={{ color: '#38bdf8' }} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>

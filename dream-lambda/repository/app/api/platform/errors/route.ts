@@ -2,8 +2,8 @@ import { createServerClient } from '@/supabase/server/serverClient';
 import { safeGetUser } from '@/supabase/client/safeGetUser';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
-import { toErrorMessage } from '@/utils/index';
 import { unauthorizedResponse } from '@/utils/unauthorizedResponse';
+import { messageResponse } from '@/utils/messageResponse';
 
 const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_STACK_LENGTH = 8_000;
@@ -14,7 +14,7 @@ async function assertAdmin(supabase: Awaited<ReturnType<typeof createServerClien
   if (!user) return unauthorizedResponse();
 
   const { data: isAdmin, error } = await supabase.rpc('is_admin');
-  if (error) return NextResponse.json({ ok: false, error: toErrorMessage(error) }, { status: 500 });
+  if (error) return messageResponse(error);
   if (!isAdmin) return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
 
   return null;
@@ -37,7 +37,7 @@ export async function GET( ): Promise<NextResponse> {
     .select('*')
     .order('created_at', { ascending: false })
     .limit(50);
-  if (error) return NextResponse.json({ ok: false, error: toErrorMessage(error) }, { status: 500 });
+  if (error) return messageResponse(error);
   return NextResponse.json({ ok: true, errors: data ?? [] });
 }
 
@@ -57,6 +57,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     stack,
     metadata,
   });
-  if (error) return NextResponse.json({ ok: false, error: toErrorMessage(error) }, { status: 500 });
+  if (error) return messageResponse(error);
   return NextResponse.json({ ok: true });
 }

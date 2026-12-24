@@ -4,7 +4,6 @@ import DreamWord from '@/components/ui/dream.DreamWord';
 import { createServerClient } from '@/supabase/server/serverClient';
 import { safeGetUser } from '@/supabase/client/safeGetUser';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Pencil } from 'lucide-react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
@@ -12,6 +11,7 @@ import { Suspense } from 'react';
 import { EyeBar } from '@/components/ui/dream.EyeBar';
 import { ShareRow } from '@/components/ui/dream.ShareRow';
 import { DceBox } from '@/components/ui/dream.DceBox';
+import { PencilBox } from '@/components/ui/dream.PencilBox';
 
 
 
@@ -263,27 +263,7 @@ export default async function ViewProfilePage( ){
       </div>
 
       
-      <div style={{ textAlign: 'center', marginTop: 32, padding: '0 16px' }}>
-        <Link
-          href="/edit-profiledream"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '10px 20px',
-            borderRadius: 9999,
-            background: 'linear-gradient(135deg, #c8981a, #e0b830)',
-            color: '#fff',
-            fontWeight: 700,
-            fontSize: 14,
-            textDecoration: 'none',
-            boxShadow: '0 4px 16px rgba(200,152,26,0.35)',
-          }}
-        >
-          <Pencil size={14} />
-          Return to EditProfileDream
-        </Link>
-      </div>
+      <PencilBox />
 
       
       <DceBox />

@@ -9,6 +9,7 @@ import { ChevronRight, FileText, Loader2, Shield } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { headerStyle } from '@/components/panels/shared';
+import { linkCardStyle } from '@/utils/shared';
 
 
 
@@ -56,7 +57,7 @@ export default function SafetyPanel( ){
           <div className="de-widget-header"><span className="de-widget-title">Community Policy</span></div>
           <div className="de-widget-body" style={{ padding: '4px 6px' }}>
             <button type="button" onClick={() => { window.location.href = '/policy'; }} className="de-row" style={{ borderRadius: 10, width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}>
-              <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(42,138,184,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={linkCardStyle}>
                 <FileText className="w-4 h-4" style={{ color: 'var(--de-accent)' }} />
               </div>
               <div style={{ flex: 1 }}><div className="text-sm font-semibold" style={{ color: 'var(--de-heading)' }}>Read the Policy</div><div className="text-xs" style={{ color: 'var(--de-text-dim)' }}>Full community + safety rules — TheBoogieMan.AI</div></div>

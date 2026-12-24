@@ -107,6 +107,10 @@ function lerpVec(a: Vec3, b: Vec3, t: number): Vec3 { return addVec(a, mulVec(su
 function finiteVec(v: Vec3): boolean { return Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z); }
 function triAreaSq(a: Vec3, b: Vec3, c: Vec3): number { if (!finiteVec(a) || !finiteVec(b) || !finiteVec(c)) return 0; return lenSq(crossVec(subVec(b, a), subVec(c, a))) * 0.25; }
 
+function binaryOf(nx: number, ny: number, width: number, height: number) {
+  return nx >= 0 && ny >= 0 && nx < width && ny < height;
+}
+
 export function analyzeImageMask(image: ImageData, name: string, url: string): SourceImageAsset {
   const maxSide = 64;
   const scale = Math.max(image.width, image.height) / maxSide;
@@ -154,7 +158,7 @@ export function analyzeImageMask(image: ImageData, name: string, url: string): S
     if (binary[i]) return clamp01(v);
     const x = i % width;
     const y = Math.floor(i / width);
-    const ns = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].filter(([nx, ny]) => nx >= 0 && ny >= 0 && nx < width && ny < height && binary[ny * width + nx]);
+    const ns = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].filter(([nx, ny]) => binaryOf(nx, ny, width, height) && binary[ny * width + nx]);
     return ns.length ? clamp01(ns.reduce((s, [nx, ny]) => s + rawMask[ny * width + nx], 0) / ns.length * 0.35) : 0;
   });
 
@@ -163,7 +167,7 @@ export function analyzeImageMask(image: ImageData, name: string, url: string): S
     const y = Math.floor(i / width);
     let sum = 0;
     let count = 0;
-    for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) if (nx >= 0 && ny >= 0 && nx < width && ny < height) {
+    for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) if (binaryOf(nx, ny, width, height)) {
       sum += soft[ny * width + nx];
       count++;
     }
@@ -254,7 +258,7 @@ function morphDilate(binary: number[], width: number, height: number): number[] 
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const nx = x + dx;
       const ny = y + dy;
-      if (nx >= 0 && ny >= 0 && nx < width && ny < height && binary[ny * width + nx]) return 1;
+      if (binaryOf(nx, ny, width, height) && binary[ny * width + nx]) return 1;
     }
     return 0;
   });
@@ -291,7 +295,7 @@ function removeSmallIslands(binary: number[], width: number, height: number, min
       const y = Math.floor(p / width);
       for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) {
         const ni = ny * width + nx;
-        if (nx >= 0 && ny >= 0 && nx < width && ny < height && binary[ni] && !seen.has(ni)) {
+        if (binaryOf(nx, ny, width, height) && binary[ni] && !seen.has(ni)) {
           seen.add(ni);
           stack.push(ni);
         }
@@ -327,11 +331,11 @@ export function buildInflatedReliefMesh(source: SourceImageAsset): ColoredMesh {
   const back = new Map<string, number>();
 
   const coord = (gx: number, gy: number, z: number): Vec3 => ({ x: (gx / w - 0.5) * 2, y: -((gy / h - 0.5) * 2), z });
-  const cell = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h ? binary[y * w + x] === 1 : false;
+  const cell = (x: number, y: number) => binaryOf(x, y, w, h) ? binary[y * w + x] === 1 : false;
   const heightAtCorner = (gx: number, gy: number): number => {
     let sum = 0;
     let count = 0;
-    for (const [cx, cy] of [[gx - 1, gy - 1], [gx, gy - 1], [gx - 1, gy], [gx, gy]]) if (cx >= 0 && cy >= 0 && cx < w && cy < h) {
+    for (const [cx, cy] of [[gx - 1, gy - 1], [gx, gy - 1], [gx - 1, gy], [gx, gy]]) if (binaryOf(cx, cy, w, h)) {
       sum += mask[cy * w + cx] ?? 0;
       count++;
     }
@@ -341,7 +345,7 @@ export function buildInflatedReliefMesh(source: SourceImageAsset): ColoredMesh {
   };
   const cornerColor = (gx: number, gy: number): ColorRGB => {
     const colors: ColorRGB[] = [];
-    for (const [cx, cy] of [[gx - 1, gy - 1], [gx, gy - 1], [gx - 1, gy], [gx, gy]]) if (cx >= 0 && cy >= 0 && cx < w && cy < h && cell(cx, cy)) colors.push(colorForSourceCell(source, cx, cy));
+    for (const [cx, cy] of [[gx - 1, gy - 1], [gx, gy - 1], [gx - 1, gy], [gx, gy]]) if (binaryOf(cx, cy, w, h) && cell(cx, cy)) colors.push(colorForSourceCell(source, cx, cy));
     return averageColors(colors);
   };
   const get = (map: Map<string, number>, prefix: string, gx: number, gy: number, z: number) => {

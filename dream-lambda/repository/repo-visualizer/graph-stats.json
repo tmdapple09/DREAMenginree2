@@ -1,14 +1,15 @@
 {
-  "generatedAt": "2026-12-24T22:58:57.825Z",
-  "totalFiles": 2331,
-  "totalNodes": 8369,
-  "totalEdges": 9055,
-  "totalFunctionAndClassNodes": 4945,
-  "orphanCount": 4173,
+  "generatedAt": "2026-12-24T23:03:21.062Z",
+  "totalFiles": 2335,
+  "totalNodes": 8382,
+  "totalEdges": 9087,
+  "totalFunctionAndClassNodes": 4954,
+  "orphanCount": 4178,
   "countsByType": {
     "folder": 640,
-    "function": 4673,
-    "tsx": 359,
+    "function": 4682,
+    "tsx": 362,
+    "ts": 974,
     "file": 82,
     "doc": 243,
     "config": 290,
@@ -17,7 +18,6 @@
     "js": 9,
     "mjs": 30,
     "route": 250,
-    "ts": 973,
     "css": 8,
     "cjs": 5,
     "sql-table": 152,
@@ -27,7 +27,7 @@
   "topConnected": [
     {
       "id": "file:src/engin/generated/surfaces.ts",
-      "degree": 605,
+      "degree": 608,
       "label": "surfaces.ts",
       "type": "ts",
       "path": "src/engin/generated/surfaces.ts"
@@ -83,14 +83,14 @@
     },
     {
       "id": "file:utils/index.ts",
-      "degree": 176,
+      "degree": 161,
       "label": "index.ts",
       "type": "ts",
       "path": "utils/index.ts"
     },
     {
       "id": "function:utils/index.ts#toErrorMessage",
-      "degree": 106,
+      "degree": 99,
       "label": "toErrorMessage",
       "type": "function",
       "path": "utils/index.ts"

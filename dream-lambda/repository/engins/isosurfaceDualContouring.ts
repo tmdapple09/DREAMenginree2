@@ -1,4 +1,5 @@
 import { magnitudeOf } from '@/utils/shared';
+import { crossOf } from '@/utils/shared';
 export interface Vec3 { x: number; y: number; z: number }
 export interface Mesh { vertices: Vec3[]; indices: number[] }
 export interface MeshDiagnostics { vertices: number; triangles: number; degenerateTriangles: number; boundaryEdges: number; nonManifoldEdges: number }
@@ -24,7 +25,7 @@ const add = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + 
 export const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 const mul = (a: Vec3, s: number): Vec3 => ({ x: a.x * s, y: a.y * s, z: a.z * s });
 const dot = (a: Vec3, b: Vec3): number => a.x * b.x + a.y * b.y + a.z * b.z;
-export const cross = (a: Vec3, b: Vec3): Vec3 => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+export const cross = (a: Vec3, b: Vec3): Vec3 => (crossOf(a, b));
 const lenSq = (a: Vec3): number => dot(a, a);
 const finite = (v: Vec3): boolean => Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z);
 const norm = (a: Vec3): Vec3 => { const l2 = lenSq(a); return l2 <= 1e-20 ? { x: 0, y: 0, z: 0 } : mul(a, 1 / Math.sqrt(l2)); };

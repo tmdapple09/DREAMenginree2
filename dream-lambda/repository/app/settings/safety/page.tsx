@@ -7,6 +7,7 @@ import { AlertTriangle, ChevronRight, Download, FileText, Shield } from 'lucide-
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import { linkCardStyle } from '@/utils/shared';
 
 
 
@@ -62,7 +63,7 @@ export default async function SafetySettingsPage( ){
           </div>
           <div className="de-widget-body" style={{ padding: '4px 6px' }}>
             <Link href="/policy" className="de-row" style={{ borderRadius: 10 }}>
-              <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(42,138,184,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={linkCardStyle}>
                 <FileText className="w-4 h-4" style={{ color: 'var(--de-accent)' }} />
               </div>
               <div style={{ flex: 1 }}>
@@ -72,7 +73,7 @@ export default async function SafetySettingsPage( ){
               <ChevronRight className="w-4 h-4" style={{ color: 'var(--de-text-dim)' }} />
             </Link>
             <Link href="/policy#appeals" className="de-row" style={{ borderRadius: 10 }}>
-              <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(42,138,184,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={linkCardStyle}>
                 <AlertTriangle className="w-4 h-4" style={{ color: '#f59e0b' }} />
               </div>
               <div style={{ flex: 1 }}>

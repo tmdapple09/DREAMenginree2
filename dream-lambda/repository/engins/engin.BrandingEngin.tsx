@@ -21,6 +21,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { newId } from '@/utils/shared';
 import { targetHandler } from '@/utils/shared';
+import type { CSSProperties } from 'react';
 
 
 
@@ -56,6 +57,8 @@ const ACCENT = '#ec4899';
 
 
 
+
+const centeredCardStyle: CSSProperties = { width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' };
 
 export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Props) {
   const brandBridge = useBrandingEnginBridge();
@@ -444,7 +447,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                   onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
                   onPointerUp={targetHandler()}
                   onPointerLeave={targetHandler()}>
-                  <div style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={centeredCardStyle}>
                     <Palette className="w-4 h-4" style={{ color: ACCENT }} />
                   </div>
                   <div>
@@ -459,7 +462,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                   onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
                   onPointerUp={targetHandler()}
                   onPointerLeave={targetHandler()}>
-                  <div style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={centeredCardStyle}>
                     <span style={{ fontSize: 16 }}>🌐</span>
                   </div>
                   <div>
@@ -484,7 +487,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
                 onPointerUp={targetHandler()}
                 onPointerLeave={targetHandler()}>
-                <div style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={centeredCardStyle}>
                   <BarChart2 className="w-4 h-4" style={{ color: ACCENT }} />
                 </div>
                 <div>

@@ -2,8 +2,8 @@ import { createServerClient } from '@/supabase/server/serverClient';
 import { safeGetUser } from '@/supabase/client/safeGetUser';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
-import { toErrorMessage } from '@/utils/index';
 import { unauthorizedResponse } from '@/utils/unauthorizedResponse';
+import { messageResponse } from '@/utils/messageResponse';
 
 
 
@@ -23,7 +23,7 @@ export async function GET( ): Promise<NextResponse> {
     .maybeSingle();
 
   if (error) {
-    return NextResponse.json({ ok: false, error: toErrorMessage(error) }, { status: 500 });
+    return messageResponse(error);
   }
 
   const appearance = (data?.data as Record<string, unknown>)?.appearance ?? null;

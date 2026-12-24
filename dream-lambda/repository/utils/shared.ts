@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { DaydreamWidget } from '@/components/daydream/dream.shell.DaydreamShell';
 import type { PointerEventHandler } from 'react';
 import type { Vector3 } from '@/engine/navigation/manifold';
+import type { Widget } from '@/components/profile/dream.widget.ProfileWidgetGrid';
 export function sumOf(values: readonly number[]) {
   return values.reduce((sum, value) => sum + value, 0);
 }
@@ -121,3 +122,43 @@ export const enginRowStyle: CSSProperties = {
 };
 
 export const wideInputStyle: CSSProperties = { width: '100%', padding: '11px 14px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 };
+
+export function settledOf(publicWidgets: readonly Widget[]) {
+  return Promise.allSettled(
+    publicWidgets.map((w) =>
+      fetch('/api/ai/boogieman/privacy-event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event_type: 'EXPLICIT_SHARE',
+          content_id: w.id,
+          content_type: 'dream_window',
+          to_visibility: w.visibility ?? 'public',
+          update_mapping: true,
+        }),
+      })
+    )
+  );
+}
+
+export const linkCardStyle: CSSProperties = { width: 36, height: 36, borderRadius: 10, background: 'rgba(42,138,184,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 };
+
+export function loadedOf(data: any) {
+  return {
+    display_name: data?.display_name || '',
+    handle: data?.handle || '',
+    bio: data?.bio || '',
+    avatar_url: data?.avatar_url || null,
+    banner_url: data?.banner_url || null,
+    location: data?.location || '',
+    website: data?.website || '',
+  };
+}
+
+export function crossOf(v1: Vector3, v2: Vector3): Vector3 {
+  return {
+    x: v1.y * v2.z - v1.z * v2.y,
+    y: v1.z * v2.x - v1.x * v2.z,
+    z: v1.x * v2.y - v1.y * v2.x,
+  };
+}

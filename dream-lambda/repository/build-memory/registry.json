@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T22:58:56.924Z",
+  "generatedAt": "2026-12-24T23:03:20.152Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 322,
+    "surface": 325,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -5482,6 +5482,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.PencilBox",
+      "slot": "surface",
+      "path": "components/ui/dream.PencilBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "PencilBox"
+      ]
+    },
+    {
       "id": "components/ui/dream.PickOverlay",
       "slot": "surface",
       "path": "components/ui/dream.PickOverlay.tsx",
@@ -5527,6 +5536,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.SideCard",
+      "slot": "surface",
+      "path": "components/ui/dream.SideCard.tsx",
+      "engine": "Universal",
+      "exports": [
+        "SideCard"
+      ]
+    },
+    {
       "id": "components/ui/dream.SocialShareSheet",
       "slot": "surface",
       "path": "components/ui/dream.SocialShareSheet.tsx",
@@ -5551,6 +5569,15 @@
       "engine": "Universal",
       "exports": [
         "SparklesBox"
+      ]
+    },
+    {
+      "id": "components/ui/dream.SparklesCard",
+      "slot": "surface",
+      "path": "components/ui/dream.SparklesCard.tsx",
+      "engine": "Universal",
+      "exports": [
+        "SparklesCard"
       ]
     },
     {

@@ -23,7 +23,7 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 322,
+  "surface": 325,
   "route-surface": 277,
   "dreamsurface": 15,
   "engin": 279,
@@ -391,7 +391,7 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 322,
+    "surface": 325,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -3861,6 +3861,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.PencilBox",
+      "slot": "surface",
+      "path": "components/ui/dream.PencilBox.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.PickOverlay",
       "slot": "surface",
       "path": "components/ui/dream.PickOverlay.tsx",
@@ -3891,6 +3897,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.SideCard",
+      "slot": "surface",
+      "path": "components/ui/dream.SideCard.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.SocialShareSheet",
       "slot": "surface",
       "path": "components/ui/dream.SocialShareSheet.tsx",
@@ -3906,6 +3918,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.SparklesBox",
       "slot": "surface",
       "path": "components/ui/dream.SparklesBox.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.SparklesCard",
+      "slot": "surface",
+      "path": "components/ui/dream.SparklesCard.tsx",
       "engine": "Universal"
     },
     {
@@ -6653,7 +6671,7 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 322 |
+| surface | 325 |
 | route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 279 |

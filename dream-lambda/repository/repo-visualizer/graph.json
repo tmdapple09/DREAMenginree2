@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T22:58:57.825Z",
+  "generatedAt": "2026-12-24T23:03:21.062Z",
   "root": ".",
   "nodes": [
     {
@@ -21,35 +21,6 @@
       "isOrphan": false
     },
     {
-      "id": "folder:components/daydream",
-      "label": "daydream",
-      "type": "folder",
-      "path": "components/daydream",
-      "parent": "folder:components",
-      "loc": null,
-      "isOrphan": false
-    },
-    {
-      "id": "function:components/daydream/dream.ZapText.tsx#ZapText",
-      "label": "ZapText",
-      "type": "function",
-      "path": "components/daydream/dream.ZapText.tsx",
-      "parent": "file:components/daydream/dream.ZapText.tsx",
-      "loc": 2,
-      "isOrphan": true,
-      "exported": true
-    },
-    {
-      "id": "file:components/daydream/dream.ZapText.tsx",
-      "label": "dream.ZapText.tsx",
-      "type": "tsx",
-      "path": "components/daydream/dream.ZapText.tsx",
-      "parent": "folder:components/daydream",
-      "loc": null,
-      "isOrphan": false,
-      "tags": []
-    },
-    {
       "id": "folder:components/ui",
       "label": "ui",
       "type": "folder",
@@ -59,101 +30,90 @@
       "isOrphan": false
     },
     {
-      "id": "function:components/ui/dream.AdsLink.tsx#AdsLink",
-      "label": "AdsLink",
+      "id": "function:components/ui/dream.PencilBox.tsx#PencilBox",
+      "label": "PencilBox",
       "type": "function",
-      "path": "components/ui/dream.AdsLink.tsx",
-      "parent": "file:components/ui/dream.AdsLink.tsx",
+      "path": "components/ui/dream.PencilBox.tsx",
+      "parent": "file:components/ui/dream.PencilBox.tsx",
       "loc": 3,
       "isOrphan": true,
       "exported": true
     },
     {
-      "id": "file:components/ui/dream.AdsLink.tsx",
-      "label": "dream.AdsLink.tsx",
+      "id": "file:components/ui/dream.PencilBox.tsx",
+      "label": "dream.PencilBox.tsx",
       "type": "tsx",
-      "path": "components/ui/dream.AdsLink.tsx",
+      "path": "components/ui/dream.PencilBox.tsx",
       "parent": "folder:components/ui",
       "loc": null,
       "isOrphan": false,
       "tags": []
     },
     {
-      "id": "function:components/ui/dream.BackButton.tsx#BackButton",
-      "label": "BackButton",
+      "id": "function:components/ui/dream.SideCard.tsx#SideCard",
+      "label": "SideCard",
       "type": "function",
-      "path": "components/ui/dream.BackButton.tsx",
-      "parent": "file:components/ui/dream.BackButton.tsx",
-      "loc": 2,
-      "isOrphan": true,
-      "exported": true
-    },
-    {
-      "id": "file:components/ui/dream.BackButton.tsx",
-      "label": "dream.BackButton.tsx",
-      "type": "tsx",
-      "path": "components/ui/dream.BackButton.tsx",
-      "parent": "folder:components/ui",
-      "loc": null,
-      "isOrphan": false,
-      "tags": []
-    },
-    {
-      "id": "function:components/ui/dream.DceBox.tsx#DceBox",
-      "label": "DceBox",
-      "type": "function",
-      "path": "components/ui/dream.DceBox.tsx",
-      "parent": "file:components/ui/dream.DceBox.tsx",
-      "loc": 2,
-      "isOrphan": true,
-      "exported": true
-    },
-    {
-      "id": "file:components/ui/dream.DceBox.tsx",
-      "label": "dream.DceBox.tsx",
-      "type": "tsx",
-      "path": "components/ui/dream.DceBox.tsx",
-      "parent": "folder:components/ui",
-      "loc": null,
-      "isOrphan": false,
-      "tags": []
-    },
-    {
-      "id": "function:components/ui/dream.DescBox.tsx#DescBox",
-      "label": "DescBox",
-      "type": "function",
-      "path": "components/ui/dream.DescBox.tsx",
-      "parent": "file:components/ui/dream.DescBox.tsx",
+      "path": "components/ui/dream.SideCard.tsx",
+      "parent": "file:components/ui/dream.SideCard.tsx",
       "loc": 1,
       "isOrphan": true,
       "exported": true
     },
     {
-      "id": "file:components/ui/dream.DescBox.tsx",
-      "label": "dream.DescBox.tsx",
+      "id": "file:components/ui/dream.SideCard.tsx",
+      "label": "dream.SideCard.tsx",
       "type": "tsx",
-      "path": "components/ui/dream.DescBox.tsx",
+      "path": "components/ui/dream.SideCard.tsx",
       "parent": "folder:components/ui",
       "loc": null,
       "isOrphan": false,
       "tags": []
     },
     {
-      "id": "function:components/ui/dream.ShareRow.tsx#ShareRow",
-      "label": "ShareRow",
+      "id": "function:components/ui/dream.SparklesCard.tsx#SparklesCard",
+      "label": "SparklesCard",
       "type": "function",
-      "path": "components/ui/dream.ShareRow.tsx",
-      "parent": "file:components/ui/dream.ShareRow.tsx",
-      "loc": 4,
+      "path": "components/ui/dream.SparklesCard.tsx",
+      "parent": "file:components/ui/dream.SparklesCard.tsx",
+      "loc": 2,
       "isOrphan": true,
       "exported": true
     },
     {
-      "id": "file:components/ui/dream.ShareRow.tsx",
-      "label": "dream.ShareRow.tsx",
+      "id": "file:components/ui/dream.SparklesCard.tsx",
+      "label": "dream.SparklesCard.tsx",
       "type": "tsx",
-      "path": "components/ui/dream.ShareRow.tsx",
+      "path": "components/ui/dream.SparklesCard.tsx",
       "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "folder:utils",
+      "label": "utils",
+      "type": "folder",
+      "path": "utils",
+      "parent": "folder:.",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
+      "id": "function:utils/messageResponse.ts#messageResponse",
+      "label": "messageResponse",
+      "type": "function",
+      "path": "utils/messageResponse.ts",
+      "parent": "file:utils/messageResponse.ts",
+      "loc": 4,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "file:utils/messageResponse.ts",
+      "label": "messageResponse.ts",
+      "type": "ts",
+      "path": "utils/messageResponse.ts",
+      "parent": "folder:utils",
       "loc": null,
       "isOrphan": false,
       "tags": []
@@ -4491,7 +4451,7 @@
       "type": "function",
       "path": "app/about/page.tsx",
       "parent": "file:app/about/page.tsx",
-      "loc": 25,
+      "loc": 26,
       "isOrphan": false,
       "exported": false
     },
@@ -4501,7 +4461,7 @@
       "type": "function",
       "path": "app/about/page.tsx",
       "parent": "file:app/about/page.tsx",
-      "loc": 40,
+      "loc": 41,
       "isOrphan": false,
       "exported": true
     },
@@ -10892,7 +10852,7 @@
       "type": "function",
       "path": "app/daydream/games/page.tsx",
       "parent": "file:app/daydream/games/page.tsx",
-      "loc": 102,
+      "loc": 103,
       "isOrphan": false,
       "exported": true
     },
@@ -11981,7 +11941,7 @@
       "type": "function",
       "path": "app/edit-profiledream/page.tsx",
       "parent": "file:app/edit-profiledream/page.tsx",
-      "loc": 31,
+      "loc": 33,
       "isOrphan": false,
       "exported": true
     },
@@ -14524,7 +14484,7 @@
       "type": "function",
       "path": "app/settings/safety/page.tsx",
       "parent": "file:app/settings/safety/page.tsx",
-      "loc": 27,
+      "loc": 28,
       "isOrphan": false,
       "exported": true
     },
@@ -16052,6 +16012,15 @@
       "tags": []
     },
     {
+      "id": "folder:components/daydream",
+      "label": "daydream",
+      "type": "folder",
+      "path": "components/daydream",
+      "parent": "folder:components",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
       "id": "function:components/daydream/dream.CodeDreamIDE.tsx#getMockOutput",
       "label": "getMockOutput",
       "type": "function",
@@ -16346,6 +16315,26 @@
       "label": "dream.StandaloneEnginSurface.tsx",
       "type": "tsx",
       "path": "components/daydream/dream.StandaloneEnginSurface.tsx",
+      "parent": "folder:components/daydream",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/daydream/dream.ZapText.tsx#ZapText",
+      "label": "ZapText",
+      "type": "function",
+      "path": "components/daydream/dream.ZapText.tsx",
+      "parent": "file:components/daydream/dream.ZapText.tsx",
+      "loc": 2,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/daydream/dream.ZapText.tsx",
+      "label": "dream.ZapText.tsx",
+      "type": "tsx",
+      "path": "components/daydream/dream.ZapText.tsx",
       "parent": "folder:components/daydream",
       "loc": null,
       "isOrphan": false,
@@ -23446,7 +23435,7 @@
       "type": "function",
       "path": "components/panels/dream.panel.ProfilePanel.tsx",
       "parent": "file:components/panels/dream.panel.ProfilePanel.tsx",
-      "loc": 22,
+      "loc": 24,
       "isOrphan": true,
       "exported": true
     },
@@ -23469,7 +23458,7 @@
       "type": "function",
       "path": "components/panels/dream.panel.SafetyPanel.tsx",
       "parent": "file:components/panels/dream.panel.SafetyPanel.tsx",
-      "loc": 19,
+      "loc": 20,
       "isOrphan": true,
       "exported": true
     },
@@ -24777,6 +24766,26 @@
       "tags": []
     },
     {
+      "id": "function:components/ui/dream.AdsLink.tsx#AdsLink",
+      "label": "AdsLink",
+      "type": "function",
+      "path": "components/ui/dream.AdsLink.tsx",
+      "parent": "file:components/ui/dream.AdsLink.tsx",
+      "loc": 3,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.AdsLink.tsx",
+      "label": "dream.AdsLink.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.AdsLink.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
       "id": "function:components/ui/dream.ArrowLink.tsx#ArrowLink",
       "label": "ArrowLink",
       "type": "function",
@@ -24811,6 +24820,66 @@
       "label": "dream.AuthenticatedPageHeader.tsx",
       "type": "tsx",
       "path": "components/ui/dream.AuthenticatedPageHeader.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.BackButton.tsx#BackButton",
+      "label": "BackButton",
+      "type": "function",
+      "path": "components/ui/dream.BackButton.tsx",
+      "parent": "file:components/ui/dream.BackButton.tsx",
+      "loc": 2,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.BackButton.tsx",
+      "label": "dream.BackButton.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.BackButton.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.DceBox.tsx#DceBox",
+      "label": "DceBox",
+      "type": "function",
+      "path": "components/ui/dream.DceBox.tsx",
+      "parent": "file:components/ui/dream.DceBox.tsx",
+      "loc": 2,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.DceBox.tsx",
+      "label": "dream.DceBox.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.DceBox.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.DescBox.tsx#DescBox",
+      "label": "DescBox",
+      "type": "function",
+      "path": "components/ui/dream.DescBox.tsx",
+      "parent": "file:components/ui/dream.DescBox.tsx",
+      "loc": 1,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.DescBox.tsx",
+      "label": "dream.DescBox.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.DescBox.tsx",
       "parent": "folder:components/ui",
       "loc": null,
       "isOrphan": false,
@@ -24951,6 +25020,26 @@
       "label": "dream.RaisedKnob.tsx",
       "type": "tsx",
       "path": "components/ui/dream.RaisedKnob.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.ShareRow.tsx#ShareRow",
+      "label": "ShareRow",
+      "type": "function",
+      "path": "components/ui/dream.ShareRow.tsx",
+      "parent": "file:components/ui/dream.ShareRow.tsx",
+      "loc": 4,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.ShareRow.tsx",
+      "label": "dream.ShareRow.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.ShareRow.tsx",
       "parent": "folder:components/ui",
       "loc": null,
       "isOrphan": false,
@@ -25745,7 +25834,7 @@
       "type": "function",
       "path": "coresurfaces/dreamsurface.EditProfileDream.tsx",
       "parent": "file:coresurfaces/dreamsurface.EditProfileDream.tsx",
-      "loc": 23,
+      "loc": 25,
       "isOrphan": true,
       "exported": true
     },
@@ -25965,7 +26054,7 @@
       "type": "function",
       "path": "daydreams/games/page.tsx",
       "parent": "file:daydreams/games/page.tsx",
-      "loc": 95,
+      "loc": 96,
       "isOrphan": true,
       "exported": true
     },
@@ -39969,7 +40058,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 21,
+      "loc": 22,
       "isOrphan": false,
       "exported": true
     },
@@ -39979,7 +40068,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 51,
+      "loc": 52,
       "isOrphan": false,
       "exported": true
     },
@@ -39989,7 +40078,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 60,
+      "loc": 61,
       "isOrphan": true,
       "exported": true
     },
@@ -39999,7 +40088,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 80,
+      "loc": 81,
       "isOrphan": true,
       "exported": true
     },
@@ -40009,7 +40098,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 89,
+      "loc": 90,
       "isOrphan": true,
       "exported": true
     },
@@ -40019,7 +40108,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 98,
+      "loc": 99,
       "isOrphan": true,
       "exported": true
     },
@@ -40029,7 +40118,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 110,
+      "loc": 111,
       "isOrphan": true,
       "exported": true
     },
@@ -40039,7 +40128,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 128,
+      "loc": 129,
       "isOrphan": false,
       "exported": true
     },
@@ -40049,7 +40138,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 147,
+      "loc": 148,
       "isOrphan": true,
       "exported": true
     },
@@ -40059,7 +40148,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 156,
+      "loc": 157,
       "isOrphan": true,
       "exported": true
     },
@@ -40069,7 +40158,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 171,
+      "loc": 172,
       "isOrphan": true,
       "exported": true
     },
@@ -40079,7 +40168,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 176,
+      "loc": 177,
       "isOrphan": true,
       "exported": true
     },
@@ -40089,7 +40178,7 @@
       "type": "function",
       "path": "engine/navigation/manifold.ts",
       "parent": "file:engine/navigation/manifold.ts",
-      "loc": 181,
+      "loc": 182,
       "isOrphan": true,
       "exported": true
     },
@@ -53461,7 +53550,7 @@
       "type": "function",
       "path": "engins/engin.BrandingEngin.tsx",
       "parent": "file:engins/engin.BrandingEngin.tsx",
-      "loc": 59,
+      "loc": 62,
       "isOrphan": true,
       "exported": true
     },
@@ -55795,12 +55884,22 @@
       "exported": true
     },
     {
+      "id": "function:engins/gameengin/brain-reader.ts#filesOf",
+      "label": "filesOf",
+      "type": "function",
+      "path": "engins/gameengin/brain-reader.ts",
+      "parent": "file:engins/gameengin/brain-reader.ts",
+      "loc": 64,
+      "isOrphan": true,
+      "exported": false
+    },
+    {
       "id": "function:engins/gameengin/brain-reader.ts#listGenres",
       "label": "listGenres",
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 64,
+      "loc": 69,
       "isOrphan": false,
       "exported": true
     },
@@ -55810,7 +55909,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 74,
+      "loc": 78,
       "isOrphan": false,
       "exported": true
     },
@@ -55820,7 +55919,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 89,
+      "loc": 93,
       "isOrphan": true,
       "exported": true
     },
@@ -55830,7 +55929,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 95,
+      "loc": 99,
       "isOrphan": false,
       "exported": true
     },
@@ -55840,7 +55939,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 118,
+      "loc": 122,
       "isOrphan": false,
       "exported": true
     },
@@ -55850,7 +55949,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 122,
+      "loc": 126,
       "isOrphan": true,
       "exported": true
     },
@@ -55860,7 +55959,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 126,
+      "loc": 130,
       "isOrphan": true,
       "exported": true
     },
@@ -55870,7 +55969,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 131,
+      "loc": 135,
       "isOrphan": false,
       "exported": true
     },
@@ -55880,7 +55979,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 152,
+      "loc": 156,
       "isOrphan": false,
       "exported": true
     },
@@ -55890,7 +55989,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 159,
+      "loc": 163,
       "isOrphan": false,
       "exported": true
     },
@@ -55900,7 +55999,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 167,
+      "loc": 171,
       "isOrphan": true,
       "exported": true
     },
@@ -55910,7 +56009,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 197,
+      "loc": 201,
       "isOrphan": true,
       "exported": false
     },
@@ -55920,7 +56019,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 203,
+      "loc": 207,
       "isOrphan": true,
       "exported": false
     },
@@ -55930,7 +56029,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 208,
+      "loc": 212,
       "isOrphan": false,
       "exported": true
     },
@@ -55940,7 +56039,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 229,
+      "loc": 233,
       "isOrphan": false,
       "exported": true
     },
@@ -55950,7 +56049,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 256,
+      "loc": 260,
       "isOrphan": false,
       "exported": true
     },
@@ -55960,7 +56059,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 265,
+      "loc": 267,
       "isOrphan": false,
       "exported": true
     },
@@ -56010,7 +56109,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 334,
+      "loc": 332,
       "isOrphan": false,
       "exported": true
     },
@@ -56020,7 +56119,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 351,
+      "loc": 347,
       "isOrphan": false,
       "exported": true
     },
@@ -56030,7 +56129,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 366,
+      "loc": 362,
       "isOrphan": false,
       "exported": true
     },
@@ -56040,7 +56139,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 391,
+      "loc": 387,
       "isOrphan": false,
       "exported": true
     },
@@ -56050,7 +56149,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 406,
+      "loc": 402,
       "isOrphan": false,
       "exported": true
     },
@@ -56060,7 +56159,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 434,
+      "loc": 430,
       "isOrphan": false,
       "exported": true
     },
@@ -56070,7 +56169,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 449,
+      "loc": 445,
       "isOrphan": false,
       "exported": true
     },
@@ -56080,7 +56179,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 475,
+      "loc": 471,
       "isOrphan": false,
       "exported": true
     },
@@ -56090,7 +56189,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 487,
+      "loc": 483,
       "isOrphan": false,
       "exported": true
     },
@@ -56100,7 +56199,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 505,
+      "loc": 501,
       "isOrphan": false,
       "exported": true
     },
@@ -56110,7 +56209,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 524,
+      "loc": 520,
       "isOrphan": false,
       "exported": true
     },
@@ -56120,7 +56219,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 550,
+      "loc": 546,
       "isOrphan": false,
       "exported": true
     },
@@ -56130,7 +56229,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 575,
+      "loc": 570,
       "isOrphan": false,
       "exported": true
     },
@@ -56140,7 +56239,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 626,
+      "loc": 621,
       "isOrphan": false,
       "exported": true
     },
@@ -56150,7 +56249,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 662,
+      "loc": 657,
       "isOrphan": false,
       "exported": true
     },
@@ -56160,7 +56259,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 671,
+      "loc": 665,
       "isOrphan": false,
       "exported": true
     },
@@ -56170,7 +56269,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 687,
+      "loc": 681,
       "isOrphan": true,
       "exported": false
     },
@@ -56180,7 +56279,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 691,
+      "loc": 685,
       "isOrphan": true,
       "exported": false
     },
@@ -56190,7 +56289,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 698,
+      "loc": 692,
       "isOrphan": false,
       "exported": true
     },
@@ -56200,7 +56299,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 704,
+      "loc": 698,
       "isOrphan": false,
       "exported": true
     },
@@ -56210,7 +56309,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 715,
+      "loc": 709,
       "isOrphan": false,
       "exported": true
     },
@@ -56220,7 +56319,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 744,
+      "loc": 738,
       "isOrphan": true,
       "exported": false
     },
@@ -56230,7 +56329,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 751,
+      "loc": 745,
       "isOrphan": true,
       "exported": false
     },
@@ -56240,7 +56339,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 760,
+      "loc": 754,
       "isOrphan": false,
       "exported": true
     },
@@ -56250,7 +56349,7 @@
       "type": "function",
       "path": "engins/gameengin/brain-reader.ts",
       "parent": "file:engins/gameengin/brain-reader.ts",
-      "loc": 825,
+      "loc": 819,
       "isOrphan": false,
       "exported": true
     },
@@ -60976,12 +61075,22 @@
       "exported": false
     },
     {
+      "id": "function:engins/isosurfaceAssetPipeline.ts#binaryOf",
+      "label": "binaryOf",
+      "type": "function",
+      "path": "engins/isosurfaceAssetPipeline.ts",
+      "parent": "file:engins/isosurfaceAssetPipeline.ts",
+      "loc": 109,
+      "isOrphan": true,
+      "exported": false
+    },
+    {
       "id": "function:engins/isosurfaceAssetPipeline.ts#analyzeImageMask",
       "label": "analyzeImageMask",
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 109,
+      "loc": 113,
       "isOrphan": false,
       "exported": true
     },
@@ -60991,7 +61100,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 190,
+      "loc": 194,
       "isOrphan": true,
       "exported": false
     },
@@ -61001,7 +61110,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 211,
+      "loc": 215,
       "isOrphan": true,
       "exported": false
     },
@@ -61011,7 +61120,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 216,
+      "loc": 220,
       "isOrphan": true,
       "exported": false
     },
@@ -61021,7 +61130,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 222,
+      "loc": 226,
       "isOrphan": true,
       "exported": false
     },
@@ -61031,7 +61140,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 248,
+      "loc": 252,
       "isOrphan": true,
       "exported": false
     },
@@ -61041,7 +61150,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 262,
+      "loc": 266,
       "isOrphan": true,
       "exported": false
     },
@@ -61051,7 +61160,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 275,
+      "loc": 279,
       "isOrphan": true,
       "exported": false
     },
@@ -61061,7 +61170,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 307,
+      "loc": 311,
       "isOrphan": false,
       "exported": true
     },
@@ -61071,7 +61180,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 313,
+      "loc": 317,
       "isOrphan": true,
       "exported": true
     },
@@ -61081,7 +61190,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 379,
+      "loc": 383,
       "isOrphan": true,
       "exported": true
     },
@@ -61091,7 +61200,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 384,
+      "loc": 388,
       "isOrphan": false,
       "exported": true
     },
@@ -61101,7 +61210,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 403,
+      "loc": 407,
       "isOrphan": true,
       "exported": true
     },
@@ -61111,7 +61220,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 419,
+      "loc": 423,
       "isOrphan": true,
       "exported": true
     },
@@ -61121,7 +61230,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 428,
+      "loc": 432,
       "isOrphan": true,
       "exported": false
     },
@@ -61131,7 +61240,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 430,
+      "loc": 434,
       "isOrphan": true,
       "exported": true
     },
@@ -61141,7 +61250,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 431,
+      "loc": 435,
       "isOrphan": false,
       "exported": true
     },
@@ -61151,7 +61260,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 497,
+      "loc": 501,
       "isOrphan": false,
       "exported": true
     },
@@ -61161,7 +61270,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 530,
+      "loc": 534,
       "isOrphan": true,
       "exported": true
     },
@@ -61171,7 +61280,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 566,
+      "loc": 570,
       "isOrphan": false,
       "exported": true
     },
@@ -61181,7 +61290,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 609,
+      "loc": 613,
       "isOrphan": true,
       "exported": true
     },
@@ -61191,7 +61300,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 611,
+      "loc": 615,
       "isOrphan": true,
       "exported": true
     },
@@ -61201,7 +61310,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 620,
+      "loc": 624,
       "isOrphan": true,
       "exported": true
     },
@@ -61211,7 +61320,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 634,
+      "loc": 638,
       "isOrphan": false,
       "exported": true
     },
@@ -61221,7 +61330,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 644,
+      "loc": 648,
       "isOrphan": false,
       "exported": true
     },
@@ -61231,7 +61340,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 649,
+      "loc": 653,
       "isOrphan": false,
       "exported": true
     },
@@ -61241,7 +61350,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 699,
+      "loc": 703,
       "isOrphan": false,
       "exported": true
     },
@@ -61251,7 +61360,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 708,
+      "loc": 712,
       "isOrphan": true,
       "exported": false
     },
@@ -61261,7 +61370,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 738,
+      "loc": 742,
       "isOrphan": true,
       "exported": false
     },
@@ -61271,7 +61380,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 744,
+      "loc": 748,
       "isOrphan": true,
       "exported": false
     },
@@ -61281,7 +61390,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 771,
+      "loc": 775,
       "isOrphan": false,
       "exported": true
     },
@@ -61291,7 +61400,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 789,
+      "loc": 793,
       "isOrphan": false,
       "exported": true
     },
@@ -61301,7 +61410,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 850,
+      "loc": 854,
       "isOrphan": true,
       "exported": false
     },
@@ -61311,7 +61420,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 852,
+      "loc": 856,
       "isOrphan": true,
       "exported": false
     },
@@ -61321,7 +61430,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 853,
+      "loc": 857,
       "isOrphan": true,
       "exported": false
     },
@@ -61341,7 +61450,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 35,
+      "loc": 36,
       "isOrphan": true,
       "exported": false
     },
@@ -61351,7 +61460,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 43,
+      "loc": 44,
       "isOrphan": true,
       "exported": false
     },
@@ -61361,7 +61470,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 66,
+      "loc": 67,
       "isOrphan": true,
       "exported": true
     },
@@ -61371,7 +61480,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 70,
+      "loc": 71,
       "isOrphan": true,
       "exported": true
     },
@@ -61381,7 +61490,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 77,
+      "loc": 78,
       "isOrphan": true,
       "exported": true
     },
@@ -61391,7 +61500,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 83,
+      "loc": 84,
       "isOrphan": false,
       "exported": true
     },
@@ -61401,7 +61510,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 100,
+      "loc": 101,
       "isOrphan": true,
       "exported": true
     },
@@ -61411,7 +61520,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 102,
+      "loc": 103,
       "isOrphan": false,
       "exported": true
     },
@@ -61421,7 +61530,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 104,
+      "loc": 105,
       "isOrphan": false,
       "exported": true
     },
@@ -61431,7 +61540,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 105,
+      "loc": 106,
       "isOrphan": false,
       "exported": true
     },
@@ -61441,7 +61550,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 106,
+      "loc": 107,
       "isOrphan": true,
       "exported": true
     },
@@ -61451,7 +61560,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 118,
+      "loc": 119,
       "isOrphan": false,
       "exported": true
     },
@@ -61461,7 +61570,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 124,
+      "loc": 125,
       "isOrphan": false,
       "exported": true
     },
@@ -61471,7 +61580,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 126,
+      "loc": 127,
       "isOrphan": false,
       "exported": true
     },
@@ -61481,7 +61590,7 @@
       "type": "function",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 127,
+      "loc": 128,
       "isOrphan": false,
       "exported": true
     },
@@ -61491,7 +61600,7 @@
       "type": "class",
       "path": "engins/isosurfaceDualContouring.ts",
       "parent": "file:engins/isosurfaceDualContouring.ts",
-      "loc": 57,
+      "loc": 58,
       "isOrphan": true,
       "exported": false
     },
@@ -64748,7 +64857,7 @@
       "type": "function",
       "path": "engins/shared.ts",
       "parent": "file:engins/shared.ts",
-      "loc": 5,
+      "loc": 6,
       "isOrphan": false,
       "exported": true
     },
@@ -82728,15 +82837,6 @@
       "tags": []
     },
     {
-      "id": "folder:utils",
-      "label": "utils",
-      "type": "folder",
-      "path": "utils",
-      "parent": "folder:.",
-      "loc": null,
-      "isOrphan": false
-    },
-    {
       "id": "file:utils/Agents-MUST-READ-ARCHITECTURE.md",
       "label": "Agents-MUST-READ-ARCHITECTURE.md",
       "type": "doc",
@@ -82942,7 +83042,7 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 5,
+      "loc": 6,
       "isOrphan": false,
       "exported": true
     },
@@ -82952,7 +83052,7 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 8,
+      "loc": 9,
       "isOrphan": false,
       "exported": true
     },
@@ -82962,7 +83062,7 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 14,
+      "loc": 15,
       "isOrphan": false,
       "exported": true
     },
@@ -82972,7 +83072,7 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 66,
+      "loc": 67,
       "isOrphan": false,
       "exported": true
     },
@@ -82982,7 +83082,7 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 72,
+      "loc": 73,
       "isOrphan": false,
       "exported": true
     },
@@ -82992,7 +83092,7 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 76,
+      "loc": 77,
       "isOrphan": false,
       "exported": true
     },
@@ -83002,7 +83102,7 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 92,
+      "loc": 93,
       "isOrphan": false,
       "exported": true
     },
@@ -83012,7 +83112,37 @@
       "type": "function",
       "path": "utils/shared.ts",
       "parent": "file:utils/shared.ts",
-      "loc": 100,
+      "loc": 101,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "function:utils/shared.ts#settledOf",
+      "label": "settledOf",
+      "type": "function",
+      "path": "utils/shared.ts",
+      "parent": "file:utils/shared.ts",
+      "loc": 125,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "function:utils/shared.ts#loadedOf",
+      "label": "loadedOf",
+      "type": "function",
+      "path": "utils/shared.ts",
+      "parent": "file:utils/shared.ts",
+      "loc": 145,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "function:utils/shared.ts#crossOf",
+      "label": "crossOf",
+      "type": "function",
+      "path": "utils/shared.ts",
+      "parent": "file:utils/shared.ts",
+      "loc": 157,
       "isOrphan": false,
       "exported": true
     },
@@ -83447,8 +83577,13 @@
   ],
   "edges": [
     {
-      "source": "file:components/ui/dream.ShareRow.tsx",
-      "target": "file:components/dream.ProfileShareButton.tsx",
+      "source": "file:components/ui/dream.SparklesCard.tsx",
+      "target": "file:components/ui/dream.SideCard.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:utils/messageResponse.ts",
+      "target": "file:utils/index.ts",
       "kind": "import"
     },
     {
@@ -83588,7 +83723,17 @@
     },
     {
       "source": "file:app/about/page.tsx",
+      "target": "file:utils/shared.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/about/page.tsx",
       "target": "file:components/ui/dream.PlatformBadge.tsx",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/about/page.tsx",
+      "target": "file:utils/shared.ts",
       "kind": "route-uses"
     },
     {
@@ -86153,12 +86298,12 @@
     },
     {
       "source": "file:app/api/dreams/transfer/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/dreams/transfer/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -86173,12 +86318,12 @@
     },
     {
       "source": "file:app/api/dreams/transfer/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "route-uses"
     },
     {
       "source": "file:app/api/dreams/transfer/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "route-uses"
     },
     {
@@ -86403,12 +86548,12 @@
     },
     {
       "source": "file:app/api/home-layout/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/home-layout/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -86423,12 +86568,12 @@
     },
     {
       "source": "file:app/api/home-layout/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "route-uses"
     },
     {
       "source": "file:app/api/home-layout/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "route-uses"
     },
     {
@@ -86873,12 +87018,12 @@
     },
     {
       "source": "file:app/api/platform/errors/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/platform/errors/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -86893,12 +87038,12 @@
     },
     {
       "source": "file:app/api/platform/errors/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "route-uses"
     },
     {
       "source": "file:app/api/platform/errors/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "route-uses"
     },
     {
@@ -87203,12 +87348,12 @@
     },
     {
       "source": "file:app/api/settings/appearance/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/settings/appearance/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -87219,11 +87364,6 @@
     {
       "source": "file:app/api/settings/appearance/route.ts",
       "target": "file:supabase/client/safeGetUser.ts",
-      "kind": "route-uses"
-    },
-    {
-      "source": "file:app/api/settings/appearance/route.ts",
-      "target": "file:utils/index.ts",
       "kind": "route-uses"
     },
     {
@@ -87232,6 +87372,11 @@
       "kind": "route-uses"
     },
     {
+      "source": "file:app/api/settings/appearance/route.ts",
+      "target": "file:utils/messageResponse.ts",
+      "kind": "route-uses"
+    },
+    {
       "source": "file:app/api/settings/feed/route.ts",
       "target": "file:supabase/server/serverClient.ts",
       "kind": "import"
@@ -87243,12 +87388,12 @@
     },
     {
       "source": "file:app/api/settings/feed/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/settings/feed/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -87263,12 +87408,12 @@
     },
     {
       "source": "file:app/api/settings/feed/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "route-uses"
     },
     {
       "source": "file:app/api/settings/feed/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "route-uses"
     },
     {
@@ -87283,12 +87428,12 @@
     },
     {
       "source": "file:app/api/settings/notifications/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/settings/notifications/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -87303,12 +87448,12 @@
     },
     {
       "source": "file:app/api/settings/notifications/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "route-uses"
     },
     {
       "source": "file:app/api/settings/notifications/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "route-uses"
     },
     {
@@ -87323,12 +87468,12 @@
     },
     {
       "source": "file:app/api/settings/privacy/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/settings/privacy/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -87343,12 +87488,12 @@
     },
     {
       "source": "file:app/api/settings/privacy/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "route-uses"
     },
     {
       "source": "file:app/api/settings/privacy/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "route-uses"
     },
     {
@@ -87733,12 +87878,12 @@
     },
     {
       "source": "file:app/api/user/layout/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "import"
     },
     {
       "source": "file:app/api/user/layout/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "import"
     },
     {
@@ -87753,12 +87898,12 @@
     },
     {
       "source": "file:app/api/user/layout/route.ts",
-      "target": "file:utils/index.ts",
+      "target": "file:utils/unauthorizedResponse.ts",
       "kind": "route-uses"
     },
     {
       "source": "file:app/api/user/layout/route.ts",
-      "target": "file:utils/unauthorizedResponse.ts",
+      "target": "file:utils/messageResponse.ts",
       "kind": "route-uses"
     },
     {
@@ -88523,6 +88668,11 @@
     },
     {
       "source": "file:app/daydream/games/page.tsx",
+      "target": "file:components/ui/dream.SparklesCard.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/daydream/games/page.tsx",
       "target": "file:engins/engin.GameEngin.tsx",
       "kind": "import"
     },
@@ -88589,6 +88739,11 @@
     {
       "source": "file:app/daydream/games/page.tsx",
       "target": "file:components/ui/dream.SparklesBox.tsx",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/daydream/games/page.tsx",
+      "target": "file:components/ui/dream.SparklesCard.tsx",
       "kind": "route-uses"
     },
     {
@@ -89398,6 +89553,11 @@
     },
     {
       "source": "file:app/edit-profiledream/page.tsx",
+      "target": "file:utils/shared.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/edit-profiledream/page.tsx",
       "target": "file:components/activity/dream.ActivityProfile.tsx",
       "kind": "route-uses"
     },
@@ -89434,6 +89594,11 @@
     {
       "source": "file:app/edit-profiledream/page.tsx",
       "target": "file:components/ui/dream.BackButton.tsx",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/edit-profiledream/page.tsx",
+      "target": "file:utils/shared.ts",
       "kind": "route-uses"
     },
     {
@@ -92133,6 +92298,11 @@
     },
     {
       "source": "file:app/settings/safety/page.tsx",
+      "target": "file:utils/shared.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/settings/safety/page.tsx",
       "target": "file:components/ui/dream.AuthenticatedPageHeader.tsx",
       "kind": "route-uses"
     },
@@ -92152,6 +92322,11 @@
       "kind": "route-uses"
     },
     {
+      "source": "file:app/settings/safety/page.tsx",
+      "target": "file:utils/shared.ts",
+      "kind": "route-uses"
+    },
+    {
       "source": "file:app/settings/security/page.tsx",
       "target": "file:components/ui/dream.AuthenticatedPageHeader.tsx",
       "kind": "import"
@@ -92333,6 +92508,11 @@
     },
     {
       "source": "file:app/view-profile/page.tsx",
+      "target": "file:components/ui/dream.PencilBox.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/view-profile/page.tsx",
       "target": "file:components/activity/dream.ActivityProfile.tsx",
       "kind": "route-uses"
     },
@@ -92369,6 +92549,11 @@
     {
       "source": "file:app/view-profile/page.tsx",
       "target": "file:components/ui/dream.DceBox.tsx",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/view-profile/page.tsx",
+      "target": "file:components/ui/dream.PencilBox.tsx",
       "kind": "route-uses"
     },
     {
@@ -94922,6 +95107,11 @@
       "kind": "import"
     },
     {
+      "source": "file:components/panels/dream.panel.ProfilePanel.tsx",
+      "target": "file:utils/shared.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:components/panels/dream.panel.SafetyPanel.tsx",
       "target": "file:dr-eams/ai/boogie-policy.ts",
       "kind": "import"
@@ -94949,6 +95139,11 @@
     {
       "source": "file:components/panels/dream.panel.SafetyPanel.tsx",
       "target": "file:components/panels/shared.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:components/panels/dream.panel.SafetyPanel.tsx",
+      "target": "file:utils/shared.ts",
       "kind": "import"
     },
     {
@@ -95462,6 +95657,11 @@
       "kind": "import"
     },
     {
+      "source": "file:components/ui/dream.ShareRow.tsx",
+      "target": "file:components/dream.ProfileShareButton.tsx",
+      "kind": "import"
+    },
+    {
       "source": "file:components/ui/dream.SheetIcon.tsx",
       "target": "file:components/icons/sheet.ts",
       "kind": "import"
@@ -95637,6 +95837,11 @@
       "kind": "import"
     },
     {
+      "source": "file:coresurfaces/dreamsurface.EditProfileDream.tsx",
+      "target": "file:utils/shared.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
       "target": "file:components/profile/dream.widget.ProfileWidgetGrid.tsx",
       "kind": "import"
@@ -95669,6 +95874,11 @@
     {
       "source": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
       "target": "file:components/ui/dream.DceBox.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
+      "target": "file:components/ui/dream.PencilBox.tsx",
       "kind": "import"
     },
     {
@@ -95829,6 +96039,11 @@
     {
       "source": "file:daydreams/games/page.tsx",
       "target": "file:components/ui/dream.SparklesBox.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:daydreams/games/page.tsx",
+      "target": "file:components/ui/dream.SparklesCard.tsx",
       "kind": "import"
     },
     {
@@ -106222,6 +106437,11 @@
       "kind": "import"
     },
     {
+      "source": "file:engins/shared.ts",
+      "target": "file:utils/shared.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:engins/starmakerengin/audio-fingerprint/fingerprint.ts",
       "target": "file:engins/starmakerengin/audio-fingerprint/peak-map.ts",
       "kind": "import"
@@ -110943,6 +111163,11 @@
     },
     {
       "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.PencilBox.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
       "target": "file:components/ui/dream.PickOverlay.tsx",
       "kind": "import"
     },
@@ -110968,6 +111193,11 @@
     },
     {
       "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.SideCard.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
       "target": "file:components/ui/dream.SocialShareSheet.tsx",
       "kind": "import"
     },
@@ -110979,6 +111209,11 @@
     {
       "source": "file:src/engin/generated/surfaces.ts",
       "target": "file:components/ui/dream.SparklesBox.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.SparklesCard.tsx",
       "kind": "import"
     },
     {
@@ -112912,9 +113147,19 @@
       "kind": "import"
     },
     {
+      "source": "file:utils/shared.ts",
+      "target": "file:components/profile/dream.widget.ProfileWidgetGrid.tsx",
+      "kind": "import"
+    },
+    {
       "source": "file:utils/supabase/server.ts",
       "target": "file:supabase/server/serverClient.ts",
       "kind": "import"
+    },
+    {
+      "source": "file:utils/messageResponse.ts",
+      "target": "function:utils/index.ts#toErrorMessage",
+      "kind": "call"
     },
     {
       "source": "file:app/(internal)/idari-console/page.tsx",
@@ -114303,7 +114548,7 @@
     },
     {
       "source": "file:app/api/dreams/transfer/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -114428,7 +114673,7 @@
     },
     {
       "source": "file:app/api/home-layout/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -114648,7 +114893,7 @@
     },
     {
       "source": "file:app/api/platform/errors/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -114803,7 +115048,7 @@
     },
     {
       "source": "file:app/api/settings/appearance/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -114823,7 +115068,7 @@
     },
     {
       "source": "file:app/api/settings/feed/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -114843,7 +115088,7 @@
     },
     {
       "source": "file:app/api/settings/notifications/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -114863,7 +115108,7 @@
     },
     {
       "source": "file:app/api/settings/privacy/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -115143,7 +115388,7 @@
     },
     {
       "source": "file:app/api/user/layout/route.ts",
-      "target": "function:utils/index.ts#toErrorMessage",
+      "target": "function:utils/messageResponse.ts#messageResponse",
       "kind": "call"
     },
     {
@@ -115728,7 +115973,17 @@
     },
     {
       "source": "file:app/edit-profiledream/page.tsx",
+      "target": "function:utils/shared.ts#loadedOf",
+      "kind": "call"
+    },
+    {
+      "source": "file:app/edit-profiledream/page.tsx",
       "target": "function:engine/offline/offlineCache.ts#queueLocalFirstMutation",
+      "kind": "call"
+    },
+    {
+      "source": "file:app/edit-profiledream/page.tsx",
+      "target": "function:utils/shared.ts#settledOf",
       "kind": "call"
     },
     {
@@ -118562,6 +118817,16 @@
       "kind": "call"
     },
     {
+      "source": "file:components/panels/dream.panel.ProfilePanel.tsx",
+      "target": "function:utils/shared.ts#loadedOf",
+      "kind": "call"
+    },
+    {
+      "source": "file:components/panels/dream.panel.ProfilePanel.tsx",
+      "target": "function:utils/shared.ts#settledOf",
+      "kind": "call"
+    },
+    {
       "source": "file:components/panels/dream.panel.SafetyPanel.tsx",
       "target": "function:dreamdmbar/runtime/DreamSystemContext.tsx#useDreamSystem",
       "kind": "call"
@@ -118899,6 +119164,16 @@
     {
       "source": "file:coresurfaces/dreamsurface.EditProfileDream.tsx",
       "target": "function:supabase/client/safeGetUser.ts#safeGetUser",
+      "kind": "call"
+    },
+    {
+      "source": "file:coresurfaces/dreamsurface.EditProfileDream.tsx",
+      "target": "function:utils/shared.ts#loadedOf",
+      "kind": "call"
+    },
+    {
+      "source": "file:coresurfaces/dreamsurface.EditProfileDream.tsx",
+      "target": "function:utils/shared.ts#settledOf",
       "kind": "call"
     },
     {
@@ -120209,6 +120484,11 @@
     {
       "source": "file:engine/navigation/manifold.ts",
       "target": "function:utils/shared.ts#magnitudeOf",
+      "kind": "call"
+    },
+    {
+      "source": "file:engine/navigation/manifold.ts",
+      "target": "function:utils/shared.ts#crossOf",
       "kind": "call"
     },
     {
@@ -122663,6 +122943,11 @@
     },
     {
       "source": "file:engins/isosurfaceDualContouring.ts",
+      "target": "function:utils/shared.ts#crossOf",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/isosurfaceDualContouring.ts",
       "target": "function:utils/shared.ts#magnitudeOf",
       "kind": "call"
     },
@@ -123139,6 +123424,11 @@
     {
       "source": "file:engins/rulesets/useEnginWorkflow.ts",
       "target": "function:engins/rulesets/workflowEngine.ts#describeWorkflow",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/shared.ts",
+      "target": "function:utils/shared.ts#crossOf",
       "kind": "call"
     },
     {

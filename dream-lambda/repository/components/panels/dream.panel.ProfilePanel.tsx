@@ -7,6 +7,8 @@ import { safeGetUser } from '@/supabase/client/safeGetUser';
 import { Eye, Loader2, Share2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PickOverlay } from '@/components/ui/dream.PickOverlay';
+import { settledOf } from '@/utils/shared';
+import { loadedOf } from '@/utils/shared';
 
 
 
@@ -43,15 +45,7 @@ export default function ProfilePanel( ){
         const user = await safeGetUser(supabase);
         if (!user) { setIsLoading(false); return; }
         const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single();
-        const loaded: Profile = {
-          display_name: data?.display_name || '',
-          handle:       data?.handle       || '',
-          bio:          data?.bio          || '',
-          avatar_url:   data?.avatar_url   || null,
-          banner_url:   data?.banner_url   || null,
-          location:     data?.location     || '',
-          website:      data?.website      || '',
-        };
+        const loaded: Profile = loadedOf(data);
         setProfile(loaded);
         let loadedDreams: ProfileDream[] = DEFAULT_DREAMS;
         if (data?.profile_dream_widgets && Array.isArray(data.profile_dream_widgets) && data.profile_dream_widgets.length > 0) {
@@ -121,10 +115,7 @@ export default function ProfilePanel( ){
       );
       await fetch('/api/ai/boogieman/privacy-event', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ event_type: 'PROFILE_PUBLISH', content_id: 'profile_info', content_type: 'profile_info', to_visibility: 'public', update_mapping: true }) });
-      await Promise.allSettled(publicWidgets.map((w) =>
-        fetch('/api/ai/boogieman/privacy-event', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event_type: 'EXPLICIT_SHARE', content_id: w.id, content_type: 'dream_window', to_visibility: w.visibility ?? 'public', update_mapping: true }) })
-      ));
+      await settledOf(publicWidgets);
       localStorage.setItem('de-profile-widget-order', JSON.stringify(widgets));
       setInitialProfile(profile); setInitialWidgets(widgets); setPublishSuccess(true);
     } catch { setSaveError('Network error during publish. Please try again.'); }

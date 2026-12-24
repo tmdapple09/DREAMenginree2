@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:58:56.521Z",
+  "generated_at": "2026-12-24T23:03:19.744Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 124,
   "surfaces": [
@@ -304,6 +304,10 @@
         {
           "name": "SparklesBox",
           "from": "@/components/ui/dream.SparklesBox"
+        },
+        {
+          "name": "SparklesCard",
+          "from": "@/components/ui/dream.SparklesCard"
         }
       ]
     },
@@ -1502,6 +1506,10 @@
         {
           "name": "DceBox",
           "from": "@/components/ui/dream.DceBox"
+        },
+        {
+          "name": "PencilBox",
+          "from": "@/components/ui/dream.PencilBox"
         }
       ]
     },

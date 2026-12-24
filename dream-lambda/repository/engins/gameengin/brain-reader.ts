@@ -62,11 +62,15 @@ export function readGenreDNA(genre: string): GenreDNA {
 }
 
 
+function filesOf(dir: string) {
+  return fs.readdirSync(dir)
+  .filter((f) => f.endsWith('.json'));
+}
+
 export function listGenres(): string[] {
   const dir = path.join(BRAIN_ROOT, 'genre-dna');
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
+  return filesOf(dir)
     .map((f) => f.slice(0, -'.json'.length))
     .filter((slug) => slug !== 'template')
     .sort();
@@ -257,18 +261,14 @@ export interface MaterialRecipe {
 export function listMaterialRecipes(): MaterialRecipe[] {
   const dir = path.join(BRAIN_ROOT, 'material-recipes');
   if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
+  return filesOf(dir)
     .map((f) => readJSON<MaterialRecipe>(path.join(dir, f)));
 }
 
 export function listCompositionPrinciples(): Array<Record<string, unknown>> {
   const dir = path.join(BRAIN_ROOT, 'composition-principles');
   if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
+  return filesOf(dir)
     .map((f) => readJSON<Record<string, unknown>>(path.join(dir, f)));
 }
 
@@ -326,18 +326,14 @@ export function readEmotionalTone(tone: string): EmotionalTone | null {
 export function listEmotionalTones(): EmotionalTone[] {
   const dir = path.join(BRAIN_ROOT, 'emotional-tones');
   if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
+  return filesOf(dir)
     .map((f) => readJSON<EmotionalTone>(path.join(dir, f)));
 }
 
 export function listDialoguePatterns(): Array<Record<string, unknown>> {
   const dir = path.join(BRAIN_ROOT, 'dialogue-patterns');
   if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
+  return filesOf(dir)
     .map((f) => readJSON<Record<string, unknown>>(path.join(dir, f)));
 }
 
@@ -407,7 +403,7 @@ export function recordAssignments(entries: AssignmentLogEntry[], cartridgesSurve
 export function getLastTouched(cartridgeId: string, agent: AgentName): string | null {
   const dir = path.join(BRAIN_ROOT, 'rd-sessions');
   if (!fs.existsSync(dir)) return null;
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
+  const files = filesOf(dir);
   let latest: string | null = null;
   for (const f of files) {
     let parsed: { agent?: string; topic?: string; timestamp?: string };
@@ -551,8 +547,7 @@ export function recordCrashReport(input: CrashReportInput): string {
 export function listCrashReports(cartridgeId: string): CrashReportEntry[] {
   const dir = path.join(BRAIN_ROOT, 'crash-reports', cartridgeId);
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
+  return filesOf(dir)
     .sort()
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')) as CrashReportEntry);
 }
@@ -663,8 +658,7 @@ export function recordVisionStatement(v: VisionStatement): string {
 export function listVisionStatements(): VisionStatement[] {
   const dir = path.join(BRAIN_ROOT, 'concept-library');
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
+  return filesOf(dir)
     .sort()
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')) as VisionStatement);
 }

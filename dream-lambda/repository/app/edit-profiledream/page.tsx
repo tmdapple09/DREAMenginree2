@@ -12,6 +12,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { queueLocalFirstMutation, readOfflineCache, writeOfflineCache } from '@/engine/offline/offlineCache';
 import { PickOverlay } from '@/components/ui/dream.PickOverlay';
 import { BackButton } from '@/components/ui/dream.BackButton';
+import { settledOf } from '@/utils/shared';
+import { loadedOf } from '@/utils/shared';
 
 const PROFILE_EDIT_DRAFT_KEY = 'profile:edit-draft';
 
@@ -70,15 +72,7 @@ export default function EditProfileDreamPage( ){
         if (!user) { router.push('/login'); return; }
         setUserId(user.id);
         const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single();
-        const loadedProfile = {
-          display_name: data?.display_name || '',
-          handle: data?.handle || '',
-          bio: data?.bio || '',
-          avatar_url: data?.avatar_url || null,
-          banner_url: data?.banner_url || null,
-          location: data?.location || '',
-          website: data?.website || '',
-        };
+        const loadedProfile = loadedOf(data);
         setProfile(loadedProfile);
 
         
@@ -251,21 +245,7 @@ export default function EditProfileDreamPage( ){
       });
 
       
-      await Promise.allSettled(
-        publicWidgets.map((w) =>
-          fetch('/api/ai/boogieman/privacy-event', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              event_type: 'EXPLICIT_SHARE',
-              content_id: w.id,
-              content_type: 'dream_window',
-              to_visibility: w.visibility ?? 'public',
-              update_mapping: true,
-            }),
-          })
-        )
-      );
+      await settledOf(publicWidgets);
 
       localStorage.setItem('de-profile-widget-order', JSON.stringify(widgets));
       setInitialProfile(profile);
