@@ -4113,7 +4113,6 @@ _File-level graph omitted: 368 files exceeds Mermaid render budget. See table ab
 | `COREUX.md` | doc |
 | `COREVISION.md` | doc |
 | `daydreams/Agents-MUST-READ-ARCHITECTURE.md` | doc |
-| `deadtrigger2.apk` | file |
 | `deepseek_json_20260701_3ac1d7.json` | config |
 | `docs/ACTION_AUDIT.md` | doc |
 | `docs/ACTIVITY_FIRST_PROTOCOL.md` | doc |
@@ -4222,6 +4221,8 @@ _File-level graph omitted: 368 files exceeds Mermaid render budget. See table ab
 | `dr-eams/capabilities.yaml` | config |
 | `dr-eams/tools.ts` | ts |
 | `dream-lambda/LOG.md` | doc |
+| `dream-lambda/memory/first-network/memory.json` | config |
+| `dream-lambda/memory/first-network/network.npz` | file |
 | `dream-lambda/memory/memory.json` | config |
 | `dream-lambda/memory/network.npz` | file |
 | `dream-lambda/repository/_manifest.json` | config |
@@ -5015,7 +5016,6 @@ _File-level graph omitted: 368 files exceeds Mermaid render budget. See table ab
 | `dream-lambda/repository/daydreams/music/page.tsx` | tsx |
 | `dream-lambda/repository/daydreams/shared/useDaydreamPersistence.ts` | ts |
 | `dream-lambda/repository/daydreams/shared/useDaydreamState.ts` | ts |
-| `dream-lambda/repository/deadtrigger2.apk` | file |
 | `dream-lambda/repository/deepseek_json_20260701_3ac1d7.json` | config |
 | `dream-lambda/repository/docs/ACTION_AUDIT.md` | doc |
 | `dream-lambda/repository/docs/ACTIVITY_FIRST_PROTOCOL.md` | doc |

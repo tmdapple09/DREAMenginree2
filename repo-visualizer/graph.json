@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:03:26.195Z",
+  "generatedAt": "2026-12-24T10:33:42.886Z",
   "root": ".",
   "nodes": [
     {
@@ -25846,16 +25846,6 @@
       ]
     },
     {
-      "id": "file:deadtrigger2.apk",
-      "label": "deadtrigger2.apk",
-      "type": "file",
-      "path": "deadtrigger2.apk",
-      "parent": "folder:.",
-      "loc": null,
-      "isOrphan": true,
-      "tags": []
-    },
-    {
       "id": "file:deepseek_json_20260701_3ac1d7.json",
       "label": "deepseek_json_20260701_3ac1d7.json",
       "type": "config",
@@ -28057,6 +28047,35 @@
       "parent": "folder:dream-lambda",
       "loc": null,
       "isOrphan": false
+    },
+    {
+      "id": "folder:dream-lambda/memory/first-network",
+      "label": "first-network",
+      "type": "folder",
+      "path": "dream-lambda/memory/first-network",
+      "parent": "folder:dream-lambda/memory",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
+      "id": "file:dream-lambda/memory/first-network/memory.json",
+      "label": "memory.json",
+      "type": "config",
+      "path": "dream-lambda/memory/first-network/memory.json",
+      "parent": "folder:dream-lambda/memory/first-network",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:dream-lambda/memory/first-network/network.npz",
+      "label": "network.npz",
+      "type": "file",
+      "path": "dream-lambda/memory/first-network/network.npz",
+      "parent": "folder:dream-lambda/memory/first-network",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
     },
     {
       "id": "file:dream-lambda/memory/memory.json",
@@ -53753,16 +53772,6 @@
         "supabase-table:daydream_states",
         "supabase-table:daydream_states"
       ]
-    },
-    {
-      "id": "file:dream-lambda/repository/deadtrigger2.apk",
-      "label": "deadtrigger2.apk",
-      "type": "file",
-      "path": "dream-lambda/repository/deadtrigger2.apk",
-      "parent": "folder:dream-lambda/repository",
-      "loc": null,
-      "isOrphan": true,
-      "tags": []
     },
     {
       "id": "file:dream-lambda/repository/deepseek_json_20260701_3ac1d7.json",
