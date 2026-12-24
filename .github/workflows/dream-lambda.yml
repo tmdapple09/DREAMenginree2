@@ -1,0 +1,666 @@
+# DREAM Lambda: a neural network that lives in this repository.
+# Author: Jose Mancilla
+#
+# It runs only when you press "Run workflow". Every neuron is one DREAM Lambda
+# machine: sixteen equations answering one shared decision. Every file in the
+# repository is an output of the network and every word is an input.
+#
+# Each round it reads its memory, chooses how to build itself (grow neurons, practise,
+# change its step size) from what has worked before, learns how the files of the
+# repository connect, repairs broken references in its copy, and writes its memory back.
+# It works only on the files in the dream-lambda folder:
+#
+#   dream-lambda/repository/   the copy of the whole repository, which it works on
+#   dream-lambda/memory/       what it has learned, read back at the start of every round
+#   dream-lambda/LOG.md        the log, written for you
+#
+# Run "DREAM Lambda - make the copy" once first. After that, start this one from the
+# Actions tab whenever you want it to work.
+
+name: DREAM Lambda
+
+on:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: How many rounds to run (about 40 seconds each)
+        type: number
+        default: 8
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dream-lambda
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Get the math library
+        run: python3 -m pip install --quiet --break-system-packages numpy scipy
+
+      - name: Run the network
+        env:
+          ROUNDS: ${{ inputs.rounds }}
+        shell: python3 -u {0}
+        run: |
+          import collections, datetime, json, math, os, posixpath, re, subprocess, sys, time, zlib
+          from urllib.parse import quote, unquote
+          import numpy as np
+          from scipy import sparse
+
+          HOME = "dream-lambda"
+          FOLDER = HOME + "/repository"          # the only files it ever reads or changes
+          ROUNDS = max(1, int(float(os.environ.get("ROUNDS") or 8)))
+          SECONDS = float(os.environ.get("ROUND_SECONDS") or 40)
+          START_NEURONS, BATCH = 32, 384
+          F32 = np.float32
+
+
+          def git(*args):
+              p = subprocess.run(["git", *args], capture_output=True)
+              if p.returncode:
+                  sys.exit(f"git {args[0]}: {p.stderr.decode(errors='replace').strip()}")
+              return p.stdout.decode()
+
+
+          # ---------------------------------------------------------------- the sixteen equations
+          # These are the responses proved in Lean (Bench.table and Bench.slope): what each
+          # equation reports when the machine takes a decision of size q, and how fast that
+          # report changes with q. Together they are the neuron's activation function.
+          def table(q, theta):
+              s, e = np.sin(q), np.exp(q)
+              return [q / 2,             # 01 Lindblad
+                      s * s - q * q,     # 02 quantum control
+                      s,                 # 03 propagator
+                      q,                 # 04 currents
+                      -q,                # 05 Poisson
+                      q,                 # 06 Schrodinger
+                      q * (1 + q),       # 07 Boltzmann
+                      q,                 # 08 forward diffusion
+                      2 * q,             # 09 reverse diffusion
+                      theta - q / 2,     # 10 neural ODE
+                      q * q,             # 11 flow matching
+                      -q * q / 2,        # 12 evidence bound
+                      q * F32(5 / 16),   # 13 membrane voltage
+                      (e - 1) / 2,       # 14 activation gate
+                      q,                 # 15 synaptic plasticity
+                      q * q * q]         # 16 optics
+
+
+          def slope(q):
+              one = np.ones_like(q)
+              return [one / 2, np.sin(2 * q) - 2 * q, np.cos(q), one, -one, one, 1 + 2 * q, one,
+                      2 * one, -one / 2, 2 * q, -q, one * F32(5 / 16), np.exp(q) / 2, one, 3 * q * q]
+
+
+          # ---------------------------------------------------------------- the network
+          # words   what each word sends to each neuron
+          # hub     what each neuron's report sends back to every other neuron
+          # theta   each neuron's own decision weight
+          # credit  how much each neuron listens to each of its sixteen equations
+          # nowhere how close a match must be before it is trusted at all
+          class Network:
+              KEYS = ("words", "hub", "theta", "credit", "nowhere", "gain")
+
+              def __init__(self, vocabulary, rng, neurons=START_NEURONS):
+                  self.vocabulary = {w: i for i, w in enumerate(vocabulary)}
+                  self.w = {"words": rng.normal(0, 1.5, (len(vocabulary), neurons)).astype(F32),
+                            "hub": rng.normal(0, 0.02, (neurons, neurons)).astype(F32),
+                            "theta": np.zeros(neurons, F32),
+                            "credit": rng.normal(0.1, 0.03, (neurons, 16)).astype(F32),
+                            "nowhere": np.array([0.5], F32),
+                            "gain": np.array([12.0], F32)}
+                  self.reset()
+
+              def reset(self):
+                  self.m = {k: np.zeros_like(v) for k, v in self.w.items()}
+                  self.v = {k: np.zeros_like(v) for k, v in self.w.items()}
+                  self.t = 0
+
+              @property
+              def neurons(self):
+                  return self.w["theta"].size
+
+              @property
+              def size(self):
+                  return int(sum(v.size for v in self.w.values()))
+
+              def learn_words(self, new, rng):
+                  new = [x for x in new if x not in self.vocabulary]
+                  for x in new:
+                      self.vocabulary[x] = len(self.vocabulary)
+                  if new:
+                      more = rng.normal(0, 1.5, (len(new), self.neurons)).astype(F32)
+                      self.w["words"] = np.vstack([self.w["words"], more])
+                      self.reset()
+                  return len(new)
+
+              # sense, think, act, run, emit. Twice round the loop, so the sixteen
+              # reports of every neuron reach every other neuron before it answers.
+              def forward(self, x):
+                  w = self.w
+                  sensed = x @ w["words"]
+                  q1 = np.tanh(sensed / 2 + w["theta"])
+                  r1 = table(q1, w["theta"])
+                  a1 = sum(w["credit"][:, k] * r1[k] for k in range(16))
+                  q2 = np.tanh((sensed + a1 @ w["hub"]) / 2 + w["theta"])
+                  r2 = table(q2, w["theta"])
+                  a2 = sum(w["credit"][:, k] * r2[k] for k in range(16))
+                  n = np.sqrt((a2 * a2).sum(1, keepdims=True)) + F32(1e-6)
+                  return a2 / n, (x, q1, r1, a1, q2, r2, n)
+
+              # One joint score, followed back through the whole loop to every weight.
+              def backward(self, out, tape, g, grads):
+                  w, (x, q1, r1, a1, q2, r2, n) = self.w, tape
+                  c = w["credit"]
+                  ga = (g - out * (out * g).sum(1, keepdims=True)) / n
+                  pushed = []
+                  for q, r, first in ((q2, r2, False), (q1, r1, True)):
+                      for k in range(16):
+                          grads["credit"][:, k] += (ga * r[k]).sum(0)
+                      grads["theta"] += ga.sum(0) * c[:, 9]
+                      ds = slope(q)
+                      gq = ga * sum(c[:, k] * ds[k] for k in range(16)) * (1 - q * q)
+                      grads["theta"] += gq.sum(0)
+                      half = gq / 2
+                      pushed.append(half)
+                      if not first:
+                          grads["hub"] += a1.T @ half
+                          ga = half @ w["hub"].T
+                  grads["words"] += x.T @ (pushed[0] + pushed[1])
+
+              def update(self, grads, rate):
+                  self.t += 1
+                  for k, g in grads.items():
+                      self.m[k] += F32(0.1) * (g - self.m[k])
+                      self.v[k] += F32(0.01) * (g * g - self.v[k])
+                      m = self.m[k] / F32(1 - 0.9 ** self.t)
+                      v = self.v[k] / F32(1 - 0.99 ** self.t)
+                      self.w[k] += F32(rate) * m / (np.sqrt(v) + F32(1e-8))
+
+              # Add neurons by dividing the busiest ones. Each child starts as a variation
+              # of its parent with a quiet voice, then learns its own part.
+              def grow(self, count, stress, rng):
+                  parents = np.argsort(-stress)[np.arange(count) % self.neurons]
+                  w, n = self.w, self.neurons
+                  jitter = lambda a, s: a + rng.normal(0, s, a.shape).astype(F32)
+                  w["words"] = np.hstack([w["words"], jitter(w["words"][:, parents], 0.75)])
+                  hub = rng.normal(0, 0.02, (n + count, n + count)).astype(F32)
+                  hub[:n, :n] = w["hub"]
+                  w["hub"] = hub
+                  w["theta"] = np.concatenate([w["theta"], w["theta"][parents]])
+                  w["credit"] = np.vstack([w["credit"], jitter(w["credit"][parents], 0.03) / 2])
+                  self.reset()
+
+
+          # ---------------------------------------------------------------- reading the repository
+          CODE = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts")
+          TRY = ["", ".ts", ".tsx", ".d.ts", ".js", ".jsx", ".mjs", ".cjs", ".json", ".css",
+                 "/index.ts", "/index.tsx", "/index.js", "/index.jsx", "/index.mjs"]
+          IMPORT = re.compile(r"""(?:\b(?:import|export)\s+(?P<names>[^'"`;()]*?)\s*from\s*"""
+                              r"""|\bimport\s*\(?\s*|\brequire\s*\(\s*|\bmock\s*\(\s*)"""
+                              r"""(?P<q>['"])(?P<ref>[^'"\n]+)(?P=q)""")
+          LINK = re.compile(r"""\]\((?P<ref>(?![a-z]+:|#|/)[^)\s#?]+)""")
+          EXPORT = re.compile(r"""\bexport\s+(?:default\s+)?(?:declare\s+)?(?:async\s+)?(?:abstract\s+)?"""
+                              r"""(?:const|let|var|function\*?|class|interface|type|enum)\s+([A-Za-z_$][\w$]*)""")
+          EXPORTS = re.compile(r"\bexport\s+(?:type\s+)?\{([^}]*)\}")
+          NAME = re.compile(r"[A-Za-z_$][\w$]*")
+          PART = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
+          SKIP = {"type", "as", "default", "import", "export", "from", "index"}
+
+
+          def parts(text):
+              return [p.lower() for p in PART.findall(text) if len(p) > 1]
+
+
+          def bare(path):
+              for e in (".d.ts", *CODE, ".json", ".css", ".md"):
+                  if path.endswith(e):
+                      path = path[: -len(e)]
+                      break
+              return path[: -len("/index")] if path.endswith("/index") else path
+
+
+          def names_in(text):
+              return [n for n in NAME.findall(text or "") if n not in SKIP]
+
+
+          def quoted(text, at):
+              line = text[text.rfind("\n", 0, at) + 1:at]
+              return any(q in line for q in "'\"`") or text.count("`", 0, at) % 2 == 1
+
+
+          class Repository:
+              """The copy in the folder. Repairs it made earlier are read back as open questions,
+              never as lessons, so it cannot learn from its own mistakes and can still fix them."""
+
+              def __init__(self, repairs):
+                  self.repairs = {(r["file"], r["written"]): r for r in repairs}
+                  listed = git("ls-files", "-z", "--", FOLDER).split("\0")
+                  self.files = [p[len(FOLDER) + 1:] for p in listed if p and os.path.isfile(p) and not os.path.islink(p)]
+                  self.at = {p: i for i, p in enumerate(self.files)}
+                  self.text = {}
+                  for p in self.files:
+                      if p.endswith((*CODE, ".md", ".mdx")) and os.path.getsize(f"{FOLDER}/{p}") < 1_500_000:
+                          with open(f"{FOLDER}/{p}", encoding="utf-8", errors="surrogateescape", newline="") as f:
+                              self.text[p] = f.read()
+                  # Names used all over the repository (page, route, README) say nothing alone,
+                  # so those files are known by their folder too.
+                  count = collections.Counter(posixpath.basename(bare(p)).lower() for p in self.files)
+                  self.common = {n for n, c in count.items() if c >= 4}
+                  self.alias = self.aliases()
+                  self.links, self.open = [], []
+                  self.find_links()
+
+              def name(self, path):
+                  steps = [x for x in bare(path).split("/") if x not in ("", ".", "..")] or [""]
+                  n = 1
+                  while n < len(steps) and (steps[-n].lower() in self.common or steps[-n][0] == "["):
+                      n += 1
+                  return "/".join(steps[-n:])
+
+              def aliases(self):
+                  found = {"@/": "", "~/": ""}
+                  for p in self.files:
+                      if "/" not in p and re.fullmatch(r"[tj]sconfig.*\.json", p):
+                          raw = open(f"{FOLDER}/{p}", encoding="utf-8", errors="replace").read()
+                          for key, to in re.findall(r'"([^"*]+/)\*"\s*:\s*\[\s*"([^"*]*)\*"', raw):
+                              found[key] = posixpath.normpath(to or ".").lstrip("./")
+                  return {k: (v + "/" if v and not v.endswith("/") else v) for k, v in found.items()}
+
+              def full(self, source, ref):
+                  if ref.startswith("."):
+                      path = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(ref)))
+                  else:
+                      key = next((k for k in self.alias if ref.startswith(k)), None)
+                      if key is None:
+                          return None
+                      path = posixpath.normpath(self.alias[key] + ref[len(key):])
+                  return None if path.startswith("..") else path
+
+              def locate(self, path):
+                  options = [path + e for e in TRY]
+                  if path.endswith((".js", ".jsx", ".mjs")):
+                      options += [re.sub(r"\.m?jsx?$", e, path) for e in (".ts", ".tsx", ".mts")]
+                  return next((self.at[o] for o in options if o in self.at), None)
+
+              def find_links(self):
+                  folders = {posixpath.dirname(p) for p in self.files}
+                  for p in list(folders):
+                      while p:
+                          p = posixpath.dirname(p)
+                          folders.add(p)
+                  for path, text in self.text.items():
+                      code, seen = path.endswith(CODE), set()
+                      for m in (IMPORT if code else LINK).finditer(text):
+                          now = m["ref"]
+                          if now in seen or any(c in now for c in "${}<>*") or (code and quoted(text, m.start())):
+                              continue
+                          seen.add(now)
+                          names = tuple(names_in(m["names"]) if code else ())
+                          mine = self.repairs.get((path, now))
+                          ref = mine["from"] if mine else now
+                          where = self.full(path, now if code or now[0] == "." else "./" + now)
+                          if where is None:
+                              continue
+                          target = self.locate(where)
+                          if mine or (target is None and (code or where not in folders)):
+                              self.open.append((path, ref, names, target, now))
+                          elif target is not None and self.files[target] != path:
+                              self.links.append((path, ref, names, target))
+
+              # The words that describe a file, and the words that describe a reference to one.
+              def file_words(self, path):
+                  text = self.text.get(path, "")
+                  s, words = self.name(path), {}
+                  def add(w, v):
+                      words[w] = max(words.get(w, 0), v)
+                  add("name:" + s.lower(), 2)
+                  for p in parts(s):
+                      add(p, 1)
+                  for p in parts(posixpath.dirname(path)):
+                      add("in:" + p, 0.6)
+                  if path.endswith(CODE):
+                      made = EXPORT.findall(text)
+                      for group in EXPORTS.findall(text):
+                          made += [n.split(" as ")[-1].strip() for n in group.split(",")]
+                      for n in [n for n in made if NAME.fullmatch(n)][:60]:
+                          add("has:" + n, 1.5)
+                          for p in parts(n):
+                              add(p, 0.3)
+                  add("kind:" + posixpath.splitext(path)[1], 0.5)
+                  return words
+
+              def link_words(self, source, ref, names):
+                  s = self.name(self.full(source, ref if source.endswith(CODE) or ref[0] == "." else "./" + ref) or ref)
+                  words = [("name", "name:" + s.lower(), 2)] + [("name", p, 1) for p in parts(s)]
+                  words += [("in", "in:" + p, 0.6) for p in parts(posixpath.dirname(ref))]
+                  words += [("in", "in:" + p, 0.3) for p in parts(posixpath.dirname(source))]
+                  for n in names[:20]:
+                      words += [("has", "has:" + n, 1.5)] + [("has", p, 0.3) for p in parts(n)]
+                  return words
+
+
+              # How the file would be written from where the reference stands, in the same style.
+              def address_of(self, r):
+                  source, target, old = r["file"], r["to"], r["from"]
+                  here = posixpath.dirname(source) or "."
+                  if not source.endswith(CODE):
+                      return quote(posixpath.relpath(target, here))
+                  short = re.sub(r"(/index)?(\.d\.ts|\.[cm]?[tj]sx?)$", "", target)
+                  key = next((k for k, v in self.alias.items() if old.startswith(k) and short.startswith(v)), None)
+                  if key:
+                      return key + short[len(self.alias[key]):]
+                  new = posixpath.relpath(short, here)
+                  return new if new.startswith(".") else "./" + new
+
+              def rewrite(self, source, old, new):
+                  if old == new:
+                      return
+                  text = self.text[source]
+                  if source.endswith(CODE):
+                      for q in "'\"":
+                          text = text.replace(q + old + q, q + new + q)
+                  else:
+                      text = re.sub(r"\]\(" + re.escape(old) + r"(?=[)#?\s])", lambda _: "](" + new, text)
+                  self.text[source] = text
+                  self.touched = getattr(self, "touched", set()) | {source}
+
+              def save(self):
+                  for p in getattr(self, "touched", ()):
+                      with open(f"{FOLDER}/{p}", "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+                          f.write(self.text[p])
+
+
+          def matrix(rows, vocabulary):
+              ptr, idx, val = [0], [], []
+              for row in rows:
+                  got = {}
+                  for w, v in row:
+                      i = vocabulary.get(w)
+                      if i is not None:
+                          got[i] = max(got.get(i, 0), v)
+                  n = math.sqrt(sum(v * v for v in got.values())) or 1
+                  idx += got
+                  val += [v / n for v in got.values()]
+                  ptr.append(len(idx))
+              return sparse.csr_matrix((np.array(val, F32), np.array(idx, np.int32), ptr),
+                                       shape=(len(rows), len(vocabulary)))
+
+
+          # ---------------------------------------------------------------- memory
+          class Memory:
+              """Kept in the folder. Every round starts by reading it and ends by writing it."""
+              state, weights = f"{HOME}/memory/memory.json", f"{HOME}/memory/network.npz"
+
+              def read(self):
+                  if not os.path.exists(self.weights):
+                      return None, None
+                  with open(self.state, encoding="utf-8") as f:
+                      state = json.load(f)
+                  net = Network.__new__(Network)
+                  with np.load(self.weights) as z:
+                      net.w = {k: z[k].astype(F32) for k in Network.KEYS}
+                  net.vocabulary = {w: i for i, w in enumerate(state.pop("words"))}
+                  net.reset()
+                  return state, net
+
+              def write(self, state, net):
+                  os.makedirs(f"{HOME}/memory", exist_ok=True)
+                  np.savez_compressed(self.weights, **{k: v.astype(np.float16) for k, v in net.w.items()})
+                  with open(self.state, "w", encoding="utf-8") as f:
+                      json.dump({**state, "words": list(net.vocabulary)}, f, indent=1)
+
+
+          # ---------------------------------------------------------------- one round
+          BUILD = {"learn": "kept its shape and practised", "grow": "grew new neurons",
+                   "bolder": "took bigger learning steps", "finer": "took smaller learning steps"}
+
+
+          class Lesson:
+              """The repository as lessons: a reference, and the file it really points to."""
+
+              def __init__(self, repo, net):
+                  self.repo, voc = repo, net.vocabulary
+                  self.files = matrix([repo.file_words(p).items() for p in repo.files], voc)
+                  self.rows = [repo.link_words(s, r, n) for s, r, n, _ in repo.links]
+                  self.answer = np.array([t for *_, t in repo.links], np.int64)
+                  kept = np.array([zlib.crc32(f"{s}|{r}".encode()) % 10 == 0 for s, r, *_ in repo.links], bool)
+                  self.train, self.test = np.where(~kept)[0], np.where(kept)[0]
+                  self.kind = np.array([posixpath.splitext(p)[1] for p in repo.files])
+                  self.voc = voc
+
+              # Lessons are made hard on purpose: the file has moved, or a clue is missing.
+              def questions(self, which, rng):
+                  out = []
+                  for i in which:
+                      lose_in, lose_name, lose_has, moved = rng.random(4) < (0.5, 0.2, 0.25, 0.35)
+                      row = [(w, v) for kind, w, v in self.rows[i]
+                             if not (kind == "in" and (lose_in or moved or rng.random() < 0.3))
+                             and not (kind == "name" and lose_name and not lose_has)
+                             and not (kind == "has" and lose_has)]
+                      if moved:
+                          row += self.address(rng)
+                      out.append(row)
+                  return matrix(out, self.voc)
+
+              def address(self, rng):
+                  return [(w, v) for kind, w, v in self.rows[rng.integers(len(self.rows))] if kind == "in"]
+
+              def ask(self, net, x, gone=None, refs=None):
+                  f, tf = net.forward(self.files)
+                  q, tq = net.forward(x)
+                  cos = np.hstack([q @ f.T, np.full((len(q), 1), net.w["nowhere"][0], F32)])
+                  z = cos * net.w["gain"][0]
+                  if gone is not None:
+                      z[np.arange(len(z))[gone >= 0], gone[gone >= 0]] = -1e9
+                  for i, (source, ref) in enumerate(refs or ()):
+                      end = posixpath.splitext(ref)[1]
+                      if source.endswith(CODE) and end in ("", ".js", ".jsx", ".mjs", ".cjs"):
+                          z[i, :-1][~np.isin(self.kind, (*CODE, ".json"))] = -1e9
+                      elif end:
+                          z[i, :-1][self.kind != end] = -1e9
+                  z -= z.max(1, keepdims=True)
+                  p = np.exp(z)
+                  return p / p.sum(1, keepdims=True), cos, (f, tf, q, tq)
+
+              def step(self, net, which, rng, rate):
+                  x = self.questions(which, rng)
+                  right = self.answer[which].copy()
+                  gone = np.where(rng.random(len(which)) < 0.2, right, -1)
+                  right[gone >= 0] = len(self.repo.files)
+                  p, cos, (f, tf, q, tq) = self.ask(net, x, gone)
+                  row = np.arange(len(which))
+                  score = float(np.log(p[row, right] + 1e-9).mean())
+                  g = -p
+                  g[row, right] += 1
+                  g = (g / len(which)).astype(F32)
+                  grads = {k: np.zeros_like(v) for k, v in net.w.items()}
+                  gain = net.w["gain"][0]
+                  grads["gain"][0] = (g * cos).sum()
+                  g *= gain
+                  grads["nowhere"][0] = g[:, -1].sum()
+                  net.backward(q, tq, g[:, :-1] @ f, grads)
+                  net.backward(f, tf, g[:, :-1].T @ q, grads)
+                  net.update(grads, rate)
+                  return score, np.abs(grads["credit"]).sum(1)
+
+              # Skill: links it has never trained on, with the address wiped.
+              # Trust: how sure it must be before an answer is right 95 times in 100, measured on
+              # the two things a broken reference really is. Either the file moved (right name,
+              # wrong address) or the file is gone and every answer except "nowhere" is wrong.
+              def exam(self, net):
+                  if not len(self.test):
+                      return 0.0, 0.0, 1.0
+                  rng = np.random.default_rng(0)
+                  right, row = self.answer[self.test], np.arange(len(self.test))
+                  wiped = matrix([[(w, v) for kind, w, v in self.rows[i] if kind != "in"] for i in self.test], self.voc)
+                  p, _, _ = self.ask(net, wiped)
+                  found = float((p.argmax(1) == right).mean())
+                  score = float(np.log(p[row, right] + 1e-9).mean())
+                  moved = matrix([[(w, v) for kind, w, v in self.rows[i] if kind != "in"] + self.address(rng)
+                                  for i in self.test], self.voc)
+                  refs = [self.repo.links[i][:2] for i in self.test]
+                  a, _, _ = self.ask(net, moved, refs=refs)
+                  gone, _, _ = self.ask(net, matrix([[(w, v) for _, w, v in self.rows[i]] for i in self.test], self.voc),
+                                        gone=right, refs=refs)
+                  last = len(self.repo.files)
+                  tries = [(a[i].max(), a[i].argmax() == right[i]) for i in row if a[i].argmax() < last]
+                  tries += [(g.max(), False) for g in gone if g.argmax() < last]
+                  sure, good = 1.0, 0
+                  for n, (c, ok) in enumerate(sorted(tries, key=lambda t: -t[0]), 1):
+                      good += bool(ok)
+                      if good / n >= 0.95 and n >= 10:
+                          sure = float(c)
+                  return score, found, sure
+
+
+          def one_round(memory):
+              state, net = memory.read()
+              repo = Repository(state["repairs"] if state else [])
+              number = state["rounds"] + 1 if state else 1
+              rng = np.random.default_rng(number)
+              words = {w for p in repo.files for w in repo.file_words(p)}
+              words |= {w for s, r, n, *_ in repo.links + repo.open for _, w, _ in repo.link_words(s, r, n)}
+              if net is None:
+                  net = Network(sorted(words), rng)
+                  state = {"rounds": 0, "runs": 0, "rate": 0.02, "repairs": [], "history": [],
+                           "builder": {"learn": 0.0, "grow": 1.0, "bolder": 0.0, "finer": 0.0}}
+                  fresh = len(words)
+              else:
+                  fresh = net.learn_words(sorted(words), rng)
+              lesson = Lesson(repo, net)
+              before, _, _ = lesson.exam(net)
+
+              # The network chooses how to build itself, from what has worked before.
+              prefer = state["builder"]
+              options = list(BUILD)
+              pull = np.exp(4 * np.array([prefer[o] for o in options]))
+              choice = "learn" if number == 1 else str(rng.choice(options, p=pull / pull.sum()))
+              neurons = net.neurons
+              if choice == "grow":
+                  stress = np.array(state.get("stress") or np.ones(neurons))
+                  net.grow(max(8, neurons // 4), stress, rng)
+              elif choice in ("bolder", "finer"):
+                  state["rate"] = float(np.clip(state["rate"] * (1.4 if choice == "bolder" else 1 / 1.4), 5e-4, 0.05))
+
+              until, steps, stress = time.time() + SECONDS, 0, np.zeros(net.neurons)
+              while len(lesson.train) and (time.time() < until or steps < 5):
+                  which = rng.choice(lesson.train, min(BATCH, len(lesson.train)), replace=False)
+                  fade = min(1.0, (steps + 1) / 10) * max(0.1, min(1.0, 2 * (until - time.time()) / SECONDS))
+                  _, busy = lesson.step(net, which, rng, state["rate"] * fade)
+                  stress += busy
+                  steps += 1
+              score, found, sure = lesson.exam(net)
+
+              # What it just tried is judged by how much it helped, then remembered.
+              gain = score - before
+              usual = float(np.mean([h["gain"] for h in state["history"][-8:]] or [gain]))
+              prefer[choice] = float(np.clip(prefer[choice] + 0.5 * np.tanh(5 * (gain - usual)), -1, 1))
+
+              # Work on the copy: connect the broken references it is sure about, and look again
+              # at every repair it made before. If it now knows better, it corrects itself.
+              repairs = []
+              if repo.open:
+                  x = matrix([[(w, v) for _, w, v in repo.link_words(s, r, n)] for s, r, n, *_ in repo.open], net.vocabulary)
+                  p, _, _ = lesson.ask(net, x, refs=[(s, r) for s, r, *_ in repo.open])
+                  for (source, ref, _, current, now), row in zip(repo.open, p):
+                      mine, best = repo.repairs.get((source, now)), int(row.argmax())
+                      if best < len(repo.files) and row[best] >= sure and repo.files[best] != source:
+                          repairs.append({"file": source, "from": ref, "now": now, "to": repo.files[best],
+                                          "sure": round(float(row[best]), 3)})
+                      elif mine and best < len(repo.files):
+                          repairs.append({**mine, "now": now})
+                      elif mine:
+                          repo.rewrite(source, now, ref)
+                  for r in repairs:
+                      r["written"] = repo.address_of(r)
+                      repo.rewrite(r["file"], r.pop("now"), r["written"])
+                  repo.save()
+              state.update(rounds=number, files=len(repo.files), links=len(repo.links), broken=len(repo.open),
+                           neurons=net.neurons, weights=net.size, repairs=repairs,
+                           stress=[round(float(s), 4) for s in stress], sure=round(sure, 4), found=round(found, 4),
+                           score=round(score, 4))
+              state["history"] = (state["history"] + [{"round": number, "choice": choice, "gain": round(gain, 4),
+                                  "found": round(found, 4), "neurons": net.neurons}])[-400:]
+              memory.write(state, net)
+              print(f"Round {number}: {BUILD[choice]}. {net.neurons} neurons, {net.size:,} connections, "
+                    f"{fresh} new words, {steps} steps. Finds the right file {found:.0%} of the time on links it never trained on. "
+                    f"{len(repairs)} of {len(repo.open)} broken references connected.", flush=True)
+              return state
+
+
+          # ---------------------------------------------------------------- the log, and saving the folder
+          def write_log(state, first, rounds):
+              head = "# DREAM Lambda log\n\nNewest run first.\n"
+              when = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+              did = [h for h in state["history"] if h["round"] > state["rounds"] - rounds]
+              was = {(r["file"], r["from"]): r["to"] for r in first["repairs"]} if first else {}
+              now = {(r["file"], r["from"]): r for r in state["repairs"]}
+              new = [r for k, r in now.items() if k not in was]
+              better = [r for k, r in now.items() if k in was and was[k] != r["to"]]
+              undone = [k for k in was if k not in now]
+              size = f"{first['neurons']} to {state['neurons']}" if first else f"born with {state['neurons']}"
+              skill = f"{first['found']:.0%} to {state['found']:.0%}" if first else f"{state['found']:.0%}"
+              lines = [f"## Run {state['runs']} ({when})", "",
+                       f"- **Rounds:** {rounds} ({state['rounds']} in its life so far)",
+                       f"- **Size:** {size} neurons, {state['weights']:,} connections",
+                       f"- **Skill:** {skill} right on links it never trained on, with the rest of the address hidden",
+                       f"- **The copy:** {state['files']:,} files. {len(now)} of {state['broken']} broken references connected: "
+                       f"{len(new)} new, {len(better)} corrected, {len(undone)} undone this run",
+                       "", "How it built itself:", ""]
+              lines += [f"- Round {h['round']}: {BUILD[h['choice']]}, {h['neurons']} neurons, {h['found']:.0%}" for h in did]
+              if new or better or undone:
+                  lines += ["", "What it changed in the copy:", ""]
+                  lines += [f"- `{r['file']}`: `{r['from']}` to `{r['written']}` ({r['sure']:.0%} sure)" for r in new]
+                  lines += [f"- `{r['file']}`: corrected itself, `{r['from']}` is now `{r['written']}`" for r in better]
+                  lines += [f"- `{f}`: took back its change to `{r}`" for f, r in undone]
+              entry, path = "\n".join(lines) + "\n", f"{HOME}/LOG.md"
+              old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(head + "\n" + entry + old[len(head):])
+              if os.environ.get("GITHUB_STEP_SUMMARY"):
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                      f.write(entry)
+
+
+          # Saves only the dream-lambda folder. If you pushed something while it was running, yours stays.
+          def save_folder(title):
+              branch = os.environ["GITHUB_REF_NAME"]
+              git("config", "user.name", "DREAM Lambda")
+              git("config", "user.email", "dream-lambda@users.noreply.github.com")
+              for attempt in range(4):
+                  git("fetch", "--quiet", "--depth=1", "origin", branch)
+                  git("reset", "--quiet", "FETCH_HEAD")
+                  git("add", "-A", "-f", "--", HOME)
+                  git("commit", "--quiet", "-m", f"{title} [skip ci] [skip vercel]")
+                  push = subprocess.run(["git", "push", "--quiet", "origin", f"HEAD:refs/heads/{branch}"],
+                                        capture_output=True, text=True)
+                  if push.returncode == 0:
+                      return
+              sys.exit("GitHub did not accept the save: " + push.stderr.strip())
+
+
+          def main():
+              if not os.path.isdir(FOLDER):
+                  sys.exit(f"The folder {FOLDER} is not here yet. Run the action 'DREAM Lambda - make the copy' once first.")
+              began, memory = time.time(), Memory()
+              first, _ = memory.read()
+              done = 0
+              while done < ROUNDS and (done == 0 or time.time() - began < 4.5 * 3600):
+                  one_round(memory)
+                  done += 1
+              state, net = memory.read()
+              state["runs"] += 1
+              memory.write(state, net)
+              write_log(state, first, done)
+              save_folder(f"DREAM Lambda run {state['runs']}: {state['neurons']} neurons, {state['found']:.0%}")
+              print(f"Saved in the {HOME} folder.")
+
+
+          main()
