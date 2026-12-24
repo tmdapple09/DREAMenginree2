@@ -1,21 +1,49 @@
 # DREAM Lambda: a neural network that lives in this repository.
 # Author: Jose Mancilla
 #
-# It runs only when you press "Run workflow". Every neuron is one DREAM Lambda
-# machine: sixteen equations answering one shared decision. Every file in the
-# repository is an output of the network and every word is an input.
-#
-# Each round it reads its memory, chooses how to build itself (grow neurons, practise,
-# change its step size) from what has worked before, learns how the files of the
-# repository connect, repairs broken references in its copy, and writes its memory back.
-# It works only on the files in the dream-lambda folder:
+# It runs only when you press "Run workflow", and works only on the files in the
+# dream-lambda folder:
 #
 #   dream-lambda/repository/   the copy of the whole repository, which it works on
 #   dream-lambda/memory/       what it has learned, read back at the start of every round
 #   dream-lambda/LOG.md        the log, written for you
 #
-# Run "DREAM Lambda - make the copy" once first. After that, start this one from the
-# Actions tab whenever you want it to work.
+# Run "DREAM Lambda - make the copy" once first.
+#
+# It builds on what is already here: the memory the first network made, build-memory
+# (what each file is for), the repo-visualizer graph (what calls and uses what), the
+# brain, and the official names in Dreamengin.names.json. All of these are read from the
+# copy, and brought up to date in the copy at the end of a run when something changed.
+#
+# Each of the sixteen DREAM Lambda equations does its own job in the network. As in
+# connectedEquation, all sixteen report one reading each. A learned weight on every
+# reading sets a pulse on the quantum units, the quantum signal is added to the light,
+# and the error flows back through all of it to every weight:
+#
+#   01 Lindblad              each quantum unit slowly loses its state, so old context fades
+#   02 optimal control       the training goal: right answers, less a penalty on weight size
+#   03 propagator            each token turns the units' state, in order, so order matters
+#   04 drift-diffusion       each file's summary flows to the files it is connected to
+#   05 continuity, Poisson   flow is shared, never copied; surprise makes a field that marks
+#                            where the repository is least like itself, and work goes there
+#   06 Schrodinger           the lowest modes of the connections are the repository's modules
+#   07 Boltzmann             every possible token gets an energy and a Boltzmann chance
+#   08 forward diffusion     code is damaged on purpose, a little or a lot
+#   09 reverse diffusion     the network learns to give back the code before the damage
+#   10 neural ODE, adjoint   the thought settles over continuous depth; exact gradients
+#   11 flow matching         the direction from a damaged reading to the clean one
+#   12 evidence bound        each file is squeezed into a summary and rebuilt from it
+#   13 membrane voltage      channels add up their input along the code and leak to rest
+#   14 gating                gates open and close with the voltage
+#   15 spike-timing          tokens that come just before others wire to them; one pass of
+#      plasticity            this gives the network its first meanings
+#   16 optics                the code travels like a pulse down a fibre, spreading and
+#                            holding together
+#
+# Each round it chooses how to build itself (practise, grow quantum units, change its step
+# size), keeps the round only if it got better on files it never trained on, and otherwise
+# puts everything back. At the end of a run it changes the copy where it has proved
+# reliable: broken references, and names that do not fit the code around them.
 
 name: DREAM Lambda
 
@@ -23,7 +51,7 @@ on:
   workflow_dispatch:
     inputs:
       rounds:
-        description: How many rounds to run (about 40 seconds each)
+        description: How many rounds to run (about a minute and a half each)
         type: number
         default: 8
 
@@ -36,28 +64,42 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v6
 
-      - name: Get the math library
-        run: python3 -m pip install --quiet --break-system-packages numpy scipy
+      - name: Get the math libraries
+        run: python3 -m pip install --quiet --break-system-packages numpy scipy jax
 
       - name: Run the network
         env:
           ROUNDS: ${{ inputs.rounds }}
+          JAX_PLATFORMS: cpu
         shell: python3 -u {0}
         run: |
-          import collections, datetime, json, math, os, posixpath, re, subprocess, sys, time, zlib
+          import collections, datetime, json, math, os, posixpath, re, shutil, subprocess, sys, time, zlib
           from urllib.parse import quote, unquote
           import numpy as np
+          import scipy.linalg
           from scipy import sparse
+          from scipy.sparse.linalg import eigsh, spsolve, svds
+          os.environ.setdefault("JAX_PLATFORMS", "cpu")
+          import jax
+          import jax.numpy as jnp
 
           HOME = "dream-lambda"
           FOLDER = HOME + "/repository"          # the only files it ever reads or changes
           ROUNDS = max(1, int(float(os.environ.get("ROUNDS") or 8)))
-          SECONDS = float(os.environ.get("ROUND_SECONDS") or 40)
-          START_NEURONS, BATCH = 32, 384
+          SECONDS = float(os.environ.get("ROUND_SECONDS") or 60)
+          E = 48            # width of every signal inside the network
+          LEVELS = 4        # levels of each quantum unit
+          GEN = LEVELS * LEVELS
+          WINDOW = 64       # tokens of code it reads at once
+          BATCH = 32        # windows per practice step
+          PICKS = 768       # positions it is graded on per step
+          MODES = 16        # natural modes of the repository it keeps
+          VOCAB = 16000     # most tokens it keeps by name
+          LINKS = 256       # references per practice step
           F32 = np.float32
 
 
@@ -66,136 +108,6 @@ jobs:
               if p.returncode:
                   sys.exit(f"git {args[0]}: {p.stderr.decode(errors='replace').strip()}")
               return p.stdout.decode()
-
-
-          # ---------------------------------------------------------------- the sixteen equations
-          # These are the responses proved in Lean (Bench.table and Bench.slope): what each
-          # equation reports when the machine takes a decision of size q, and how fast that
-          # report changes with q. Together they are the neuron's activation function.
-          def table(q, theta):
-              s, e = np.sin(q), np.exp(q)
-              return [q / 2,             # 01 Lindblad
-                      s * s - q * q,     # 02 quantum control
-                      s,                 # 03 propagator
-                      q,                 # 04 currents
-                      -q,                # 05 Poisson
-                      q,                 # 06 Schrodinger
-                      q * (1 + q),       # 07 Boltzmann
-                      q,                 # 08 forward diffusion
-                      2 * q,             # 09 reverse diffusion
-                      theta - q / 2,     # 10 neural ODE
-                      q * q,             # 11 flow matching
-                      -q * q / 2,        # 12 evidence bound
-                      q * F32(5 / 16),   # 13 membrane voltage
-                      (e - 1) / 2,       # 14 activation gate
-                      q,                 # 15 synaptic plasticity
-                      q * q * q]         # 16 optics
-
-
-          def slope(q):
-              one = np.ones_like(q)
-              return [one / 2, np.sin(2 * q) - 2 * q, np.cos(q), one, -one, one, 1 + 2 * q, one,
-                      2 * one, -one / 2, 2 * q, -q, one * F32(5 / 16), np.exp(q) / 2, one, 3 * q * q]
-
-
-          # ---------------------------------------------------------------- the network
-          # words   what each word sends to each neuron
-          # hub     what each neuron's report sends back to every other neuron
-          # theta   each neuron's own decision weight
-          # credit  how much each neuron listens to each of its sixteen equations
-          # nowhere how close a match must be before it is trusted at all
-          class Network:
-              KEYS = ("words", "hub", "theta", "credit", "nowhere", "gain")
-
-              def __init__(self, vocabulary, rng, neurons=START_NEURONS):
-                  self.vocabulary = {w: i for i, w in enumerate(vocabulary)}
-                  self.w = {"words": rng.normal(0, 1.5, (len(vocabulary), neurons)).astype(F32),
-                            "hub": rng.normal(0, 0.02, (neurons, neurons)).astype(F32),
-                            "theta": np.zeros(neurons, F32),
-                            "credit": rng.normal(0.1, 0.03, (neurons, 16)).astype(F32),
-                            "nowhere": np.array([0.5], F32),
-                            "gain": np.array([12.0], F32)}
-                  self.reset()
-
-              def reset(self):
-                  self.m = {k: np.zeros_like(v) for k, v in self.w.items()}
-                  self.v = {k: np.zeros_like(v) for k, v in self.w.items()}
-                  self.t = 0
-
-              @property
-              def neurons(self):
-                  return self.w["theta"].size
-
-              @property
-              def size(self):
-                  return int(sum(v.size for v in self.w.values()))
-
-              def learn_words(self, new, rng):
-                  new = [x for x in new if x not in self.vocabulary]
-                  for x in new:
-                      self.vocabulary[x] = len(self.vocabulary)
-                  if new:
-                      more = rng.normal(0, 1.5, (len(new), self.neurons)).astype(F32)
-                      self.w["words"] = np.vstack([self.w["words"], more])
-                      self.reset()
-                  return len(new)
-
-              # sense, think, act, run, emit. Twice round the loop, so the sixteen
-              # reports of every neuron reach every other neuron before it answers.
-              def forward(self, x):
-                  w = self.w
-                  sensed = x @ w["words"]
-                  q1 = np.tanh(sensed / 2 + w["theta"])
-                  r1 = table(q1, w["theta"])
-                  a1 = sum(w["credit"][:, k] * r1[k] for k in range(16))
-                  q2 = np.tanh((sensed + a1 @ w["hub"]) / 2 + w["theta"])
-                  r2 = table(q2, w["theta"])
-                  a2 = sum(w["credit"][:, k] * r2[k] for k in range(16))
-                  n = np.sqrt((a2 * a2).sum(1, keepdims=True)) + F32(1e-6)
-                  return a2 / n, (x, q1, r1, a1, q2, r2, n)
-
-              # One joint score, followed back through the whole loop to every weight.
-              def backward(self, out, tape, g, grads):
-                  w, (x, q1, r1, a1, q2, r2, n) = self.w, tape
-                  c = w["credit"]
-                  ga = (g - out * (out * g).sum(1, keepdims=True)) / n
-                  pushed = []
-                  for q, r, first in ((q2, r2, False), (q1, r1, True)):
-                      for k in range(16):
-                          grads["credit"][:, k] += (ga * r[k]).sum(0)
-                      grads["theta"] += ga.sum(0) * c[:, 9]
-                      ds = slope(q)
-                      gq = ga * sum(c[:, k] * ds[k] for k in range(16)) * (1 - q * q)
-                      grads["theta"] += gq.sum(0)
-                      half = gq / 2
-                      pushed.append(half)
-                      if not first:
-                          grads["hub"] += a1.T @ half
-                          ga = half @ w["hub"].T
-                  grads["words"] += x.T @ (pushed[0] + pushed[1])
-
-              def update(self, grads, rate):
-                  self.t += 1
-                  for k, g in grads.items():
-                      self.m[k] += F32(0.1) * (g - self.m[k])
-                      self.v[k] += F32(0.01) * (g * g - self.v[k])
-                      m = self.m[k] / F32(1 - 0.9 ** self.t)
-                      v = self.v[k] / F32(1 - 0.99 ** self.t)
-                      self.w[k] += F32(rate) * m / (np.sqrt(v) + F32(1e-8))
-
-              # Add neurons by dividing the busiest ones. Each child starts as a variation
-              # of its parent with a quiet voice, then learns its own part.
-              def grow(self, count, stress, rng):
-                  parents = np.argsort(-stress)[np.arange(count) % self.neurons]
-                  w, n = self.w, self.neurons
-                  jitter = lambda a, s: a + rng.normal(0, s, a.shape).astype(F32)
-                  w["words"] = np.hstack([w["words"], jitter(w["words"][:, parents], 0.75)])
-                  hub = rng.normal(0, 0.02, (n + count, n + count)).astype(F32)
-                  hub[:n, :n] = w["hub"]
-                  w["hub"] = hub
-                  w["theta"] = np.concatenate([w["theta"], w["theta"][parents]])
-                  w["credit"] = np.vstack([w["credit"], jitter(w["credit"][parents], 0.03) / 2])
-                  self.reset()
 
 
           # ---------------------------------------------------------------- reading the repository
@@ -393,47 +305,230 @@ jobs:
                                        shape=(len(rows), len(vocabulary)))
 
 
-          # ---------------------------------------------------------------- memory
-          class Memory:
-              """Kept in the folder. Every round starts by reading it and ends by writing it."""
-              state, weights = f"{HOME}/memory/memory.json", f"{HOME}/memory/network.npz"
+          # ---------------------------------------------------------------- what is already built into the repository
+          class Built:
+              """The memory Jose already built: build-memory (what each file is for), the repo-visualizer
+              graph (what calls and uses what), the brain and other notes, and the official names."""
+              NOTES = (".json", ".yaml", ".yml", ".sql", ".css", ".toml", ".txt")
 
-              def read(self):
-                  if not os.path.exists(self.weights):
-                      return None, None
-                  with open(self.state, encoding="utf-8") as f:
-                      state = json.load(f)
-                  net = Network.__new__(Network)
-                  with np.load(self.weights) as z:
-                      net.w = {k: z[k].astype(F32) for k in Network.KEYS}
-                  net.vocabulary = {w: i for i, w in enumerate(state.pop("words"))}
-                  net.reset()
-                  return state, net
+              def __init__(self, repo):
+                  self.facts = collections.defaultdict(dict)
+                  self.pairs, self.names, self.notes, self.used = set(), set(), {}, []
+                  for path in repo.files:
+                      if path.startswith("build-memory/") and path.endswith(".json"):
+                          before = sum(map(len, self.facts.values()))
+                          self.learn(repo, self.load(path))
+                          self.used.append(f"{path} ({sum(map(len, self.facts.values())) - before:,} facts)")
+                  graph = self.load("repo-visualizer/graph.json") if "repo-visualizer/graph.json" in repo.at else None
+                  if isinstance(graph, dict):
+                      where = {n.get("id"): repo.at.get(n.get("path")) for n in graph.get("nodes", []) if isinstance(n, dict)}
+                      for e in graph.get("edges", []):
+                          a, b = where.get(e.get("source")), where.get(e.get("target"))
+                          if a is not None and b is not None and a != b:
+                              self.pairs.add((min(a, b), max(a, b)))
+                      self.used.append(f"repo-visualizer/graph.json ({len(self.pairs):,} connections)")
+                  names = self.load("Dreamengin.names.json") if "Dreamengin.names.json" in repo.at else None
+                  if isinstance(names, dict):
+                      self.names = {v for v in names.values() if isinstance(v, str) and NAME.fullmatch(v)}
+                      self.used.append(f"Dreamengin.names.json ({len(self.names):,} names)")
+                  for i, path in enumerate(repo.files):
+                      if path.endswith(self.NOTES) and "lock" not in path and os.path.getsize(f"{FOLDER}/{path}") < 300_000:
+                          with open(f"{FOLDER}/{path}", encoding="utf-8", errors="replace") as f:
+                              self.notes[i] = NAME.findall(f.read())
+                  brain = sum(repo.files[i].startswith("engins/gameengin/brain/") for i in self.notes)
+                  self.used.append(f"{len(self.notes):,} data files, {brain} of them from the brain")
 
-              def write(self, state, net):
-                  os.makedirs(f"{HOME}/memory", exist_ok=True)
-                  np.savez_compressed(self.weights, **{k: v.astype(np.float16) for k, v in net.w.items()})
-                  with open(self.state, "w", encoding="utf-8") as f:
-                      json.dump({**state, "words": list(net.vocabulary)}, f, indent=1)
+              @staticmethod
+              def load(path):
+                  try:
+                      with open(f"{FOLDER}/{path}", encoding="utf-8", errors="replace") as f:
+                          return json.load(f)
+                  except (ValueError, OSError):
+                      return None
+
+              # Any record that names a file is a set of facts about that file.
+              def learn(self, repo, x):
+                  if isinstance(x, list):
+                      for y in x:
+                          self.learn(repo, y)
+                  elif isinstance(x, dict):
+                      about = [x.get("file"), x.get("path"), *(x.get("files") if isinstance(x.get("files"), list) else [])]
+                      files = [repo.at[a] for a in about if isinstance(a, str) and a in repo.at]
+                      for k, v in x.items():
+                          if files and k not in ("file", "path", "files", "id", "imports"):
+                              for w in v if isinstance(v, list) else [v]:
+                                  if isinstance(w, str) and 0 < len(w) <= 60:
+                                      for f in files:
+                                          self.facts[f][("has:" if k == "exports" else f"is:{k}:") + w] = 1.5 if k == "exports" else 0.6
+                                          for p in parts(w):
+                                              self.facts[f].setdefault(p, 0.3)
+                          elif isinstance(v, (list, dict)):
+                              self.learn(repo, v)
 
 
-          # ---------------------------------------------------------------- one round
-          BUILD = {"learn": "kept its shape and practised", "grow": "grew new neurons",
-                   "bolder": "took bigger learning steps", "finer": "took smaller learning steps"}
+          # ---------------------------------------------------------------- code as tokens
+          TOKEN = re.compile(r"""(?P<skip>\s+|//[^\n]*|/\*.*?(?:\*/|\Z))
+           |(?P<str>'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?|`(?:\\.|[^`\\])*`?)
+           |(?P<num>\.?\d[\w.]*)
+           |(?P<id>[A-Za-z_$][\w$]*)
+           |(?P<op>===|!==|\*\*=|\?\?=|&&=|\|\|=|>>>=?|<<=|>>=|\.\.\.|=>|==|!=|<=|>=|&&|\|\||\?\?|\?\.|\+\+|--|[-+*/%&|^]=|\*\*|<<|>>|.)""",
+                             re.S | re.X)
+          SPECIAL = ["<pad>", "<mask>", "<id>", "<sym>", "<str>", "<num>"]
+          PAD, MASK, ID, SYM, STR, NUM = range(6)
+          KEYWORDS = set("""abstract any as async await boolean break case catch class const constructor continue
+          debugger declare default delete do else enum export extends false finally for from function get if
+          implements import in infer instanceof interface is keyof let module namespace never new null number
+          object of package private protected public readonly return satisfies set static string super switch
+          symbol this throw true try type typeof undefined unique unknown var void while with yield""".split())
+          DECLARE = {"const", "let", "var", "function", "class", "interface", "type", "enum", "import", "export",
+                     "as", "from", "extends", "implements", "new", ".", "?.", "#", "@"}
 
 
-          class Lesson:
-              """The repository as lessons: a reference, and the file it really points to."""
+          def tokenize(text):
+              return [(m.group(), m.lastgroup, m.start(), m.end()) for m in TOKEN.finditer(text) if m.lastgroup != "skip"]
 
-              def __init__(self, repo, net):
-                  self.repo, voc = repo, net.vocabulary
-                  self.files = matrix([repo.file_words(p).items() for p in repo.files], voc)
+
+          def key(text, kind):
+              return "<str>" if kind == "str" else "<num>" if kind == "num" else text
+
+
+          class Code:
+              """Every text file of the copy as a stream of tokens, and as a bag of tokens."""
+
+              def __init__(self, repo, vocab, built):
+                  self.repo, self.tokens, counts = repo, {}, collections.Counter()
+                  for i, path in enumerate(repo.files):
+                      if path in repo.text:
+                          self.tokens[i] = tokenize(repo.text[path])
+                          counts.update(key(t, k) for t, k, _, _ in self.tokens[i])
+                  for words in built.notes.values():
+                      if len(words) < 4000:
+                          counts.update(words)
+                  known = set(vocab)
+                  new = [w for w, c in counts.most_common() if c >= 2 and w not in known]
+                  new = [w for w in new if w in built.names] + [w for w in new if w not in built.names]    # official names first
+                  self.vocab = vocab + new[: max(0, VOCAB - len(vocab))]
+                  self.added = len(self.vocab) - len(vocab)
+                  self.index = {w: i for i, w in enumerate(self.vocab)}
+                  self.ids = {i: np.array([self.index.get(key(t, k), ID if k == "id" else SYM) for t, k, _, _ in toks], np.int32)
+                              for i, toks in self.tokens.items()}
+                  code = [i for i, a in self.ids.items() if repo.files[i].endswith(CODE) and len(a) >= 16]
+                  held = {i for i in code if zlib.crc32(repo.files[i].encode()) % 10 == 0}
+                  self.exam_files = sorted(held)
+                  self.train_files = [i for i in code if i not in held]
+                  self.bag_files = [i for i in self.ids if i not in held and len(self.ids[i])]
+                  rows, cols, vals = [], [], []
+                  for i, a in self.ids.items():
+                      u, c = np.unique(a, return_counts=True)
+                      rows.append(np.full(len(u), i)), cols.append(u), vals.append(c.astype(F32))
+                  self.noted = []
+                  for i, words in built.notes.items():
+                      a = [self.index[w] for w in words if w in self.index]
+                      if a and i not in self.ids:
+                          u, c = np.unique(a, return_counts=True)
+                          rows.append(np.full(len(u), i)), cols.append(u), vals.append(c.astype(F32))
+                          self.noted.append(i)
+                  self.bag_files += self.noted
+                  F, V = len(repo.files), len(self.vocab)
+                  cat = lambda x, t: np.concatenate(x).astype(t) if x else np.zeros(0, t)
+                  self.bags = sparse.csr_matrix((cat(vals, F32), (cat(rows, np.int64), cat(cols, np.int64))), shape=(F, V))
+                  self.size = np.asarray(self.bags.sum(1)).ravel()
+                  freq = np.asarray(self.bags[self.bag_files].sum(0)).ravel() + 1e-3
+                  freq[:6] = 0
+                  self.freq = freq / freq.sum()
+                  self.official = np.array([w in built.names for w in self.vocab])
+                  self.is_name = np.array([i >= 6 and NAME.fullmatch(w) is not None and w not in KEYWORDS
+                                           for i, w in enumerate(self.vocab)])
+
+              def windows(self, rng, files, n, weighted=True):
+                  size = np.array([len(self.ids[f]) for f in files], float)
+                  pick = rng.choice(len(files), n, p=size / size.sum() if weighted else None)
+                  clean, fid, start = np.zeros((n, WINDOW), np.int32), np.zeros(n, np.int32), np.zeros(n, np.int64)
+                  for r, j in enumerate(pick):
+                      a = self.ids[files[j]]
+                      s = int(rng.integers(0, max(1, len(a) - WINDOW + 1)))
+                      clean[r, :len(a[s:s + WINDOW])], fid[r], start[r] = a[s:s + WINDOW], files[j], s
+                  return clean, fid, start
+
+              # 08, forward diffusion: code is damaged a little or a lot. Most damaged tokens are
+              # hidden, some become a random token, some become another token from the same code.
+              def damage(self, rng, clean):
+                  n, real = len(clean), clean != PAD
+                  hit = (rng.random(clean.shape) < rng.uniform(0.05, 0.6, (n, 1))) & real
+                  how = rng.random(clean.shape)
+                  noisy = clean.copy()
+                  noisy[hit & (how < 0.7)] = MASK
+                  rand = hit & (how >= 0.7) & (how < 0.85)
+                  noisy[rand] = rng.choice(len(self.vocab), int(rand.sum()), p=self.freq)
+                  swap = hit & (how >= 0.85)
+                  other = rng.integers(0, np.maximum(real.sum(1, keepdims=True), 1), clean.shape)
+                  noisy[swap] = np.take_along_axis(clean, other, 1)[swap]
+                  keep = real & ~hit
+                  return noisy, hit, keep
+
+              def own(self, clean, fid):
+                  bag = self.bags[fid].toarray()
+                  seen = np.zeros_like(bag)
+                  np.add.at(seen, (np.repeat(np.arange(len(clean)), WINDOW), clean.ravel()), 1)
+                  seen[:, PAD] = 0
+                  rest = np.maximum(bag - seen, 0)
+                  return (rest / np.maximum(rest.sum(1, keepdims=True), 1)).astype(F32)
+
+              def batch(self, rng):
+                  clean, fid, _ = self.windows(rng, self.train_files, BATCH)
+                  noisy, hit, keep = self.damage(rng, clean)
+                  hit, keep = rng.permutation(np.flatnonzero(hit)), rng.permutation(np.flatnonzero(keep))
+                  pos = np.concatenate([hit[: int(PICKS * 0.85)], keep])[:PICKS]
+                  w = np.zeros(PICKS, F32)
+                  w[:len(pos)] = 1
+                  pos = np.concatenate([pos, np.zeros(PICKS - len(pos), np.int64)]).astype(np.int32)
+                  return dict(noisy=noisy, clean=clean, fid=fid, own=self.own(clean, fid), pos=pos, w=w,
+                              s=rng.random(PICKS).astype(F32))
+
+              def bag_batch(self, rng, n=48):
+                  f = rng.choice(self.bag_files, n)
+                  bag = self.bags[f].toarray()
+                  count = np.maximum(bag.sum(1), 1)
+                  return dict(bags=(bag / count[:, None]).astype(F32), n=count.astype(F32),
+                              eps=rng.standard_normal((n, E)).astype(F32))
+
+
+          # ---------------------------------------------------------------- references between files
+          def padded(rows, index, width):
+              ids, vals = np.zeros((len(rows), width), np.int32), np.zeros((len(rows), width), F32)
+              for r, row in enumerate(rows):
+                  got = {}
+                  for w, v in row:
+                      i = index.get(w)
+                      if i is not None:
+                          got[i] = max(got.get(i, 0), v)
+                  items = sorted(got.items(), key=lambda t: -t[1])[:width]
+                  n = math.sqrt(sum(v * v for _, v in items)) or 1
+                  for c, (i, v) in enumerate(items):
+                      ids[r, c], vals[r, c] = i, v / n
+              return ids, vals
+
+
+          class Links:
+              """Every reference from one file to another. Lessons: find the file a reference means."""
+
+              def __init__(self, repo, words, built):
+                  self.repo = repo
+                  file_rows = [list({**built.facts.get(i, {}), **repo.file_words(p)}.items()) for i, p in enumerate(repo.files)]
                   self.rows = [repo.link_words(s, r, n) for s, r, n, _ in repo.links]
+                  self.open_rows = [[(w, v) for _, w, v in repo.link_words(s, r, n)] for s, r, n, *_ in repo.open]
+                  seen = set(words)
+                  new = sorted({w for row in file_rows for w, _ in row} | {w for row in self.rows for _, w, _ in row}
+                               | {w for row in self.open_rows for w, _ in row} - seen)
+                  self.words = words + [w for w in new if w not in seen]
+                  self.added = len(self.words) - len(words)
+                  self.index = {w: i for i, w in enumerate(self.words)}
+                  self.fw = padded(file_rows, self.index, 96)
                   self.answer = np.array([t for *_, t in repo.links], np.int64)
-                  kept = np.array([zlib.crc32(f"{s}|{r}".encode()) % 10 == 0 for s, r, *_ in repo.links], bool)
-                  self.train, self.test = np.where(~kept)[0], np.where(kept)[0]
+                  self.src = np.array([repo.at[s] for s, *_ in repo.links], np.int32)
+                  test = np.array([zlib.crc32(f"{s}|{r}".encode()) % 10 == 0 for s, r, *_ in repo.links], bool)
+                  self.train, self.test = np.flatnonzero(~test), np.flatnonzero(test)
                   self.kind = np.array([posixpath.splitext(p)[1] for p in repo.files])
-                  self.voc = voc
 
               # Lessons are made hard on purpose: the file has moved, or a clue is missing.
               def questions(self, which, rng):
@@ -444,186 +539,858 @@ jobs:
                              if not (kind == "in" and (lose_in or moved or rng.random() < 0.3))
                              and not (kind == "name" and lose_name and not lose_has)
                              and not (kind == "has" and lose_has)]
-                      if moved:
-                          row += self.address(rng)
-                      out.append(row)
-                  return matrix(out, self.voc)
+                      out.append(row + (self.address(rng) if moved else []))
+                  return out
 
               def address(self, rng):
                   return [(w, v) for kind, w, v in self.rows[rng.integers(len(self.rows))] if kind == "in"]
 
-              def ask(self, net, x, gone=None, refs=None):
-                  f, tf = net.forward(self.files)
-                  q, tq = net.forward(x)
-                  cos = np.hstack([q @ f.T, np.full((len(q), 1), net.w["nowhere"][0], F32)])
-                  z = cos * net.w["gain"][0]
-                  if gone is not None:
-                      z[np.arange(len(z))[gone >= 0], gone[gone >= 0]] = -1e9
-                  for i, (source, ref) in enumerate(refs or ()):
-                      end = posixpath.splitext(ref)[1]
-                      if source.endswith(CODE) and end in ("", ".js", ".jsx", ".mjs", ".cjs"):
-                          z[i, :-1][~np.isin(self.kind, (*CODE, ".json"))] = -1e9
-                      elif end:
-                          z[i, :-1][self.kind != end] = -1e9
-                  z -= z.max(1, keepdims=True)
-                  p = np.exp(z)
-                  return p / p.sum(1, keepdims=True), cos, (f, tf, q, tq)
-
-              def step(self, net, which, rng, rate):
-                  x = self.questions(which, rng)
+              def batch(self, rng):
+                  which = rng.choice(self.train, min(LINKS, len(self.train)), replace=False)
+                  rid, rval = padded(self.questions(which, rng), self.index, 40)
                   right = self.answer[which].copy()
                   gone = np.where(rng.random(len(which)) < 0.2, right, -1)
                   right[gone >= 0] = len(self.repo.files)
-                  p, cos, (f, tf, q, tq) = self.ask(net, x, gone)
-                  row = np.arange(len(which))
-                  score = float(np.log(p[row, right] + 1e-9).mean())
-                  g = -p
-                  g[row, right] += 1
-                  g = (g / len(which)).astype(F32)
-                  grads = {k: np.zeros_like(v) for k, v in net.w.items()}
-                  gain = net.w["gain"][0]
-                  grads["gain"][0] = (g * cos).sum()
-                  g *= gain
-                  grads["nowhere"][0] = g[:, -1].sum()
-                  net.backward(q, tq, g[:, :-1] @ f, grads)
-                  net.backward(f, tf, g[:, :-1].T @ q, grads)
-                  net.update(grads, rate)
-                  return score, np.abs(grads["credit"]).sum(1)
+                  return dict(rid=rid, rval=rval, rsrc=self.src[which], right=right.astype(np.int32), gone=gone.astype(np.int32))
 
-              # Skill: links it has never trained on, with the address wiped.
-              # Trust: how sure it must be before an answer is right 95 times in 100, measured on
-              # the two things a broken reference really is. Either the file moved (right name,
-              # wrong address) or the file is gone and every answer except "nowhere" is wrong.
-              def exam(self, net):
-                  if not len(self.test):
-                      return 0.0, 0.0, 1.0
+              def allowed(self, refs):
+                  mask = np.ones((len(refs), len(self.repo.files) + 1), bool)
+                  for i, (source, ref) in enumerate(refs):
+                      end = posixpath.splitext(ref)[1]
+                      if source.endswith(CODE) and end in ("", ".js", ".jsx", ".mjs", ".cjs"):
+                          mask[i, :-1] = np.isin(self.kind, (*CODE, ".json"))
+                      elif end:
+                          mask[i, :-1] = self.kind == end
+                  return mask
+
+
+          # ---------------------------------------------------------------- the shape of the repository
+          def shape(repo, code, links, built):
+              F = len(repo.files)
+              pair = lambda i: (min(links.src[i], links.answer[i]), max(links.src[i], links.answer[i]))
+              held = {pair(i) for i in links.test}        # what it is tested on stays out of the map it is given
+              pairs = sorted(({pair(i) for i in links.train} | built.pairs) - held)
+              pairs = [(a, b) for a, b in pairs if a != b]
+              a = np.array(pairs, np.int64).reshape(-1, 2)
+              adj = sparse.coo_matrix((np.ones(len(a)), (a[:, 0], a[:, 1])), shape=(F, F)).tocsr()
+              adj = ((adj + adj.T) > 0).astype(float)
+              deg = np.asarray(adj.sum(1)).ravel()
+              lap = (sparse.diags(deg) - adj).tocsc()
+              mass = 1 + np.log1p(code.size)
+              # 06, Schrodinger eigenproblem with variable mass: the lowest modes of the repository's
+              # connections are its natural modules. Each file's place in them is a coordinate it uses.
+              k = min(MODES + 1, F - 1)
+              if F <= 6000:
+                  _, vec = scipy.linalg.eigh(lap.toarray(), np.diag(mass), subset_by_index=[0, k - 1])
+              else:
+                  _, vec = eigsh(lap, k=k, M=sparse.diags(mass).tocsc(), sigma=-1e-3)
+              psi = np.zeros((F, MODES), F32)
+              psi[:, :k - 1] = vec[:, 1:k]
+              psi /= np.linalg.norm(psi, axis=1, keepdims=True) + 1e-9
+              src, dst = np.concatenate([a[:, 0], a[:, 1]]), np.concatenate([a[:, 1], a[:, 0]])
+              weight = (1 / np.maximum(deg[src], 1)).astype(F32)      # 05, continuity: what a file sends is shared, never copied
+              return psi, src.astype(np.int32), dst.astype(np.int32), weight, lap, mass
+
+
+          # 05, Poisson: each file's surprise is a charge; the field it makes marks where the
+          # repository is least like itself. Currents drift toward it, and the work goes there first.
+          def field(lap, mass, charge):
+              rho = (charge - charge.mean()) / (charge.std() + 1e-9)
+              phi = spsolve((lap + 0.05 * sparse.diags(mass)).tocsc(), rho * mass)
+              return ((phi - phi.mean()) / (phi.std() + 1e-9)).astype(F32)
+
+
+          # ---------------------------------------------------------------- the network
+          def hermitian():
+              g = []
+              for i in range(LEVELS):
+                  m = np.zeros((LEVELS, LEVELS), complex)
+                  m[i, i] = 1
+                  g.append(m)
+                  for j in range(i + 1, LEVELS):
+                      m = np.zeros((LEVELS, LEVELS), complex)
+                      m[i, j] = m[j, i] = 1 / math.sqrt(2)
+                      g.append(m)
+                      m = np.zeros((LEVELS, LEVELS), complex)
+                      m[i, j], m[j, i] = -1j / math.sqrt(2), 1j / math.sqrt(2)
+                      g.append(m)
+              return jnp.asarray(np.array(g), jnp.complex64)
+
+
+          BASIS = hermitian()
+          LOWER = jnp.asarray(np.eye(LEVELS, k=1), jnp.complex64)
+          DECAY = LOWER.conj().T @ LOWER
+          UPPER, OFF = np.triu_indices(LEVELS), np.triu_indices(LEVELS, 1)
+
+
+          # Length that is safe to differentiate even when every clue was lost and the vector is zero.
+          def unit(x):
+              return x / jnp.sqrt(jnp.sum(x * x, -1, keepdims=True) + 1e-8)
+
+
+          def units(p):
+              return p["qf"].shape[1]
+
+
+          def features(k):
+              return 2 * E + 2 * k * GEN
+
+
+          # 16, optics: the window travels like a pulse down a fibre. Dispersion spreads each
+          # token's signal to its neighbours, the Kerr term lets strong signals hold together, loss fades it.
+          def optics(p, field):
+              a = jnp.fft.fft(field, axis=1)
+              w = 2 * jnp.pi * jnp.fft.fftfreq(field.shape[1])[:, None]
+              a = jnp.fft.ifft(a * jnp.exp(1j * (p["beta2"] / 2 * w ** 2 - p["beta3"] / 6 * w ** 3)), axis=1)
+              power = a.real ** 2 + a.imag ** 2
+              a = a * jnp.exp(1j * p["gamma"] * power) * jnp.exp(-jax.nn.softplus(p["alpha"]) / 2)
+              return jnp.concatenate([a.real, a.imag], -1), power
+
+
+          # 03, propagator: every token is a pulse that turns each unit's state; the turns are
+          # multiplied in order, later ones on the left, so order matters.
+          # 01, Lindblad: between turns each unit loses some of its state, so old context fades.
+          def quantum(q, gam, x, push):
+              h = jnp.einsum("ble,ekg->blkg", x, q) + push[:, None]
+              H = jnp.einsum("blkg,gij->blkij", h.astype(jnp.complex64), BASIS)
+              one = jnp.eye(LEVELS, dtype=jnp.complex64)
+              turn = jnp.linalg.solve(one + 0.5j * H, one - 0.5j * H)     # exactly unitary step of exp(-iH)
+              g = (0.5 * jax.nn.sigmoid(gam))[None, :, None, None].astype(jnp.complex64)
+              rho0 = jnp.zeros((x.shape[0], q.shape[1], LEVELS, LEVELS), jnp.complex64).at[:, :, 0, 0].set(1)
+
+              def step(rho, u):
+                  rho = u @ rho @ jnp.conj(jnp.swapaxes(u, -1, -2))
+                  rho = rho + g * (LOWER @ rho @ LOWER.conj().T - 0.5 * (DECAY @ rho + rho @ DECAY))
+                  return rho, rho
+
+              _, rhos = jax.lax.scan(step, rho0, jnp.swapaxes(turn, 0, 1))
+              rhos = jnp.swapaxes(rhos, 0, 1)
+              f = jnp.concatenate([rhos[..., UPPER[0], UPPER[1]].real, rhos[..., OFF[0], OFF[1]].imag], -1)
+              return f.reshape(x.shape[0], x.shape[1], -1), rhos, turn, h
+
+
+          # 13, membrane voltage and 14, gating: each channel adds up its input current over the
+          # window, its gate opens and closes with the voltage, and it leaks back toward rest.
+          def membrane(p, f):
+              current, gate_in = f @ p["hhI"], f @ p["hhm"]
+              leak, cond, rev, a = jax.nn.softplus(p["hhL"]), jax.nn.softplus(p["hhg"]), p["hhE"], p["hha"]
+
+              def step(v, inp):
+                  i, gi = inp
+                  m = jax.nn.sigmoid(a * v + gi)
+                  v = (v + 0.5 * (i + cond * m * rev)) / (1 + 0.5 * (leak + cond * m))
+                  return v, (v, m)
+
+              _, (vs, ms) = jax.lax.scan(step, jnp.zeros((f.shape[0], current.shape[-1])),
+                                         (jnp.swapaxes(current, 0, 1), jnp.swapaxes(gate_in, 0, 1)))
+              return jnp.swapaxes(vs, 0, 1), jnp.swapaxes(ms, 0, 1)
+
+
+          # One pass of the code through all the equations.
+          def through(p, x, w, push, light):
+              o, power = optics(p, x + light)
+              f, rhos, turn, h = quantum(p["qf"], p["qgam"], x, push)
+              b, *_ = quantum(p["qb"], p["qgam"], x[:, ::-1], push)
+              v, m = membrane(p, jnp.concatenate([o, f, b[:, ::-1]], -1))
+              z0 = jnp.concatenate([o, f, b[:, ::-1], v, jnp.broadcast_to(w["ctx"][:, None], (*v.shape[:2], w["ctx"].shape[-1]))], -1) @ p["zin"]
+              z = z0
+              for _ in range(3):                      # 10, neural ODE: the thought settles over continuous depth
+                  z = z + 0.5 * (jnp.tanh(z @ p["odeA"] + p["odeb"]) - z / 2)
+              return dict(power=power, rhos=rhos, turn=turn, h=h, v=v, m=m, z=z, dz=z - z0)
+
+
+          # One number from each equation, in the order of the Lean file (read16).
+          def read16(p, toks, w, r):
+              real = (toks != PAD).astype(jnp.float32)
+              each = lambda a: jnp.sum(a * real, 1) / (jnp.sum(real, 1) + 1e-6)
+              pooled = jnp.sum(r["z"] * real[..., None], 1) / (jnp.sum(real, 1)[:, None] + 1e-6)
+              lp = jax.nn.log_softmax(boltzmann(p, pooled))
+              goal = unit(p["goal"])
+              end = r["rhos"][:, -1].real
+              speed = velocity(p, pooled, jnp.zeros((pooled.shape[0], 1)))
+              v = r["v"]
+              timing = sum(math.exp(-(k - 1) / 2) * jnp.mean(v[:, k:] * v[:, :-k], (1, 2)) for k in range(1, 5))
+              return jnp.stack([
+                  each(jnp.mean(r["rhos"][..., 0, 1].imag, -1)),                                           # 01 Lindblad
+                  jnp.mean(jnp.einsum("ki,bkij,kj->bk", goal, end, goal), -1) - 0.01 * jnp.mean(r["h"] ** 2, (1, 2, 3)),  # 02 control
+                  each(jnp.mean(r["turn"][..., 1, 0].real ** 2 + r["turn"][..., 1, 0].imag ** 2, -1)),     # 03 propagator
+                  w["side"][:, 0],                                                                         # 04 currents
+                  w["side"][:, 1],                                                                         # 05 continuity, Poisson
+                  w["side"][:, 2],                                                                         # 06 Schrodinger
+                  -jnp.sum(jnp.exp(lp) * lp, -1),                                                          # 07 Boltzmann
+                  each((toks == MASK).astype(jnp.float32)),                                                # 08 forward diffusion
+                  each(jnp.take_along_axis(lp, toks, 1)),                                                  # 09 reverse diffusion
+                  jnp.mean(pooled, -1),                                                                    # 10 neural ODE
+                  jnp.sum(speed ** 2, -1),                                                                 # 11 flow matching
+                  w["side"][:, 3],                                                                         # 12 evidence bound
+                  jnp.mean(v, (1, 2)),                                                                     # 13 membrane voltage
+                  jnp.mean(r["m"], (1, 2)),                                                                # 14 gating
+                  timing,                                                                                  # 15 spike timing
+                  jnp.mean(r["power"], (1, 2))], -1)                                                       # 16 optics
+
+
+          # The connection, as in connectedEquation. All sixteen readings, each with its own learned
+          # weight, and the change in the thought set the strength of a pulse on every quantum unit.
+          # The pulse changes the quantum state, the quantum signal is added to the light, and the
+          # code goes through all the equations again with both in place.
+          def encode(p, toks, w):
+              x = p["emb"][toks]
+              k = units(p)
+              r = through(p, x, w, jnp.zeros((x.shape[0], k, GEN)), jnp.zeros(x.shape, jnp.complex64))
+              seen = read16(p, toks, w, r) * jax.lax.stop_gradient(p["scale"])
+              drive = p["bias16"] + jnp.mean(r["dz"], 1)[:, :k] + (seen * w["wire"]) @ p["w16"].T
+              push = drive[..., None] * p["dir"]
+              _, rhos, _, _ = quantum(p["qf"], p["qgam"], x, push)
+              signal = rhos[..., 0, 1].imag
+              light = jax.lax.complex(signal @ p["modeR"], signal @ p["modeI"])
+              return through(p, x, w, push, light)["z"]
+
+
+          # 11, flow matching: the direction that carries a damaged reading to the clean one.
+          def velocity(p, z, s):
+              return jnp.tanh(jnp.concatenate([z, s], -1) @ p["fm1"] + p["fm1b"]) @ p["fm2"]
+
+
+          # 07, Boltzmann: every possible token gets an energy; the chance of each is the Boltzmann
+          # weight at the temperature the network learns.
+          def boltzmann(p, z):
+              return z @ p["emb"].T / jnp.exp(p["logT"]) + p["bias"]
+
+
+          # 04, drift-diffusion currents: each file's summary flows to the files it is connected to,
+          # spreading evenly (diffusion) and drifting toward where the field is strongest (drift).
+          def context(p, c):
+              F = c["psi"].shape[0]
+              mu = jax.ops.segment_sum(c["bval"][:, None] * p["emb"][c["bcol"]], c["brow"], num_segments=F)
+              drive = jax.nn.softplus(p["diff"]) + jax.nn.softplus(p["drift"]) * jax.nn.sigmoid(c["phi"][c["edst"]] - c["phi"][c["esrc"]])
+              flow_in = jax.ops.segment_sum((c["ew"] * drive)[:, None] * mu[c["esrc"]], c["edst"], num_segments=F)
+              total = jax.ops.segment_sum(c["ew"] * drive, c["edst"], num_segments=F)
+              near = flow_in / (total[:, None] + 1e-6)
+              rough = jnp.sum((mu - near) ** 2, -1) * (total > 0)         # 06: how far a file is from its own module
+              kl = 0.5 * jnp.sum(mu ** 2, -1)                             # 12: how much its summary has to say
+              return mu, near @ p["ctx"], jnp.stack([total, c["phi"], rough, kl], -1)
+
+
+          def window_context(p, c, own, fid, ctx, side):
+              return dict(ctx=jnp.concatenate([own @ p["emb"], ctx[fid]], -1), side=side[fid], wire=c["wire"])
+
+
+          # 12, evidence bound: a file is squeezed into a short summary and rebuilt from it.
+          # What survives the squeeze is what the file is about.
+          def elbo(p, bags, n, eps):
+              mu = bags @ p["emb"]
+              logsig = jnp.clip(mu @ p["sig"] + p["sigb"], -6.0, 2.0)
+              lp = jax.nn.log_softmax(boltzmann(p, mu + jnp.exp(logsig) * eps))
+              kl = 0.5 * jnp.sum(mu ** 2 + jnp.exp(2 * logsig) - 1 - 2 * logsig, -1)
+              return -(jnp.sum(bags * lp, -1) - kl / n)
+
+
+          def link_logits(p, c, mu, rid, rval, rsrc):
+              u = jnp.sum(p["lw"][c["fw_ids"]] * c["fw_vals"][..., None], 1)
+              e = jnp.concatenate([u, mu, c["psi"]], -1) @ p["lf"]
+              e = unit(e)
+              r = unit(jnp.sum(p["lw"][rid] * rval[..., None], 1) @ p["lr"])
+              gain = jnp.exp(p["lgain"])
+              s = gain * r @ e.T + p["modw"] * c["psi"][rsrc] @ c["psi"].T
+              return jnp.concatenate([s, jnp.full((s.shape[0], 1), gain * p["nowhere"])], 1)
+
+
+          # 09, reverse diffusion: read the damaged code and give back the code before the damage.
+          # 02, optimal control: every weight is tuned to maximise the chance of the right answers,
+          # less a small penalty on the size of the weights, J = fidelity - penalty.
+          def objective(p, b, e, l, c):
+              mu, ctx, side = context(p, c)
+              wctx = window_context(p, c, b["own"], b["fid"], ctx, side)
+              zn = encode(p, b["noisy"], wctx).reshape(-1, E)[b["pos"]]
+              zc = jax.lax.stop_gradient(encode(p, b["clean"], wctx).reshape(-1, E)[b["pos"]])
+              s, w = b["s"][:, None], b["w"]
+              fm = jnp.sum(w * jnp.sum((velocity(p, (1 - s) * zn + s * zc, s) - (zc - zn)) ** 2, -1)) / jnp.sum(w)
+              lp = jax.nn.log_softmax(boltzmann(p, zn + velocity(p, zn, jnp.zeros_like(s))))
+              target = b["clean"].reshape(-1)[b["pos"]]
+              ce = -(0.95 * jnp.take_along_axis(lp, target[:, None], 1)[:, 0] + 0.05 * lp.mean(-1))   # collisions relax toward balance
+              code = jnp.sum(w * ce) / jnp.sum(w)
+              bag = jnp.mean(elbo(p, e["bags"], e["n"], e["eps"]))
+              z = link_logits(p, c, mu, l["rid"], l["rval"], l["rsrc"])
+              z = z - 1e9 * jax.nn.one_hot(jnp.maximum(l["gone"], 0), z.shape[1]) * (l["gone"] >= 0)[:, None]
+              ref = -jnp.mean(jnp.take_along_axis(jax.nn.log_softmax(z), l["right"][:, None], 1))
+              return code + 0.1 * fm + 0.3 * bag + ref
+
+
+          # 10, adjoint: the exact gradient of the whole score flows back through every equation.
+          @jax.jit
+          def practise(p, m, v, t, rate, b, e, l, c):
+              g = jax.grad(objective)(p, b, e, l, c)
+              size = jnp.sqrt(sum(jnp.sum(x ** 2) for x in jax.tree_util.tree_leaves(g)) + 1e-12)
+              g = jax.tree_util.tree_map(lambda x: x * jnp.minimum(1.0, 5.0 / size), g)
+              scale, t = p["scale"], t + 1
+              m = jax.tree_util.tree_map(lambda m, g: 0.9 * m + 0.1 * g, m, g)
+              v = jax.tree_util.tree_map(lambda v, g: 0.99 * v + 0.01 * g * g, v, g)
+              p = jax.tree_util.tree_map(lambda p, m, v: p * (1 - 1e-3 * rate) - rate * (m / (1 - 0.9 ** t))
+                                         / (jnp.sqrt(v / (1 - 0.99 ** t)) + 1e-8), p, m, v)      # the penalty is the (1 - 1e-3 rate)
+              return {**p, "scale": scale}, m, v, t
+
+
+          @jax.jit
+          def read_code(p, c, toks, own, fid):
+              _, ctx, side = context(p, c)
+              z = encode(p, toks, window_context(p, c, own, fid, ctx, side))
+              return jax.nn.log_softmax(boltzmann(p, z + velocity(p, z, jnp.zeros((*z.shape[:-1], 1)))))
+
+
+          @jax.jit
+          def first_readings(p, c, toks, own, fid):
+              _, ctx, side = context(p, c)
+              w, x = window_context(p, c, own, fid, ctx, side), p["emb"][toks]
+              return read16(p, toks, w, through(p, x, w, jnp.zeros((x.shape[0], units(p), GEN)), jnp.zeros(x.shape, jnp.complex64)))
+
+
+          @jax.jit
+          def read_links(p, c, rid, rval, rsrc):
+              mu, *_ = context(p, c)
+              return link_logits(p, c, mu, rid, rval, rsrc), mu
+
+
+          surprise = jax.jit(lambda p, bags, n: elbo(p, bags, n, jnp.zeros((bags.shape[0], E))))
+
+
+          # 15, spike-timing plasticity: a token that comes just before another strengthens the link
+          # between them, more the closer they are. One pass over the code gives the starting meanings.
+          def stdp(code):
+              V = len(code.vocab)
+              rows, cols, vals = [], [], []
+              for f in code.train_files:
+                  a = code.ids[f]
+                  for lag in range(1, 5):
+                      if len(a) > lag:
+                          rows.append(a[:-lag]), cols.append(a[lag:]), vals.append(np.full(len(a) - lag, math.exp(-(lag - 1) / 2)))
+              rng = np.random.default_rng(0)
+              emb = rng.normal(0, 0.05, (V, E))
+              if rows:
+                  C = sparse.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(V, V)).tocsr()
+                  S = (C + C.T).tocoo()
+                  total, r = S.sum(), np.asarray(S.sum(1)).ravel()
+                  pmi = np.log(S.data * total / (r[S.row] * r[S.col]))
+                  keep = pmi > 0
+                  P = sparse.csr_matrix((pmi[keep], (S.row[keep], S.col[keep])), shape=(V, V))
+                  k = min(E, V - 2)
+                  U, s, _ = svds(P, k=k)
+                  part = U * np.sqrt(s)
+                  n = np.linalg.norm(part, axis=1)
+                  emb[n > 0, :k] = 0.5 * part[n > 0] / n[n > 0, None]
+              return jnp.asarray(emb, jnp.float32)
+
+
+          def born(code, links, k=4):
+              rng = np.random.default_rng(1)
+              n = lambda shape, s: jnp.asarray(rng.normal(0, s, shape), jnp.float32)
+              z = lambda shape: jnp.zeros(shape, jnp.float32)
+              F = features(k)
+              return {"emb": stdp(code), "bias": z(len(code.vocab)), "logT": z(()),
+                      "beta2": n((E,), 0.3), "beta3": n((E,), 0.3), "gamma": n((E,), 0.3), "alpha": jnp.full((E,), -2.0),
+                      "qf": n((E, k, GEN), 0.2), "qb": n((E, k, GEN), 0.2), "qgam": jnp.full((k,), -1.0),
+                      "hhI": n((F, E), 0.1), "hhm": n((F, E), 0.1), "hha": z((E,)), "hhg": z((E,)), "hhE": z((E,)), "hhL": z((E,)),
+                      "zin": n((F + 3 * E, E), 0.05), "odeA": n((E, E), 0.1), "odeb": z((E,)),
+                      "fm1": n((E + 1, E), 0.1), "fm1b": z((E,)), "fm2": z((E, E)),
+                      "sig": z((E, E)), "sigb": jnp.full((E,), -2.0),
+                      "diff": z(()), "drift": z(()), "ctx": n((E, E), 0.1),
+                      "lw": n((len(links.words), E), 0.3), "lf": jnp.eye(2 * E + MODES, E, dtype=jnp.float32), "lr": jnp.eye(E, dtype=jnp.float32),
+                      "lgain": jnp.asarray(math.log(12.0), jnp.float32), "nowhere": jnp.asarray(0.5, jnp.float32),
+                      "modw": z(()),
+                      # The connection: one learned weight for each equation on each unit, all starting at zero.
+                      "w16": z((k, 16)), "bias16": z((k,)), "scale": jnp.ones(16, jnp.float32), "dir": n((k, GEN), 0.3),
+                      "modeR": n((k, E), 0.05), "modeI": n((k, E), 0.05), "goal": n((k, LEVELS), 1.0)}
+
+
+          # The first network's knowledge is what each word meant to its neurons. The strongest
+          # directions of that knowledge become the starting word meanings of this one.
+          def remember(p, links):
+              path = f"{HOME}/memory/first-network"
+              if not (os.path.exists(f"{path}/memory.json") and os.path.exists(f"{path}/network.npz")):
+                  return p, None
+              with open(f"{path}/memory.json", encoding="utf-8") as f:
+                  words = json.load(f).get("words", [])
+              with np.load(f"{path}/network.npz") as z:
+                  old = z["words"].astype(np.float64)
+              if len(words) != len(old):
+                  return p, None
+              U, s, _ = np.linalg.svd(old, full_matrices=False)
+              k = min(E, len(s))
+              new = np.zeros((len(old), E))
+              new[:, :k] = U[:, :k] * s[:k]
+              new *= 0.3 / (np.sqrt((new ** 2).mean()) + 1e-9)
+              lw, carried = np.array(p["lw"]), 0
+              for w, row in zip(words, new):
+                  i = links.index.get(w)
+                  if i is not None:
+                      lw[i], carried = row, carried + 1
+              return {**p, "lw": jnp.asarray(lw, jnp.float32)}, dict(neurons=old.shape[1], words=len(words), carried=carried,
+                                                                       share=float((s[:k] ** 2).sum() / (s ** 2).sum()))
+
+
+          def more_words(p, code, links):
+              rng = np.random.default_rng(len(code.vocab))
+              p = dict(p)
+              if code.added:
+                  p["emb"] = jnp.concatenate([p["emb"], jnp.asarray(rng.normal(0, 0.05, (code.added, E)), jnp.float32)])
+                  p["bias"] = jnp.concatenate([p["bias"], jnp.zeros(code.added, jnp.float32)])
+              if links.added:
+                  p["lw"] = jnp.concatenate([p["lw"], jnp.asarray(rng.normal(0, 0.3, (links.added, E)), jnp.float32)])
+              return p
+
+
+          # New quantum units start with something to say and no one listening yet, so the network
+          # does exactly what it did before it grew; practice decides how much they are heard.
+          def grow(p, rng, add=2):
+              p, k = dict(p), units(p)
+              for q in ("qf", "qb"):
+                  p[q] = jnp.concatenate([p[q], jnp.asarray(rng.normal(0, 0.2, (E, add, GEN)), jnp.float32)], 1)
+              p["qgam"] = jnp.concatenate([p["qgam"], jnp.full((add,), -1.0)])
+              more = lambda a, s: jnp.concatenate([a, jnp.asarray(rng.normal(0, 1, (add, *a.shape[1:])) * s, jnp.float32)])
+              for w, s in (("w16", 0), ("bias16", 0), ("dir", 0.3), ("modeR", 0), ("modeI", 0), ("goal", 1)):
+                  p[w] = more(p[w], s)
+              cut = [2 * E, 2 * E + k * GEN, 2 * E + 2 * k * GEN]
+              gap = jnp.zeros((add * GEN, E), jnp.float32)
+              for w in ("hhI", "hhm", "zin"):
+                  a = p[w]
+                  p[w] = jnp.concatenate([a[:cut[1]], gap, a[cut[1]:cut[2]], gap, a[cut[2]:]])
+              return p
+
+
+          def connections(p):
+              return int(sum(np.asarray(x).size for x in p.values()))
+
+
+          # ---------------------------------------------------------------- memory
+          class Memory:
+              """Kept in the folder. Every round starts by reading it and ends by writing it."""
+              state, weights = f"{HOME}/memory/memory.json", f"{HOME}/memory/network.npz"
+
+              def read(self):
+                  if not os.path.exists(self.state):
+                      return None, None
+                  with open(self.state, encoding="utf-8") as f:
+                      state = json.load(f)
+                  if state.get("version") != 3:
+                      # The first network had a different shape. It is kept, untouched, for the record.
+                      old = f"{HOME}/memory/first-network"
+                      os.makedirs(old, exist_ok=True)
+                      for f in (self.state, self.weights):
+                          if os.path.exists(f):
+                              shutil.move(f, f"{old}/{os.path.basename(f)}")
+                      return {"rounds": state.get("rounds", 0), "runs": state.get("runs", 0),
+                              "repairs": state.get("repairs", []), "fixes": [], "history": state.get("history", [])}, None
+                  if not os.path.exists(self.weights):
+                      return state, None
+                  with np.load(self.weights) as z:
+                      return state, {k: jnp.asarray(z[k].astype(F32)) for k in z.files}
+
+              def write(self, state, p):
+                  os.makedirs(f"{HOME}/memory", exist_ok=True)
+                  np.savez_compressed(self.weights, **{k: np.asarray(v).astype(np.float16 if np.asarray(v).size > 50000 else F32)
+                                                       for k, v in p.items()})
+                  with open(self.state, "w", encoding="utf-8") as f:
+                      json.dump(state, f, indent=1)
+
+
+          # ---------------------------------------------------------------- one run
+          EQUATIONS = ["Lindblad", "optimal control", "propagator", "currents", "continuity and Poisson", "Schrodinger",
+                       "Boltzmann", "forward diffusion", "reverse diffusion", "neural ODE", "flow matching", "evidence bound",
+                       "membrane voltage", "gating", "spike timing", "optics"]
+          BUILD = {"learn": "kept its shape and practised", "grow": "grew two quantum units",
+                   "bolder": "took bigger learning steps", "finer": "took smaller learning steps"}
+
+
+          class Run:
+              def __init__(self, state, p):
+                  self.repo = Repository(state.get("repairs", []))
+                  self.built = Built(self.repo)
+                  self.code = Code(self.repo, state.get("vocab") or list(SPECIAL), self.built)
+                  self.links = Links(self.repo, state.get("link_words") or [], self.built)
+                  self.psi, esrc, edst, ew, self.lap, self.mass = shape(self.repo, self.code, self.links, self.built)
+                  b = self.code.bags.tocoo()
+                  norm = np.maximum(self.code.size, 1)
+                  self.base = dict(bval=jnp.asarray((b.data / norm[b.row]).astype(F32)), bcol=jnp.asarray(b.col.astype(np.int32)),
+                                   brow=jnp.asarray(b.row.astype(np.int32)), psi=jnp.asarray(self.psi),
+                                   esrc=jnp.asarray(esrc), edst=jnp.asarray(edst), ew=jnp.asarray(ew),
+                                   wire=jnp.ones(16, jnp.float32), fw_ids=jnp.asarray(self.links.fw[0]), fw_vals=jnp.asarray(self.links.fw[1]))
                   rng = np.random.default_rng(0)
-                  right, row = self.answer[self.test], np.arange(len(self.test))
-                  wiped = matrix([[(w, v) for kind, w, v in self.rows[i] if kind != "in"] for i in self.test], self.voc)
-                  p, _, _ = self.ask(net, wiped)
-                  found = float((p.argmax(1) == right).mean())
-                  score = float(np.log(p[row, right] + 1e-9).mean())
-                  moved = matrix([[(w, v) for kind, w, v in self.rows[i] if kind != "in"] + self.address(rng)
-                                  for i in self.test], self.voc)
-                  refs = [self.repo.links[i][:2] for i in self.test]
-                  a, _, _ = self.ask(net, moved, refs=refs)
-                  gone, _, _ = self.ask(net, matrix([[(w, v) for _, w, v in self.rows[i]] for i in self.test], self.voc),
-                                        gone=right, refs=refs)
+                  if self.code.exam_files:
+                      clean, fid, _ = self.code.windows(rng, self.code.exam_files, 8 * BATCH)
+                      noisy, hit, _ = self.code.damage(rng, clean)
+                      self.exam_code = (clean, noisy, hit, fid, self.code.own(clean, fid))
+                  else:
+                      self.exam_code = None
+                  self.p = p
+
+              def consts(self, p):
+                  charge = np.zeros(len(self.repo.files), F32)
+                  files = [i for i in self.code.ids if len(self.code.ids[i])] + self.code.noted
+                  for s in range(0, len(files), 128):
+                      f = files[s:s + 128]
+                      f = f + [f[-1]] * (128 - len(f))
+                      bag = self.code.bags[f].toarray()
+                      n = np.maximum(bag.sum(1), 1)
+                      charge[f] = np.asarray(surprise(p, jnp.asarray(bag / n[:, None], jnp.float32), jnp.asarray(n, jnp.float32)))
+                  if files:
+                      charge[sorted(set(range(len(charge))) - set(files))] = charge[files].mean()
+                  self.charge = charge
+                  self.phi = field(self.lap, self.mass, charge)
+                  return {**self.base, "phi": jnp.asarray(self.phi)}
+
+              def ask_links(self, p, c, rows, src, refs=None, gone=None):
+                  rid, rval = padded(rows, self.links.index, 40)
+                  n, extra = len(rows), (-len(rows)) % 512
+                  rid, rval, src = (np.concatenate([a, np.zeros((extra, *a.shape[1:]), a.dtype)]) for a in (rid, rval, src))
+                  out, mus = [], None
+                  for s in range(0, len(rid), 512):
+                      z, mus = read_links(p, c, jnp.asarray(rid[s:s + 512]), jnp.asarray(rval[s:s + 512]), jnp.asarray(src[s:s + 512]))
+                      out.append(np.asarray(z))
+                  z = np.concatenate(out)[:n]
+                  if gone is not None:
+                      z[np.arange(len(z))[gone >= 0], gone[gone >= 0]] = -1e9
+                  if refs is not None:
+                      z[~self.links.allowed(refs)] = -1e9
+                  z -= z.max(1, keepdims=True)
+                  q = np.exp(z)
+                  return q / q.sum(1, keepdims=True), mus
+
+              # Skill: hidden code filled back in, and references found, on files it never trained on.
+              # Trust: how sure it must be before a reference answer is right 95 times in 100, tested
+              # on references whose file moved and on references whose file is gone.
+              def code_skill(self, p, c):
+                  if not self.exam_code:
+                      return 0.0
+                  clean, noisy, hit, fid, own = self.exam_code
+                  right = 0
+                  for s in range(0, len(clean), BATCH):
+                      lp = np.asarray(read_code(p, c, jnp.asarray(noisy[s:s + BATCH]), jnp.asarray(own[s:s + BATCH]), jnp.asarray(fid[s:s + BATCH])))
+                      right += int((lp.argmax(-1) == clean[s:s + BATCH])[hit[s:s + BATCH]].sum())
+                  return right / max(1, int(hit.sum()))
+
+              # Each reading is put on the same footing once, at birth, so the learned weights can be compared.
+              def set_scale(self, p):
+                  b = self.code.batch(np.random.default_rng(3))
+                  v = np.asarray(first_readings(p, self.consts(p), jnp.asarray(b["noisy"]), jnp.asarray(b["own"]), jnp.asarray(b["fid"])))
+                  return {**p, "scale": jnp.asarray(1 / (np.sqrt((v ** 2).mean(0)) + 1e-3), jnp.float32)}
+
+              # What each equation's wire is worth: cut it and see how much skill is lost.
+              def cut_wires(self, p, c):
+                  whole = self.code_skill(p, c)
+                  lost = [whole - self.code_skill(p, {**c, "wire": jnp.ones(16, jnp.float32).at[i].set(0)}) for i in range(16)]
+                  return whole, whole - self.code_skill(p, {**c, "wire": jnp.zeros(16, jnp.float32)}), lost
+
+              def exam(self, p, c):
+                  code = self.code_skill(p, c)
+                  L, test = self.links, self.links.test
+                  if not len(test):
+                      return dict(code=code, found=0.0, sure=1.0, score=code)
+                  rng = np.random.default_rng(0)
+                  answer, src = L.answer[test], L.src[test]
+                  refs = [self.repo.links[i][:2] for i in test]
+                  wiped = [[(w, v) for kind, w, v in L.rows[i] if kind != "in"] for i in test]
+                  q, _ = self.ask_links(p, c, wiped, src)
+                  found = float((q.argmax(1) == answer).mean())
+                  moved, _ = self.ask_links(p, c, [r + L.address(rng) for r in wiped], src, refs=refs)
+                  gone, _ = self.ask_links(p, c, [[(w, v) for _, w, v in L.rows[i]] for i in test], src, refs=refs, gone=answer)
                   last = len(self.repo.files)
-                  tries = [(a[i].max(), a[i].argmax() == right[i]) for i in row if a[i].argmax() < last]
-                  tries += [(g.max(), False) for g in gone if g.argmax() < last]
+                  tries = [(a.max(), a.argmax() == t) for a, t in zip(moved, answer) if a.argmax() < last]
+                  tries += [(a.max(), False) for a in gone if a.argmax() < last]
                   sure, good = 1.0, 0
-                  for n, (c, ok) in enumerate(sorted(tries, key=lambda t: -t[0]), 1):
+                  for n, (conf, ok) in enumerate(sorted(tries, key=lambda t: -t[0]), 1):
                       good += bool(ok)
                       if good / n >= 0.95 and n >= 10:
-                          sure = float(c)
-                  return score, found, sure
+                          sure = float(conf)
+                  return dict(code=code, found=found, sure=sure, score=(code + found) / 2)
 
 
-          def one_round(memory):
-              state, net = memory.read()
-              repo = Repository(state["repairs"] if state else [])
-              number = state["rounds"] + 1 if state else 1
+          def one_round(memory, run):
+              state, p = memory.read()
+              number = state["rounds"] + 1
               rng = np.random.default_rng(number)
-              words = {w for p in repo.files for w in repo.file_words(p)}
-              words |= {w for s, r, n, *_ in repo.links + repo.open for _, w, _ in repo.link_words(s, r, n)}
-              if net is None:
-                  net = Network(sorted(words), rng)
-                  state = {"rounds": 0, "runs": 0, "rate": 0.02, "repairs": [], "history": [],
-                           "builder": {"learn": 0.0, "grow": 1.0, "bolder": 0.0, "finer": 0.0}}
-                  fresh = len(words)
-              else:
-                  fresh = net.learn_words(sorted(words), rng)
-              lesson = Lesson(repo, net)
-              before, _, _ = lesson.exam(net)
+              c = run.consts(p)
+              before = run.exam(p, c)
+              kept_p, kept_rate = dict(p), state["rate"]
 
               # The network chooses how to build itself, from what has worked before.
-              prefer = state["builder"]
-              options = list(BUILD)
+              prefer, options = state["builder"], list(BUILD)
               pull = np.exp(4 * np.array([prefer[o] for o in options]))
-              choice = "learn" if number == 1 else str(rng.choice(options, p=pull / pull.sum()))
-              neurons = net.neurons
-              if choice == "grow":
-                  stress = np.array(state.get("stress") or np.ones(neurons))
-                  net.grow(max(8, neurons // 4), stress, rng)
+              choice = "learn" if not any("units" in h for h in state["history"]) else str(rng.choice(options, p=pull / pull.sum()))
+              if choice == "grow" and units(p) + 2 <= E:
+                  p = grow(p, rng)
               elif choice in ("bolder", "finer"):
-                  state["rate"] = float(np.clip(state["rate"] * (1.4 if choice == "bolder" else 1 / 1.4), 5e-4, 0.05))
+                  state["rate"] = float(np.clip(state["rate"] * (1.4 if choice == "bolder" else 1 / 1.4), 1e-4, 0.01))
 
-              until, steps, stress = time.time() + SECONDS, 0, np.zeros(net.neurons)
-              while len(lesson.train) and (time.time() < until or steps < 5):
-                  which = rng.choice(lesson.train, min(BATCH, len(lesson.train)), replace=False)
-                  fade = min(1.0, (steps + 1) / 10) * max(0.1, min(1.0, 2 * (until - time.time()) / SECONDS))
-                  _, busy = lesson.step(net, which, rng, state["rate"] * fade)
-                  stress += busy
+              m = jax.tree_util.tree_map(jnp.zeros_like, p)
+              v = jax.tree_util.tree_map(jnp.zeros_like, p)
+              t, steps, until = jnp.asarray(0.0), 0, None
+              while until is None or time.time() < until or steps < 3:
+                  fade = min(1.0, (steps + 1) / 10) * (1.0 if until is None else max(0.1, min(1.0, 2 * (until - time.time()) / SECONDS)))
+                  p, m, v, t = practise(p, m, v, t, state["rate"] * fade, run.code.batch(rng), run.code.bag_batch(rng),
+                                        run.links.batch(rng), c)
                   steps += 1
-              score, found, sure = lesson.exam(net)
+                  if until is None:
+                      jax.block_until_ready(p)
+                      until = time.time() + SECONDS        # the first step also builds the program; practice time starts after
+              after = run.exam(p, c)
 
-              # What it just tried is judged by how much it helped, then remembered.
-              gain = score - before
-              usual = float(np.mean([h["gain"] for h in state["history"][-8:]] or [gain]))
-              prefer[choice] = float(np.clip(prefer[choice] + 0.5 * np.tanh(5 * (gain - usual)), -1, 1))
+              # A round is kept only if it got better on files it never trained on. Otherwise every
+              # weight and its step size go back, and it remembers that the choice failed.
+              gain = after["score"] - before["score"]
+              kept = gain > 0
+              if not kept:
+                  p, state["rate"], after = kept_p, kept_rate, before
+              prefer[choice] = float(np.clip(prefer[choice] + 0.3 * np.tanh(100 * gain), -1, 1))
+              state.update(rounds=number, units=units(p), weights=connections(p), code=round(after["code"], 4),
+                           found=round(after["found"], 4), sure=round(after["sure"], 4))
+              state["history"] = (state["history"] + [{"round": number, "choice": choice, "gain": round(gain, 4), "kept": kept,
+                                                       "code": round(after["code"], 4), "found": round(after["found"], 4),
+                                                       "units": units(p)}])[-400:]
+              memory.write(state, p)
+              print(f"Round {number}: {BUILD[choice]}{'' if kept else ', made it worse, so it undid it'}. {units(p)} quantum units, "
+                    f"{connections(p):,} connections, {steps} steps. On files it never trained on it fills in hidden code "
+                    f"{after['code']:.0%} right and finds the right file {after['found']:.0%} of the time.", flush=True)
 
-              # Work on the copy: connect the broken references it is sure about, and look again
-              # at every repair it made before. If it now knows better, it corrects itself.
-              repairs = []
-              if repo.open:
-                  x = matrix([[(w, v) for _, w, v in repo.link_words(s, r, n)] for s, r, n, *_ in repo.open], net.vocabulary)
-                  p, _, _ = lesson.ask(net, x, refs=[(s, r) for s, r, *_ in repo.open])
-                  for (source, ref, _, current, now), row in zip(repo.open, p):
-                      mine, best = repo.repairs.get((source, now)), int(row.argmax())
-                      if best < len(repo.files) and row[best] >= sure and repo.files[best] != source:
-                          repairs.append({"file": source, "from": ref, "now": now, "to": repo.files[best],
-                                          "sure": round(float(row[best]), 3)})
-                      elif mine and best < len(repo.files):
-                          repairs.append({**mine, "now": now})
-                      elif mine:
-                          repo.rewrite(source, now, ref)
-                  for r in repairs:
-                      r["written"] = repo.address_of(r)
-                      repo.rewrite(r["file"], r.pop("now"), r["written"])
-                  repo.save()
-              state.update(rounds=number, files=len(repo.files), links=len(repo.links), broken=len(repo.open),
-                           neurons=net.neurons, weights=net.size, repairs=repairs,
-                           stress=[round(float(s), 4) for s in stress], sure=round(sure, 4), found=round(found, 4),
-                           score=round(score, 4))
-              state["history"] = (state["history"] + [{"round": number, "choice": choice, "gain": round(gain, 4),
-                                  "found": round(found, 4), "neurons": net.neurons}])[-400:]
-              memory.write(state, net)
-              print(f"Round {number}: {BUILD[choice]}. {net.neurons} neurons, {net.size:,} connections, "
-                    f"{fresh} new words, {steps} steps. Finds the right file {found:.0%} of the time on links it never trained on. "
-                    f"{len(repairs)} of {len(repo.open)} broken references connected.", flush=True)
-              return state
+
+          # ---------------------------------------------------------------- working on the copy
+          def name_fixes(run, p, c, budget=150.0):
+              """Names that do not fit the code around them, changed to a name the same file already uses.
+              It only changes a name when that kind of answer has proved right 95 times in 100."""
+              code, rng = run.code, np.random.default_rng(7)
+              if not code.exam_files:
+                  return [], None
+
+              def judge(clean, fid, start):
+                  n, extra = len(clean), (-len(clean)) % BATCH
+                  if extra:
+                      clean, fid, start = (np.concatenate([a, np.repeat(a[-1:], extra, 0)]) for a in (clean, fid, start))
+                  out = []
+                  for s in range(0, len(clean), BATCH):
+                      sl = slice(s, s + BATCH)
+                      lp = np.asarray(read_code(p, c, jnp.asarray(clean[sl]), jnp.asarray(code.own(clean[sl], fid[sl])), jnp.asarray(fid[sl])))
+                      for r in range(len(lp)):
+                          f = int(fid[s + r])
+                          allowed = code.is_name & (np.asarray(code.bags[f].todense()).ravel() > 0)
+                          masked = np.where(allowed[None], lp[r], -np.inf)
+                          masked[np.arange(WINDOW), clean[s + r]] = -np.inf
+                          best = masked.argmax(-1)
+                          out.append((f, int(start[s + r]), clean[s + r], np.exp(lp[r][np.arange(WINDOW), clean[s + r]]),
+                                      best, np.exp(masked.max(-1))))
+                  return out[:n]
+
+              def ok(f, j):
+                  toks = code.tokens[f]
+                  return (j < len(toks) and toks[j][1] == "id" and (j == 0 or toks[j - 1][0] not in DECLARE)
+                          and (j + 1 >= len(toks) or toks[j + 1][0] not in (":", "?")))
+
+              clean, fid, start = code.windows(rng, code.exam_files, 512)
+              calm = judge(clean, fid, start)
+              swapped = clean.copy()
+              where = np.full(len(clean), -1)
+              for r in range(len(clean)):
+                  f = int(fid[r])
+                  spots = [j for j in range(WINDOW) if code.is_name[clean[r, j]] and ok(f, int(start[r]) + j)]
+                  names = np.flatnonzero(code.is_name & (np.asarray(code.bags[f].todense()).ravel() > 0))
+                  if spots and len(names) > 1:
+                      j = int(rng.choice(spots))
+                      other = [n for n in names if n != clean[r, j] and not code.official[n]]
+                      if other:
+                          swapped[r, j], where[r] = int(rng.choice(other)), j
+              keep = where >= 0
+              broken = judge(swapped[keep], fid[keep], start[keep])
+              truth = clean[keep][np.arange(keep.sum()), where[keep]]
+              spots = int(sum(code.is_name[clean[r, j]] and not code.official[clean[r, j]] and ok(int(fid[r]), int(start[r]) + j)
+                              for r in range(len(clean)) for j in range(WINDOW)))
+              best_rule = None
+              for low in (0.001, 0.003, 0.01, 0.03):
+                  for high in (0.5, 0.7, 0.9, 0.97):
+                      false = sum(1 for f, s, ids, po, bst, pa in calm for j in range(WINDOW)
+                                  if code.is_name[ids[j]] and not code.official[ids[j]] and ok(f, s + j) and po[j] < low and pa[j] > high)
+                      hits = [(bst[where[keep][i]] == truth[i]) for i, (f, s, ids, po, bst, pa) in enumerate(broken)
+                              if po[where[keep][i]] < low and pa[where[keep][i]] > high]
+                      if len(hits) >= 20 and np.mean(hits) >= 0.95 and false <= spots / 5000:
+                          if best_rule is None or len(hits) > best_rule[2]:
+                              best_rule = (low, high, len(hits), float(np.mean(hits)), int(keep.sum()))
+              if best_rule is None:
+                  return [], None
+              low, high = best_rule[:2]
+              fixes, until = [], time.time() + budget
+              order = sorted((i for i in code.ids if run.repo.files[i].endswith(CODE) and len(code.ids[i]) >= 16),
+                             key=lambda i: -run.phi[i])
+              for f in order:
+                  if time.time() > until:
+                      break
+                  a = code.ids[f]
+                  starts = list(range(0, max(1, len(a) - WINDOW + 1), WINDOW))
+                  if starts[-1] + WINDOW < len(a):
+                      starts.append(len(a) - WINDOW)
+                  win = np.zeros((len(starts), WINDOW), np.int32)
+                  for r, s in enumerate(starts):
+                      win[r, :len(a[s:s + WINDOW])] = a[s:s + WINDOW]
+                  done = set()
+                  for f2, s, ids, po, bst, pa in judge(win, np.full(len(starts), f), np.array(starts)):
+                      for j in range(WINDOW):
+                          k = s + j
+                          if k in done or code.official[ids[j]] or not (code.is_name[ids[j]] and ok(f, k) and po[j] < low and pa[j] > high):
+                              continue
+                          done.add(k)
+                          t = code.tokens[f][k]
+                          fixes.append({"file": run.repo.files[f], "start": t[2], "end": t[3], "old": t[0],
+                                        "new": code.vocab[bst[j]], "sure": round(float(pa[j]), 3)})
+              return fixes, best_rule
+
+
+          def reference_repairs(run, p, c, sure):
+              repo, repairs = run.repo, []
+              if not repo.open:
+                  return repairs
+              q, _ = run.ask_links(p, c, run.links.open_rows, np.array([repo.at[s] for s, *_ in repo.open], np.int32),
+                                   refs=[(s, r) for s, r, *_ in repo.open])
+              # A repair only works if the file is the one that was named, or really holds what is being imported.
+              def fits(ref, names, target):
+                  return (any("has:" + n in repo.file_words(target) for n in names)
+                          or posixpath.basename(bare(ref)).lower() == posixpath.basename(bare(target)).lower())
+
+              for (source, ref, names, current, now), row in zip(repo.open, q):
+                  mine, best = repo.repairs.get((source, now)), int(row.argmax())
+                  if (best < len(repo.files) and row[best] >= sure and repo.files[best] != source
+                          and fits(ref, names, repo.files[best])):
+                      repairs.append({"file": source, "from": ref, "now": now, "to": repo.files[best], "sure": round(float(row[best]), 3)})
+                  elif mine and best < len(repo.files) and fits(ref, names, mine["to"]):
+                      repairs.append({**mine, "now": now})
+                  elif mine:
+                      repo.rewrite(source, now, ref)
+              return repairs
+
+
+          # What was already built is kept true. The repository's own scripts rebuild build-memory, the
+          # registry and the graph inside the copy, and the official names follow the code. A file is
+          # only rewritten when something in it really changed, not just its date.
+          UPKEEP = ["scripts/sync-build-memory.mjs", "scripts/wire-orphans.mjs", "repo-visualizer/analyzer.mjs"]
+          KEPT = ("build-memory", "repo-visualizer", "src/engin/generated", "engine/generated")
+          STAMP = re.compile(r"\d{4}-\d\d-\d\dT[\d:.]+Z")
+
+
+          def refresh(repo):
+              def look():
+                  out = {}
+                  for folder in KEPT:
+                      for base, _, names in os.walk(f"{FOLDER}/{folder}"):
+                          for name in names:
+                              with open(f"{base}/{name}", "rb") as f:
+                                  out[f"{base}/{name}"] = f.read()
+                  for path in ("VISUAL-SCHEMATIC.md", "Dreamengin.names.json"):
+                      if os.path.isfile(f"{FOLDER}/{path}"):
+                          with open(f"{FOLDER}/{path}", "rb") as f:
+                              out[f"{FOLDER}/{path}"] = f.read()
+                  return out
+
+              before, trouble = look(), []
+              for script in UPKEEP:
+                  if script in repo.at:
+                      try:
+                          p = subprocess.run(["node", script], cwd=FOLDER, capture_output=True, text=True, timeout=600)
+                          if p.returncode:
+                              trouble.append(f"{script} stopped: {(p.stderr.strip().splitlines() or ['no message'])[-1][:160]}")
+                      except (OSError, subprocess.TimeoutExpired) as e:
+                          trouble.append(f"{script} did not run: {type(e).__name__}")
+              path = f"{FOLDER}/Dreamengin.names.json"
+              names = Built.load("Dreamengin.names.json") if path in before else None
+              if isinstance(names, dict):
+                  named = re.compile(r"\bexport\s+(?:declare\s+)?(?:async\s+)?(?:abstract\s+)?"
+                                     r"(?:const|let|var|function\*?|class|interface|type|enum)\s+([A-Za-z_$][\w$]*)")
+                  code = [t for p, t in repo.text.items() if p.endswith(CODE)]
+                  exported, used = {n for t in code for n in named.findall(t)}, {n for t in code for n in NAME.findall(t)}
+                  keep = {k: v for k, v in names.items() if not isinstance(v, str) or v in used}
+                  last = max([int(k[1:]) for k in names if re.fullmatch(r"D\d+", k)] or [0])
+                  fresh = sorted(exported - set(names.values()), key=lambda n: (len(n), n))
+                  keep.update({f"D{last + i}": n for i, n in enumerate(fresh, 1)})
+                  if keep != names:
+                      with open(path, "w", encoding="utf-8") as f:
+                          f.write(json.dumps(keep, indent=2, ensure_ascii=False) + "\n")
+              changed, text = [], lambda b: STAMP.sub("", b.decode("utf-8", "replace"))
+              for path, now in look().items():
+                  old = before.get(path)
+                  if old != now:
+                      if old is not None and text(old) == text(now):
+                          with open(path, "wb") as f:
+                              f.write(old)
+                      else:
+                          changed.append(path[len(FOLDER) + 1:])
+              return sorted(changed), trouble
+
+
+          def findings(run, mu):
+              repo, code = run.repo, run.code
+              big = [i for i in code.ids if code.size[i] >= 200 and repo.files[i].endswith(CODE)]
+              twins = []
+              if len(big) > 1:
+                  m = np.asarray(mu)[big]
+                  m = m / (np.linalg.norm(m, axis=1, keepdims=True) + 1e-9)
+                  sim = m @ m.T
+                  a, b = np.triu_indices(len(big), 1)
+                  top = np.argsort(-sim[a, b])[:10]
+                  twins = [(repo.files[big[a[t]]], repo.files[big[b[t]]], float(sim[a[t], b[t]])) for t in top if sim[a[t], b[t]] > 0.995]
+              odd = [repo.files[i] for i in np.argsort(-run.phi) if i in code.ids and repo.files[i].endswith(CODE)][:10]
+              return twins, odd
 
 
           # ---------------------------------------------------------------- the log, and saving the folder
-          def write_log(state, first, rounds):
+          def write_log(state, first, rounds, extra):
               head = "# DREAM Lambda log\n\nNewest run first.\n"
               when = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
               did = [h for h in state["history"] if h["round"] > state["rounds"] - rounds]
-              was = {(r["file"], r["from"]): r["to"] for r in first["repairs"]} if first else {}
+              was = {(r["file"], r["from"]): r["to"] for r in (first or {}).get("repairs", [])}
               now = {(r["file"], r["from"]): r for r in state["repairs"]}
               new = [r for k, r in now.items() if k not in was]
               better = [r for k, r in now.items() if k in was and was[k] != r["to"]]
               undone = [k for k in was if k not in now]
-              size = f"{first['neurons']} to {state['neurons']}" if first else f"born with {state['neurons']}"
-              skill = f"{first['found']:.0%} to {state['found']:.0%}" if first else f"{state['found']:.0%}"
               lines = [f"## Run {state['runs']} ({when})", "",
                        f"- **Rounds:** {rounds} ({state['rounds']} in its life so far)",
-                       f"- **Size:** {size} neurons, {state['weights']:,} connections",
-                       f"- **Skill:** {skill} right on links it never trained on, with the rest of the address hidden",
-                       f"- **The copy:** {state['files']:,} files. {len(now)} of {state['broken']} broken references connected: "
-                       f"{len(new)} new, {len(better)} corrected, {len(undone)} undone this run",
-                       "", "How it built itself:", ""]
-              lines += [f"- Round {h['round']}: {BUILD[h['choice']]}, {h['neurons']} neurons, {h['found']:.0%}" for h in did]
-              if new or better or undone:
+                       f"- **Size:** {state['units']} quantum units, {state['weights']:,} connections",
+                       f"- **Skill, on files it never trained on:** fills in hidden code {state['code']:.0%} right, "
+                       f"finds the file a reference means {state['found']:.0%} of the time",
+                       f"- **The copy:** {state['files']:,} files. {len(now)} of {state['broken']} broken references connected "
+                       f"({len(new)} new, {len(better)} corrected, {len(undone)} undone). {len(extra['fixes'])} names changed.",
+                       "- **Built on:** " + "; ".join(extra["used"])]
+              if extra["carried"]:
+                  o = extra["carried"]
+                  lines.append(f"- **Carried over:** the memory of the {o['neurons']}-neuron network, {o['carried']:,} of its {o['words']:,} "
+                               f"words with {o['share']:.0%} of what it had learned about them")
+              lines += ["", "How it built itself:", ""]
+              lines += [f"- Round {h['round']}: {BUILD[h['choice']]}, {h.get('units', '')} units, code {h.get('code', 0):.0%}, "
+                        f"references {h['found']:.0%}" + ("" if h.get("kept", True) else " (made it worse, so it undid it)") for h in did]
+              if new or better or undone or extra["fixes"]:
                   lines += ["", "What it changed in the copy:", ""]
                   lines += [f"- `{r['file']}`: `{r['from']}` to `{r['written']}` ({r['sure']:.0%} sure)" for r in new]
                   lines += [f"- `{r['file']}`: corrected itself, `{r['from']}` is now `{r['written']}`" for r in better]
                   lines += [f"- `{f}`: took back its change to `{r}`" for f, r in undone]
+                  lines += [f"- `{x['file']}` line {x['line']}: `{x['old']}` to `{x['new']}` ({x['sure']:.0%} sure)" for x in extra["fixes"]]
+              changed, trouble = extra["upkeep"]
+              lines += ["", "What it brought up to date in what was already built:", ""]
+              lines += [f"- `{p}`" for p in changed] or ["- Nothing needed it."]
+              lines += [f"- {t}" for t in trouble]
+              whole, all_cut, lost = extra["wires"]
+              lines += ["", "What the sixteen connections are worth, on hidden code it never trained on:", "",
+                        f"- All sixteen connected: {whole:.1%} right. All sixteen cut: {whole - all_cut:.1%} right.",
+                        "- Differences under half a point are chance, not skill.", "",
+                        "| Equation | How much it listens | Skill lost if cut |", "| --- | --- | --- |"]
+              for i in np.argsort(-extra["listens"]):
+                  lines.append(f"| {i + 1:02d} {EQUATIONS[i]} | {extra['listens'][i]:.3f} | {100 * lost[i]:+.1f} points |")
+              rule = extra["rule"]
+              lines += ["", "Names: " + (f"it changes a name when the name in place has under {rule[0]:.1%} chance and another "
+                                          f"name from the same file has over {rule[1]:.0%}. On {rule[4]} test names it had swapped "
+                                          f"itself, that rule was right {rule[3]:.0%} of the {rule[2]} times it acted."
+                                          if rule else "not changed yet; no rule it tried was right 95 times in 100.")]
+              if extra["twins"]:
+                  lines += ["", "Files that read almost the same (left alone):", ""]
+                  lines += [f"- `{a}` and `{b}`" for a, b, _ in extra["twins"]]
+              if extra["odd"]:
+                  lines += ["", "Where the repository is least like itself (left alone):", ""]
+                  lines += [f"- `{f}`" for f in extra["odd"]]
               entry, path = "\n".join(lines) + "\n", f"{HOME}/LOG.md"
               old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
               with open(path, "w", encoding="utf-8") as f:
-                  f.write(head + "\n" + entry + old[len(head):])
+                  f.write(head + "\n" + entry + old[len(head):] if old.startswith(head) else head + "\n" + entry + old)
               if os.environ.get("GITHUB_STEP_SUMMARY"):
                   with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
                       f.write(entry)
@@ -639,27 +1406,84 @@ jobs:
                   git("reset", "--quiet", "FETCH_HEAD")
                   git("add", "-A", "-f", "--", HOME)
                   git("commit", "--quiet", "-m", f"{title} [skip ci] [skip vercel]")
-                  push = subprocess.run(["git", "push", "--quiet", "origin", f"HEAD:refs/heads/{branch}"],
-                                        capture_output=True, text=True)
+                  push = subprocess.run(["git", "push", "--quiet", "origin", f"HEAD:refs/heads/{branch}"], capture_output=True, text=True)
                   if push.returncode == 0:
                       return
               sys.exit("GitHub did not accept the save: " + push.stderr.strip())
+
+
+          # If one of the finishing steps breaks, the run still saves everything it learned and says what broke.
+          def attempt(step, otherwise):
+              try:
+                  return step()
+              except Exception as e:
+                  print(f"A finishing step stopped: {type(e).__name__}: {e}", flush=True)
+                  return otherwise(f"{type(e).__name__}: {str(e)[:200]}")
 
 
           def main():
               if not os.path.isdir(FOLDER):
                   sys.exit(f"The folder {FOLDER} is not here yet. Run the action 'DREAM Lambda - make the copy' once first.")
               began, memory = time.time(), Memory()
-              first, _ = memory.read()
+              first, p = memory.read()
+              state = first or {"rounds": 0, "runs": 0, "repairs": [], "fixes": []}
+              run = Run(state, p)
+              born_now = p is None
+              if born_now:
+                  p, state["carried"] = remember(born(run.code, run.links), run.links)
+                  p = run.set_scale(p)
+                  state.update(version=3, rate=0.003, builder={o: 0.0 for o in BUILD}, history=state.get("history", []))
+                  old = state["carried"]
+                  if old:
+                      print(f"Carried over the memory of the {old['neurons']}-neuron network: {old['carried']:,} of the "
+                            f"{old['words']:,} words it knew, keeping {old['share']:.0%} of what it had learned about them.")
+                  print("The meanings of code tokens start from one pass of spike-timing plasticity.")
+              else:
+                  p = more_words(p, run.code, run.links)
+              state.update(vocab=run.code.vocab, link_words=run.links.words, units=units(p), weights=connections(p),
+                           files=len(run.repo.files), links=len(run.repo.links), broken=len(run.repo.open))
+              state.setdefault("history", [])
+              memory.write(state, p)
+              print(f"{len(run.repo.files):,} files, {len(run.repo.links):,} references between them, "
+                    f"{len(run.repo.open)} broken, {len(run.code.vocab):,} tokens it knows by name.")
+              print("Using what is already built: " + "; ".join(run.built.used) + ".", flush=True)
               done = 0
               while done < ROUNDS and (done == 0 or time.time() - began < 4.5 * 3600):
-                  one_round(memory)
+                  one_round(memory, run)
                   done += 1
-              state, net = memory.read()
+
+              state, p = memory.read()
+              c = run.consts(p)
+              sure = run.exam(p, c)["sure"]
+              fixes, rule = attempt(lambda: name_fixes(run, p, c), lambda e: ([], None))
+              by_file = collections.defaultdict(list)
+              for x in fixes:
+                  by_file[x["file"]].append(x)
+              for path, xs in by_file.items():
+                  text = run.repo.text[path]
+                  for x in sorted(xs, key=lambda x: -x["start"]):
+                      x["line"] = text.count("\n", 0, x["start"]) + 1
+                      text = text[:x["start"]] + x["new"] + text[x["end"]:]
+                  run.repo.text[path] = text
+                  run.repo.touched = getattr(run.repo, "touched", set()) | {path}
+              repairs = reference_repairs(run, p, c, sure)
+              for r in repairs:
+                  r["written"] = run.repo.address_of(r)
+                  run.repo.rewrite(r["file"], r.pop("now"), r["written"])
+              run.repo.save()
+              upkeep = attempt(lambda: refresh(run.repo), lambda e: ([], [f"The upkeep step stopped: {e}"]))
+              _, mu = run.ask_links(p, c, [[]], np.zeros(1, np.int32))
+              twins, odd = attempt(lambda: findings(run, mu), lambda e: ([], []))
+              wires = run.cut_wires(p, c)
+              listens = np.abs(np.asarray(p["w16"])).mean(0)
               state["runs"] += 1
-              memory.write(state, net)
-              write_log(state, first, done)
-              save_folder(f"DREAM Lambda run {state['runs']}: {state['neurons']} neurons, {state['found']:.0%}")
+              state["repairs"] = repairs
+              state["fixes"] = (state.get("fixes", []) + fixes)[-2000:]
+              memory.write(state, p)
+              write_log(state, first, done, {"fixes": fixes, "rule": rule, "twins": twins, "odd": odd, "wires": wires, "listens": listens, "used": run.built.used, "upkeep": upkeep,
+                                               "carried": state["carried"] if born_now else None})
+              save_folder(f"DREAM Lambda run {state['runs']}: {state['units']} units, code {state['code']:.0%}, "
+                          f"references {state['found']:.0%}")
               print(f"Saved in the {HOME} folder.")
 
 
