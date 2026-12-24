@@ -21,6 +21,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { dimButtonStyle } from '@/utils/shared';
 import type { CSSProperties } from 'react';
+import { ZapText } from '@/components/daydream/dream.ZapText';
 
 
 type Language = "python" | "javascript" | "typescript" | "bash";
@@ -361,6 +362,14 @@ const dimBoldRowStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: 6,
+};
+
+const boldTextStyle: CSSProperties = {
+  fontSize: 10,
+  fontWeight: 700,
+  color: "rgba(148,163,184,0.6)",
+  marginBottom: 10,
+  letterSpacing: "0.06em",
 };
 
 export default function CodeDreamIDE() {
@@ -828,13 +837,7 @@ export default function CodeDreamIDE() {
                 {previewMode === "data" && (
                   <div style={{ padding: 4 }}>
                     <div
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 700,
-                        color: "rgba(148,163,184,0.6)",
-                        marginBottom: 10,
-                        letterSpacing: "0.06em",
-                      }}
+                      style={boldTextStyle}
                     >
                       DATA VISUALIZATION
                     </div>
@@ -865,13 +868,7 @@ export default function CodeDreamIDE() {
                 {previewMode === "game" && (
                   <div style={{ padding: 4 }}>
                     <div
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 700,
-                        color: "rgba(148,163,184,0.6)",
-                        marginBottom: 10,
-                        letterSpacing: "0.06em",
-                      }}
+                      style={boldTextStyle}
                     >
                       GAME ENGINE VIEW
                     </div>
@@ -917,13 +914,7 @@ export default function CodeDreamIDE() {
                 {previewMode === "canvas" && (
                   <div style={{ padding: 4 }}>
                     <div
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 700,
-                        color: "rgba(148,163,184,0.6)",
-                        marginBottom: 10,
-                        letterSpacing: "0.06em",
-                      }}
+                      style={boldTextStyle}
                     >
                       CANVAS OUTPUT
                     </div>
@@ -1023,17 +1014,7 @@ export default function CodeDreamIDE() {
                 }}
               >
                 {liveMode ? (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      color: "#f59e0b",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 4,
-                    }}
-                  >
-                    <Zap className="w-3.5 h-3.5" /> Auto-run on change
-                  </span>
+                  <ZapText />
                 ) : (
                   <button
                     type="button"
@@ -1232,13 +1213,7 @@ export default function CodeDreamIDE() {
                 {previewMode === "data" && (
                   <div style={{ padding: 4 }}>
                     <div
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 700,
-                        color: "rgba(148,163,184,0.6)",
-                        marginBottom: 10,
-                        letterSpacing: "0.06em",
-                      }}
+                      style={boldTextStyle}
                     >
                       DATA VISUALIZATION
                     </div>
@@ -1271,13 +1246,7 @@ export default function CodeDreamIDE() {
                 {previewMode === "game" && (
                   <div style={{ padding: 4 }}>
                     <div
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 700,
-                        color: "rgba(148,163,184,0.6)",
-                        marginBottom: 10,
-                        letterSpacing: "0.06em",
-                      }}
+                      style={boldTextStyle}
                     >
                       GAME ENGINE VIEW
                     </div>
@@ -1327,13 +1296,7 @@ export default function CodeDreamIDE() {
                 {previewMode === "canvas" && (
                   <div style={{ padding: 4 }}>
                     <div
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 700,
-                        color: "rgba(148,163,184,0.6)",
-                        marginBottom: 10,
-                        letterSpacing: "0.06em",
-                      }}
+                      style={boldTextStyle}
                     >
                       CANVAS OUTPUT
                     </div>
@@ -1428,17 +1391,7 @@ export default function CodeDreamIDE() {
                 }}
               >
                 {liveMode ? (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      color: "#f59e0b",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 4,
-                    }}
-                  >
-                    <Zap className="w-3.5 h-3.5" /> Auto-run on change
-                  </span>
+                  <ZapText />
                 ) : (
                   <button
                     type="button"

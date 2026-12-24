@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { capsTextStyle } from '@/utils/shared';
+import { wideInputStyle } from '@/utils/shared';
 
 
 
@@ -94,7 +95,7 @@ export default function UploadMusicPage( ){
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter track title"
                   required
-                  style={{ width: '100%', padding: '11px 14px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                  style={wideInputStyle}
                 />
               </label>
 
@@ -106,7 +107,7 @@ export default function UploadMusicPage( ){
                   value={embedUrl}
                   onChange={(e) => setEmbedUrl(e.target.value)}
                   placeholder="https://youtube.com/watch?v=... or https://open.spotify.com/track/..."
-                  style={{ width: '100%', padding: '11px 14px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                  style={wideInputStyle}
                 />
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 2 }}>
                   <Info className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--de-text-dim)', marginTop: 1 }} />

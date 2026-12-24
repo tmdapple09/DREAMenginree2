@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T22:54:56.652Z",
+  "generatedAt": "2026-12-24T22:58:57.825Z",
   "root": ".",
   "nodes": [
     {
@@ -21,6 +21,35 @@
       "isOrphan": false
     },
     {
+      "id": "folder:components/daydream",
+      "label": "daydream",
+      "type": "folder",
+      "path": "components/daydream",
+      "parent": "folder:components",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
+      "id": "function:components/daydream/dream.ZapText.tsx#ZapText",
+      "label": "ZapText",
+      "type": "function",
+      "path": "components/daydream/dream.ZapText.tsx",
+      "parent": "file:components/daydream/dream.ZapText.tsx",
+      "loc": 2,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/daydream/dream.ZapText.tsx",
+      "label": "dream.ZapText.tsx",
+      "type": "tsx",
+      "path": "components/daydream/dream.ZapText.tsx",
+      "parent": "folder:components/daydream",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
       "id": "folder:components/ui",
       "label": "ui",
       "type": "folder",
@@ -30,40 +59,100 @@
       "isOrphan": false
     },
     {
-      "id": "function:components/ui/dream.EyeBar.tsx#EyeBar",
-      "label": "EyeBar",
+      "id": "function:components/ui/dream.AdsLink.tsx#AdsLink",
+      "label": "AdsLink",
       "type": "function",
-      "path": "components/ui/dream.EyeBar.tsx",
-      "parent": "file:components/ui/dream.EyeBar.tsx",
-      "loc": 2,
+      "path": "components/ui/dream.AdsLink.tsx",
+      "parent": "file:components/ui/dream.AdsLink.tsx",
+      "loc": 3,
       "isOrphan": true,
       "exported": true
     },
     {
-      "id": "file:components/ui/dream.EyeBar.tsx",
-      "label": "dream.EyeBar.tsx",
+      "id": "file:components/ui/dream.AdsLink.tsx",
+      "label": "dream.AdsLink.tsx",
       "type": "tsx",
-      "path": "components/ui/dream.EyeBar.tsx",
+      "path": "components/ui/dream.AdsLink.tsx",
       "parent": "folder:components/ui",
       "loc": null,
       "isOrphan": false,
       "tags": []
     },
     {
-      "id": "function:components/ui/dream.SparklesBox.tsx#SparklesBox",
-      "label": "SparklesBox",
+      "id": "function:components/ui/dream.BackButton.tsx#BackButton",
+      "label": "BackButton",
       "type": "function",
-      "path": "components/ui/dream.SparklesBox.tsx",
-      "parent": "file:components/ui/dream.SparklesBox.tsx",
+      "path": "components/ui/dream.BackButton.tsx",
+      "parent": "file:components/ui/dream.BackButton.tsx",
       "loc": 2,
       "isOrphan": true,
       "exported": true
     },
     {
-      "id": "file:components/ui/dream.SparklesBox.tsx",
-      "label": "dream.SparklesBox.tsx",
+      "id": "file:components/ui/dream.BackButton.tsx",
+      "label": "dream.BackButton.tsx",
       "type": "tsx",
-      "path": "components/ui/dream.SparklesBox.tsx",
+      "path": "components/ui/dream.BackButton.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.DceBox.tsx#DceBox",
+      "label": "DceBox",
+      "type": "function",
+      "path": "components/ui/dream.DceBox.tsx",
+      "parent": "file:components/ui/dream.DceBox.tsx",
+      "loc": 2,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.DceBox.tsx",
+      "label": "dream.DceBox.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.DceBox.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.DescBox.tsx#DescBox",
+      "label": "DescBox",
+      "type": "function",
+      "path": "components/ui/dream.DescBox.tsx",
+      "parent": "file:components/ui/dream.DescBox.tsx",
+      "loc": 1,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.DescBox.tsx",
+      "label": "dream.DescBox.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.DescBox.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.ShareRow.tsx#ShareRow",
+      "label": "ShareRow",
+      "type": "function",
+      "path": "components/ui/dream.ShareRow.tsx",
+      "parent": "file:components/ui/dream.ShareRow.tsx",
+      "loc": 4,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.ShareRow.tsx",
+      "label": "dream.ShareRow.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.ShareRow.tsx",
       "parent": "folder:components/ui",
       "loc": null,
       "isOrphan": false,
@@ -4397,12 +4486,22 @@
       "isOrphan": false
     },
     {
+      "id": "function:app/about/page.tsx#PrincipleGrid",
+      "label": "PrincipleGrid",
+      "type": "function",
+      "path": "app/about/page.tsx",
+      "parent": "file:app/about/page.tsx",
+      "loc": 25,
+      "isOrphan": false,
+      "exported": false
+    },
+    {
       "id": "function:app/about/page.tsx#AboutPage",
       "label": "AboutPage",
       "type": "function",
       "path": "app/about/page.tsx",
       "parent": "file:app/about/page.tsx",
-      "loc": 25,
+      "loc": 40,
       "isOrphan": false,
       "exported": true
     },
@@ -4570,7 +4669,7 @@
       "type": "function",
       "path": "app/ads/slot/[id]/page.tsx",
       "parent": "file:app/ads/slot/[id]/page.tsx",
-      "loc": 10,
+      "loc": 11,
       "isOrphan": false,
       "exported": true
     },
@@ -10996,7 +11095,7 @@
       "type": "function",
       "path": "app/daydream/music/upload/page.tsx",
       "parent": "file:app/daydream/music/upload/page.tsx",
-      "loc": 13,
+      "loc": 14,
       "isOrphan": false,
       "exported": true
     },
@@ -11882,7 +11981,7 @@
       "type": "function",
       "path": "app/edit-profiledream/page.tsx",
       "parent": "file:app/edit-profiledream/page.tsx",
-      "loc": 30,
+      "loc": 31,
       "isOrphan": false,
       "exported": true
     },
@@ -13235,7 +13334,7 @@
       "type": "function",
       "path": "app/lab/new/page.tsx",
       "parent": "file:app/lab/new/page.tsx",
-      "loc": 13,
+      "loc": 14,
       "isOrphan": false,
       "exported": true
     },
@@ -14090,7 +14189,7 @@
       "type": "function",
       "path": "app/settings/controls/dream.ControlsClient.tsx",
       "parent": "file:app/settings/controls/dream.ControlsClient.tsx",
-      "loc": 30,
+      "loc": 31,
       "isOrphan": true,
       "exported": true
     },
@@ -14296,7 +14395,7 @@
       "type": "function",
       "path": "app/settings/help/page.tsx",
       "parent": "file:app/settings/help/page.tsx",
-      "loc": 12,
+      "loc": 13,
       "isOrphan": false,
       "exported": true
     },
@@ -14548,7 +14647,7 @@
       "type": "function",
       "path": "app/shop/sell/page.tsx",
       "parent": "file:app/shop/sell/page.tsx",
-      "loc": 19,
+      "loc": 20,
       "isOrphan": false,
       "exported": true
     },
@@ -14617,7 +14716,7 @@
       "type": "function",
       "path": "app/view-profile/page.tsx",
       "parent": "file:app/view-profile/page.tsx",
-      "loc": 35,
+      "loc": 36,
       "isOrphan": false,
       "exported": true
     },
@@ -15953,21 +16052,12 @@
       "tags": []
     },
     {
-      "id": "folder:components/daydream",
-      "label": "daydream",
-      "type": "folder",
-      "path": "components/daydream",
-      "parent": "folder:components",
-      "loc": null,
-      "isOrphan": false
-    },
-    {
       "id": "function:components/daydream/dream.CodeDreamIDE.tsx#getMockOutput",
       "label": "getMockOutput",
       "type": "function",
       "path": "components/daydream/dream.CodeDreamIDE.tsx",
       "parent": "file:components/daydream/dream.CodeDreamIDE.tsx",
-      "loc": 160,
+      "loc": 161,
       "isOrphan": true,
       "exported": false
     },
@@ -15977,7 +16067,7 @@
       "type": "function",
       "path": "components/daydream/dream.CodeDreamIDE.tsx",
       "parent": "file:components/daydream/dream.CodeDreamIDE.tsx",
-      "loc": 267,
+      "loc": 268,
       "isOrphan": true,
       "exported": false
     },
@@ -15987,7 +16077,7 @@
       "type": "function",
       "path": "components/daydream/dream.CodeDreamIDE.tsx",
       "parent": "file:components/daydream/dream.CodeDreamIDE.tsx",
-      "loc": 303,
+      "loc": 304,
       "isOrphan": true,
       "exported": false
     },
@@ -15997,7 +16087,7 @@
       "type": "function",
       "path": "components/daydream/dream.CodeDreamIDE.tsx",
       "parent": "file:components/daydream/dream.CodeDreamIDE.tsx",
-      "loc": 365,
+      "loc": 374,
       "isOrphan": true,
       "exported": true
     },
@@ -16137,7 +16227,7 @@
       "type": "function",
       "path": "components/daydream/dream.LabDreamIDE.tsx",
       "parent": "file:components/daydream/dream.LabDreamIDE.tsx",
-      "loc": 39,
+      "loc": 40,
       "isOrphan": true,
       "exported": false
     },
@@ -16147,7 +16237,7 @@
       "type": "function",
       "path": "components/daydream/dream.LabDreamIDE.tsx",
       "parent": "file:components/daydream/dream.LabDreamIDE.tsx",
-      "loc": 54,
+      "loc": 55,
       "isOrphan": true,
       "exported": false
     },
@@ -16157,7 +16247,7 @@
       "type": "function",
       "path": "components/daydream/dream.LabDreamIDE.tsx",
       "parent": "file:components/daydream/dream.LabDreamIDE.tsx",
-      "loc": 78,
+      "loc": 79,
       "isOrphan": true,
       "exported": false
     },
@@ -16167,7 +16257,7 @@
       "type": "function",
       "path": "components/daydream/dream.LabDreamIDE.tsx",
       "parent": "file:components/daydream/dream.LabDreamIDE.tsx",
-      "loc": 98,
+      "loc": 99,
       "isOrphan": true,
       "exported": false
     },
@@ -16177,7 +16267,7 @@
       "type": "function",
       "path": "components/daydream/dream.LabDreamIDE.tsx",
       "parent": "file:components/daydream/dream.LabDreamIDE.tsx",
-      "loc": 167,
+      "loc": 168,
       "isOrphan": true,
       "exported": true
     },
@@ -23293,7 +23383,7 @@
       "type": "function",
       "path": "components/panels/dream.panel.HelpPanel.tsx",
       "parent": "file:components/panels/dream.panel.HelpPanel.tsx",
-      "loc": 17,
+      "loc": 18,
       "isOrphan": true,
       "exported": true
     },
@@ -23402,7 +23492,7 @@
       "type": "function",
       "path": "components/panels/dream.panel.SettingsPanel.tsx",
       "parent": "file:components/panels/dream.panel.SettingsPanel.tsx",
-      "loc": 61,
+      "loc": 62,
       "isOrphan": true,
       "exported": true
     },
@@ -24747,6 +24837,26 @@
       "tags": []
     },
     {
+      "id": "function:components/ui/dream.EyeBar.tsx#EyeBar",
+      "label": "EyeBar",
+      "type": "function",
+      "path": "components/ui/dream.EyeBar.tsx",
+      "parent": "file:components/ui/dream.EyeBar.tsx",
+      "loc": 2,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.EyeBar.tsx",
+      "label": "dream.EyeBar.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.EyeBar.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
       "id": "function:components/ui/dream.IconList.tsx#IconList",
       "label": "IconList",
       "type": "function",
@@ -24901,6 +25011,26 @@
       "label": "dream.SoftRow.tsx",
       "type": "tsx",
       "path": "components/ui/dream.SoftRow.tsx",
+      "parent": "folder:components/ui",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "function:components/ui/dream.SparklesBox.tsx#SparklesBox",
+      "label": "SparklesBox",
+      "type": "function",
+      "path": "components/ui/dream.SparklesBox.tsx",
+      "parent": "file:components/ui/dream.SparklesBox.tsx",
+      "loc": 2,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:components/ui/dream.SparklesBox.tsx",
+      "label": "dream.SparklesBox.tsx",
+      "type": "tsx",
+      "path": "components/ui/dream.SparklesBox.tsx",
       "parent": "folder:components/ui",
       "loc": null,
       "isOrphan": false,
@@ -25615,7 +25745,7 @@
       "type": "function",
       "path": "coresurfaces/dreamsurface.EditProfileDream.tsx",
       "parent": "file:coresurfaces/dreamsurface.EditProfileDream.tsx",
-      "loc": 22,
+      "loc": 23,
       "isOrphan": true,
       "exported": true
     },
@@ -25638,7 +25768,7 @@
       "type": "function",
       "path": "coresurfaces/dreamsurface.ViewProfile.tsx",
       "parent": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
-      "loc": 31,
+      "loc": 32,
       "isOrphan": true,
       "exported": true
     },
@@ -48875,7 +49005,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 48,
+      "loc": 49,
       "isOrphan": true,
       "exported": true
     },
@@ -48885,7 +49015,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 372,
+      "loc": 373,
       "isOrphan": true,
       "exported": false
     },
@@ -48895,7 +49025,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 436,
+      "loc": 437,
       "isOrphan": true,
       "exported": false
     },
@@ -48905,7 +49035,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 452,
+      "loc": 453,
       "isOrphan": true,
       "exported": false
     },
@@ -48915,7 +49045,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 467,
+      "loc": 468,
       "isOrphan": true,
       "exported": false
     },
@@ -48925,7 +49055,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 488,
+      "loc": 489,
       "isOrphan": true,
       "exported": false
     },
@@ -48935,7 +49065,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 492,
+      "loc": 493,
       "isOrphan": true,
       "exported": false
     },
@@ -48945,7 +49075,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 511,
+      "loc": 512,
       "isOrphan": true,
       "exported": false
     },
@@ -48955,7 +49085,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 522,
+      "loc": 523,
       "isOrphan": true,
       "exported": false
     },
@@ -48965,7 +49095,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 527,
+      "loc": 528,
       "isOrphan": true,
       "exported": false
     },
@@ -48975,7 +49105,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 557,
+      "loc": 558,
       "isOrphan": true,
       "exported": false
     },
@@ -48985,7 +49115,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 596,
+      "loc": 597,
       "isOrphan": true,
       "exported": false
     },
@@ -48995,7 +49125,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 619,
+      "loc": 620,
       "isOrphan": true,
       "exported": false
     },
@@ -49005,7 +49135,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 629,
+      "loc": 630,
       "isOrphan": true,
       "exported": false
     },
@@ -49015,7 +49145,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 647,
+      "loc": 648,
       "isOrphan": true,
       "exported": false
     },
@@ -49025,7 +49155,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 689,
+      "loc": 690,
       "isOrphan": true,
       "exported": false
     },
@@ -49035,7 +49165,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 697,
+      "loc": 698,
       "isOrphan": true,
       "exported": false
     },
@@ -49045,7 +49175,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 711,
+      "loc": 712,
       "isOrphan": true,
       "exported": false
     },
@@ -49055,7 +49185,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 725,
+      "loc": 726,
       "isOrphan": true,
       "exported": false
     },
@@ -49065,7 +49195,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 733,
+      "loc": 734,
       "isOrphan": true,
       "exported": false
     },
@@ -49075,7 +49205,7 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 741,
+      "loc": 742,
       "isOrphan": true,
       "exported": false
     },
@@ -49085,23 +49215,13 @@
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 742,
+      "loc": 743,
       "isOrphan": true,
       "exported": false
     },
     {
       "id": "function:engins/contentengin/AssetViewport.tsx#sub",
       "label": "sub",
-      "type": "function",
-      "path": "engins/contentengin/AssetViewport.tsx",
-      "parent": "file:engins/contentengin/AssetViewport.tsx",
-      "loc": 743,
-      "isOrphan": true,
-      "exported": false
-    },
-    {
-      "id": "function:engins/contentengin/AssetViewport.tsx#cross",
-      "label": "cross",
       "type": "function",
       "path": "engins/contentengin/AssetViewport.tsx",
       "parent": "file:engins/contentengin/AssetViewport.tsx",
@@ -53637,7 +53757,7 @@
       "type": "function",
       "path": "engins/engin.GameEngin.tsx",
       "parent": "file:engins/engin.GameEngin.tsx",
-      "loc": 215,
+      "loc": 216,
       "isOrphan": true,
       "exported": false
     },
@@ -53647,7 +53767,7 @@
       "type": "function",
       "path": "engins/engin.GameEngin.tsx",
       "parent": "file:engins/engin.GameEngin.tsx",
-      "loc": 222,
+      "loc": 223,
       "isOrphan": true,
       "exported": true
     },
@@ -53657,7 +53777,7 @@
       "type": "function",
       "path": "engins/engin.GameEngin.tsx",
       "parent": "file:engins/engin.GameEngin.tsx",
-      "loc": 230,
+      "loc": 233,
       "isOrphan": true,
       "exported": false
     },
@@ -53667,7 +53787,7 @@
       "type": "function",
       "path": "engins/engin.GameEngin.tsx",
       "parent": "file:engins/engin.GameEngin.tsx",
-      "loc": 2726,
+      "loc": 2729,
       "isOrphan": true,
       "exported": false
     },
@@ -60711,7 +60831,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 34,
+      "loc": 35,
       "isOrphan": false,
       "exported": true
     },
@@ -60721,7 +60841,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 49,
+      "loc": 50,
       "isOrphan": false,
       "exported": true
     },
@@ -60731,7 +60851,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 59,
+      "loc": 60,
       "isOrphan": false,
       "exported": true
     },
@@ -60741,7 +60861,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 66,
+      "loc": 67,
       "isOrphan": false,
       "exported": true
     },
@@ -60751,7 +60871,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 96,
+      "loc": 97,
       "isOrphan": true,
       "exported": false
     },
@@ -60761,7 +60881,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 98,
+      "loc": 99,
       "isOrphan": true,
       "exported": false
     },
@@ -60771,7 +60891,7 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 99,
+      "loc": 100,
       "isOrphan": true,
       "exported": false
     },
@@ -60781,23 +60901,13 @@
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 100,
+      "loc": 101,
       "isOrphan": true,
       "exported": false
     },
     {
       "id": "function:engins/isosurfaceAssetPipeline.ts#dotVec",
       "label": "dotVec",
-      "type": "function",
-      "path": "engins/isosurfaceAssetPipeline.ts",
-      "parent": "file:engins/isosurfaceAssetPipeline.ts",
-      "loc": 101,
-      "isOrphan": true,
-      "exported": false
-    },
-    {
-      "id": "function:engins/isosurfaceAssetPipeline.ts#crossVec",
-      "label": "crossVec",
       "type": "function",
       "path": "engins/isosurfaceAssetPipeline.ts",
       "parent": "file:engins/isosurfaceAssetPipeline.ts",
@@ -64631,6 +64741,16 @@
       "loc": null,
       "isOrphan": false,
       "tags": []
+    },
+    {
+      "id": "function:engins/shared.ts#cross",
+      "label": "cross",
+      "type": "function",
+      "path": "engins/shared.ts",
+      "parent": "file:engins/shared.ts",
+      "loc": 5,
+      "isOrphan": false,
+      "exported": true
     },
     {
       "id": "file:engins/shared.ts",
@@ -83327,6 +83447,11 @@
   ],
   "edges": [
     {
+      "source": "file:components/ui/dream.ShareRow.tsx",
+      "target": "file:components/dream.ProfileShareButton.tsx",
+      "kind": "import"
+    },
+    {
       "source": "file:app/(internal)/idari-console/page.tsx",
       "target": "file:components/dream.panel.ChildSafetyPanel.tsx",
       "kind": "import"
@@ -83523,6 +83648,11 @@
     },
     {
       "source": "file:app/ads/create/page.tsx",
+      "target": "file:components/ui/dream.AdsLink.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/ads/create/page.tsx",
       "target": "file:supabase/client/client.ts",
       "kind": "route-uses"
     },
@@ -83547,6 +83677,11 @@
       "kind": "route-uses"
     },
     {
+      "source": "file:app/ads/create/page.tsx",
+      "target": "file:components/ui/dream.AdsLink.tsx",
+      "kind": "route-uses"
+    },
+    {
       "source": "file:app/ads/page.tsx",
       "target": "file:components/ui/dream.DreamWord.tsx",
       "kind": "import"
@@ -83603,6 +83738,11 @@
     },
     {
       "source": "file:app/ads/slot/[id]/page.tsx",
+      "target": "file:components/ui/dream.AdsLink.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/ads/slot/[id]/page.tsx",
       "target": "file:supabase/server/serverClient.ts",
       "kind": "route-uses"
     },
@@ -83614,6 +83754,11 @@
     {
       "source": "file:app/ads/slot/[id]/page.tsx",
       "target": "file:types/ads.ts",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/ads/slot/[id]/page.tsx",
+      "target": "file:components/ui/dream.AdsLink.tsx",
       "kind": "route-uses"
     },
     {
@@ -89248,6 +89393,11 @@
     },
     {
       "source": "file:app/edit-profiledream/page.tsx",
+      "target": "file:components/ui/dream.BackButton.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/edit-profiledream/page.tsx",
       "target": "file:components/activity/dream.ActivityProfile.tsx",
       "kind": "route-uses"
     },
@@ -89279,6 +89429,11 @@
     {
       "source": "file:app/edit-profiledream/page.tsx",
       "target": "file:components/ui/dream.PickOverlay.tsx",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/edit-profiledream/page.tsx",
+      "target": "file:components/ui/dream.BackButton.tsx",
       "kind": "route-uses"
     },
     {
@@ -91727,6 +91882,11 @@
       "kind": "import"
     },
     {
+      "source": "file:app/settings/controls/dream.ControlsClient.tsx",
+      "target": "file:components/ui/dream.DescBox.tsx",
+      "kind": "import"
+    },
+    {
       "source": "file:app/settings/controls/dream.PositionIndicatorToggle.tsx",
       "target": "file:components/ui/dream.RaisedKnob.tsx",
       "kind": "import"
@@ -91843,6 +92003,11 @@
     },
     {
       "source": "file:app/settings/help/page.tsx",
+      "target": "file:components/ui/dream.DescBox.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/settings/help/page.tsx",
       "target": "file:components/ui/dream.AuthenticatedPageHeader.tsx",
       "kind": "route-uses"
     },
@@ -91854,6 +92019,11 @@
     {
       "source": "file:app/settings/help/page.tsx",
       "target": "file:supabase/client/safeGetUser.ts",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/settings/help/page.tsx",
+      "target": "file:components/ui/dream.DescBox.tsx",
       "kind": "route-uses"
     },
     {
@@ -92128,11 +92298,6 @@
     },
     {
       "source": "file:app/view-profile/page.tsx",
-      "target": "file:components/dream.ProfileShareButton.tsx",
-      "kind": "import"
-    },
-    {
-      "source": "file:app/view-profile/page.tsx",
       "target": "file:components/profile/dream.widget.ProfileWidgetGrid.tsx",
       "kind": "import"
     },
@@ -92154,6 +92319,16 @@
     {
       "source": "file:app/view-profile/page.tsx",
       "target": "file:components/ui/dream.EyeBar.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/view-profile/page.tsx",
+      "target": "file:components/ui/dream.ShareRow.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:app/view-profile/page.tsx",
+      "target": "file:components/ui/dream.DceBox.tsx",
       "kind": "import"
     },
     {
@@ -92163,11 +92338,6 @@
     },
     {
       "source": "file:app/view-profile/page.tsx",
-      "target": "file:components/dream.ProfileShareButton.tsx",
-      "kind": "route-uses"
-    },
-    {
-      "source": "file:app/view-profile/page.tsx",
       "target": "file:components/profile/dream.widget.ProfileWidgetGrid.tsx",
       "kind": "route-uses"
     },
@@ -92189,6 +92359,16 @@
     {
       "source": "file:app/view-profile/page.tsx",
       "target": "file:components/ui/dream.EyeBar.tsx",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/view-profile/page.tsx",
+      "target": "file:components/ui/dream.ShareRow.tsx",
+      "kind": "route-uses"
+    },
+    {
+      "source": "file:app/view-profile/page.tsx",
+      "target": "file:components/ui/dream.DceBox.tsx",
       "kind": "route-uses"
     },
     {
@@ -92417,6 +92597,11 @@
       "kind": "import"
     },
     {
+      "source": "file:components/daydream/dream.CodeDreamIDE.tsx",
+      "target": "file:components/daydream/dream.ZapText.tsx",
+      "kind": "import"
+    },
+    {
       "source": "file:components/daydream/dream.DiffViewer.tsx",
       "target": "file:engins/codeengin/diff/diffUtils.ts",
       "kind": "import"
@@ -92444,6 +92629,11 @@
     {
       "source": "file:components/daydream/dream.LabDreamIDE.tsx",
       "target": "file:utils/shared.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:components/daydream/dream.LabDreamIDE.tsx",
+      "target": "file:components/daydream/dream.ZapText.tsx",
       "kind": "import"
     },
     {
@@ -94662,6 +94852,11 @@
       "kind": "import"
     },
     {
+      "source": "file:components/panels/dream.panel.HelpPanel.tsx",
+      "target": "file:components/ui/dream.DescBox.tsx",
+      "kind": "import"
+    },
+    {
       "source": "file:components/panels/dream.panel.MarketplacePanel.tsx",
       "target": "file:components/marketplace/dream.MarketplaceListingCard.tsx",
       "kind": "import"
@@ -94774,6 +94969,11 @@
     {
       "source": "file:components/panels/dream.panel.SettingsPanel.tsx",
       "target": "file:supabase/client/safeGetUser.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:components/panels/dream.panel.SettingsPanel.tsx",
+      "target": "file:components/ui/dream.DescBox.tsx",
       "kind": "import"
     },
     {
@@ -95432,8 +95632,8 @@
       "kind": "import"
     },
     {
-      "source": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
-      "target": "file:components/dream.ProfileShareButton.tsx",
+      "source": "file:coresurfaces/dreamsurface.EditProfileDream.tsx",
+      "target": "file:components/ui/dream.BackButton.tsx",
       "kind": "import"
     },
     {
@@ -95459,6 +95659,16 @@
     {
       "source": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
       "target": "file:components/ui/dream.EyeBar.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
+      "target": "file:components/ui/dream.ShareRow.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:coresurfaces/dreamsurface.ViewProfile.tsx",
+      "target": "file:components/ui/dream.DceBox.tsx",
       "kind": "import"
     },
     {
@@ -103002,6 +103212,11 @@
       "kind": "import"
     },
     {
+      "source": "file:engins/contentengin/AssetViewport.tsx",
+      "target": "file:engins/shared.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:engins/contentengin/ImplicitAssetWorkspace.tsx",
       "target": "file:engins/contentengin/AssetViewport.tsx",
       "kind": "import"
@@ -105243,6 +105458,11 @@
     },
     {
       "source": "file:engins/isosurfaceAssetPipeline.ts",
+      "target": "file:engins/shared.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/isosurfaceAssetPipeline.ts",
       "target": "file:engins/contentengin/assetTypes.ts",
       "kind": "import"
     },
@@ -105994,6 +106214,11 @@
     {
       "source": "file:engins/rulesets/useEnginWorkflow.ts",
       "target": "file:engins/rulesets/workflowEngine.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/shared.ts",
+      "target": "file:engins/isosurfaceDualContouring.ts",
       "kind": "import"
     },
     {
@@ -109493,6 +109718,11 @@
     },
     {
       "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/daydream/dream.ZapText.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
       "target": "file:components/daydream/dreamsurface.daydream.BrandDaydream.tsx",
       "kind": "import"
     },
@@ -110663,12 +110893,32 @@
     },
     {
       "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.AdsLink.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
       "target": "file:components/ui/dream.ArrowLink.tsx",
       "kind": "import"
     },
     {
       "source": "file:src/engin/generated/surfaces.ts",
       "target": "file:components/ui/dream.AuthenticatedPageHeader.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.BackButton.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.DceBox.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.DescBox.tsx",
       "kind": "import"
     },
     {
@@ -110704,6 +110954,11 @@
     {
       "source": "file:src/engin/generated/surfaces.ts",
       "target": "file:components/ui/dream.RaisedKnob.tsx",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/surfaces.ts",
+      "target": "file:components/ui/dream.ShareRow.tsx",
       "kind": "import"
     },
     {
@@ -120677,6 +120932,11 @@
       "kind": "call"
     },
     {
+      "source": "file:engins/contentengin/AssetViewport.tsx",
+      "target": "function:engins/shared.ts#cross",
+      "kind": "call"
+    },
+    {
       "source": "file:engins/contentengin/ImplicitAssetWorkspace.tsx",
       "target": "function:engins/contentengin/useImplicitAssetWorkspace.ts#useImplicitAssetWorkspace",
       "kind": "call"
@@ -122379,6 +122639,11 @@
     {
       "source": "file:engins/isosurfaceAssetPipeline.ts",
       "target": "function:engins/gameengin/games/madmaxi-wildfall-world.ts#clamp",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/isosurfaceAssetPipeline.ts",
+      "target": "function:engins/shared.ts#cross",
       "kind": "call"
     },
     {

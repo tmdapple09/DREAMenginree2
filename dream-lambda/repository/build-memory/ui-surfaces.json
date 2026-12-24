@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:54:55.378Z",
+  "generated_at": "2026-12-24T22:58:56.521Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 124,
   "surfaces": [
@@ -84,14 +84,24 @@
       "path": "/ads/create",
       "file": "app/ads/create/page.tsx",
       "component": "CreateAdSlotPage",
-      "imports": []
+      "imports": [
+        {
+          "name": "AdsLink",
+          "from": "@/components/ui/dream.AdsLink"
+        }
+      ]
     },
     {
       "type": "page",
       "path": "/ads/slot/[id]",
       "file": "app/ads/slot/[id]/page.tsx",
       "component": "AdSlotPage",
-      "imports": []
+      "imports": [
+        {
+          "name": "AdsLink",
+          "from": "@/components/ui/dream.AdsLink"
+        }
+      ]
     },
     {
       "type": "page",
@@ -511,6 +521,10 @@
         {
           "name": "PickOverlay",
           "from": "@/components/ui/dream.PickOverlay"
+        },
+        {
+          "name": "BackButton",
+          "from": "@/components/ui/dream.BackButton"
         }
       ]
     },
@@ -1370,6 +1384,10 @@
         {
           "name": "AuthenticatedPageHeader",
           "from": "@/components/ui/dream.AuthenticatedPageHeader"
+        },
+        {
+          "name": "DescBox",
+          "from": "@/components/ui/dream.DescBox"
         }
       ]
     },
@@ -1470,16 +1488,20 @@
           "from": "@/components/activity/dream.ActivityProfile"
         },
         {
-          "name": "ProfileShareButton",
-          "from": "@/components/dream.ProfileShareButton"
-        },
-        {
           "name": "DreamWord",
           "from": "@/components/ui/dream.DreamWord"
         },
         {
           "name": "EyeBar",
           "from": "@/components/ui/dream.EyeBar"
+        },
+        {
+          "name": "ShareRow",
+          "from": "@/components/ui/dream.ShareRow"
+        },
+        {
+          "name": "DceBox",
+          "from": "@/components/ui/dream.DceBox"
         }
       ]
     },

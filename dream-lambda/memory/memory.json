@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 121,
+ "rounds": 122,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -35,7 +35,13 @@
   "share NAV_ITEMS a3a26a48e1c138e7": "that file is taken",
   "share NAV_ITEMS 9bb5f15e4cf29c1a": "that file is taken",
   "share NAV_ITEMS 860253a7e8a7814b": "that file is taken",
-  "share NAV_ITEMS 185ebddbea0d39bd": "that file is taken"
+  "share NAV_ITEMS 185ebddbea0d39bd": "that file is taken",
+  "fold c8b5aff9733de258": "each one is kept apart by a key",
+  "fold dac9d2a9272eb541": "did not compile: engins/renderengin/core.ts: Type 'number[]' is not assignable to type 'Vec3'.   Target requires 3 element(s) but source may have fewer.",
+  "fold 2ca57e0d025dec38": "leans on a private type",
+  "share RUNTIME_PATHS b05fdd909cbcf463": "leans on something private",
+  "fold ee11299917aa86cb": "each one is kept apart by a key",
+  "share LIBRARY_SPOTLIGHT 4021d614967256c6": "leans on something private"
  },
  "jobs": {
   "write": {
@@ -51,20 +57,20 @@
    "kept": 3
   },
   "share function": {
-   "tried": 15,
-   "kept": 15
+   "tried": 16,
+   "kept": 16
   },
   "fold jsx": {
-   "tried": 10,
-   "kept": 10
+   "tried": 17,
+   "kept": 17
   },
   "fold sum": {
-   "tried": 12,
-   "kept": 11
+   "tried": 14,
+   "kept": 12
   },
   "fold style": {
-   "tried": 15,
-   "kept": 15
+   "tried": 18,
+   "kept": 18
   },
   "share hook": {
    "tried": 1,
@@ -164,6 +170,18 @@
    ],
    "asked": 55,
    "size": 722024
+  },
+  {
+   "round": 122,
+   "first": 0.479,
+   "ten": 0.9054,
+   "bits": 2.9986,
+   "kept": 12,
+   "grew": [
+    "the file it is in → files that lean on those → files those lean on → files those lean on → the parts in there → parts they use"
+   ],
+   "asked": 55,
+   "size": 721632
   }
  ],
  "made": [
@@ -938,6 +956,121 @@
     "app/view-profile/page.tsx",
     "coresurfaces/dreamsurface.ViewProfile.tsx"
    ]
+  },
+  {
+   "round": 122,
+   "how": "share cross 87e4ef1c867c5ddb",
+   "what": "`cross` was written out 2 times. Now it is written once, in `engins/shared.ts`.",
+   "files": [
+    "engins/shared.ts",
+    "engins/contentengin/AssetViewport.tsx",
+    "engins/isosurfaceAssetPipeline.ts"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold b41da6782394455a",
+   "what": "Wrote `PrincipleGrid` in `app/about/page.tsx`. The same code was written out in 2 places in one file; they all use it now.",
+   "files": [
+    "app/about/page.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold 3dddea125dffb4be",
+   "what": "Wrote `ZapText` in `components/daydream/dream.ZapText.tsx`. The same code was written out in 4 places in 2 files; they all use it now.",
+   "files": [
+    "components/daydream/dream.ZapText.tsx",
+    "components/daydream/dream.CodeDreamIDE.tsx",
+    "components/daydream/dream.LabDreamIDE.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold 21486aa5818fa3f0",
+   "what": "Wrote `DescBox` in `components/ui/dream.DescBox.tsx`. The same code was written out in 4 places in 4 files; they all use it now.",
+   "files": [
+    "components/ui/dream.DescBox.tsx",
+    "app/settings/controls/dream.ControlsClient.tsx",
+    "app/settings/help/page.tsx",
+    "components/panels/dream.panel.HelpPanel.tsx",
+    "components/panels/dream.panel.SettingsPanel.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold 502bafc83a6b4f08",
+   "what": "Wrote `wideInputStyle` in `utils/shared.ts`. The same code was written out in 4 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/daydream/music/upload/page.tsx",
+    "app/lab/new/page.tsx",
+    "app/shop/sell/page.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold df3326a88b5674dd",
+   "what": "Wrote `matchedOf` in `engins/codeengin/diff/aiEditEngine.ts`. The same code was written out in 4 places in one file; they all use it now.",
+   "files": [
+    "engins/codeengin/diff/aiEditEngine.ts"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold b17df07334410343",
+   "what": "Wrote `BackButton` in `components/ui/dream.BackButton.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.BackButton.tsx",
+    "app/edit-profiledream/page.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold 463ec3b77393370b",
+   "what": "Wrote `ShareRow` in `components/ui/dream.ShareRow.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.ShareRow.tsx",
+    "app/view-profile/page.tsx",
+    "coresurfaces/dreamsurface.ViewProfile.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold 3ccbf21c2f0656e7",
+   "what": "Wrote `AdsLink` in `components/ui/dream.AdsLink.tsx`. The same code was written out in 4 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.AdsLink.tsx",
+    "app/ads/create/page.tsx",
+    "app/ads/slot/[id]/page.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold 9206e72214facc47",
+   "what": "Wrote `boldTextStyle` in `components/daydream/dream.CodeDreamIDE.tsx`. The same code was written out in 6 places in one file; they all use it now.",
+   "files": [
+    "components/daydream/dream.CodeDreamIDE.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold 671d5f0bca1077e9",
+   "what": "Wrote `DceBox` in `components/ui/dream.DceBox.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.DceBox.tsx",
+    "app/view-profile/page.tsx",
+    "coresurfaces/dreamsurface.ViewProfile.tsx"
+   ]
+  },
+  {
+   "round": 122,
+   "how": "fold f25c459bd88e0397",
+   "what": "Wrote `capsBoldTextStyle` in `engins/engin.GameEngin.tsx`. The same code was written out in 5 places in one file; they all use it now.",
+   "files": [
+    "engins/engin.GameEngin.tsx"
+   ]
   }
  ],
  "grown": [
@@ -1001,6 +1134,14 @@
    "word goes with part",
    "part used by file",
    "file holds part"
+  ],
+  [
+   "file",
+   "file leaned on by file",
+   "file leans on file",
+   "file leans on file",
+   "file holds part",
+   "part uses part"
   ]
  ],
  "neurons_refused": {
@@ -1009,7 +1150,7 @@
   "file > file leans on file > file leaned on by file > file holds part": 1
  },
  "known": {
-  "print": "9b93a5071f323948",
+  "print": "b0cafdae8c7f718c",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -1028,16 +1169,16 @@
   ]
  },
  "built": {
-  "print": "9b93a5071f323948",
+  "print": "b0cafdae8c7f718c",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 440,
+ "tick": 480,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 440
+ "tick16": 480
 }

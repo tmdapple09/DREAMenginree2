@@ -119,3 +119,5 @@ export const enginRowStyle: CSSProperties = {
   gap: 8,
   marginBottom: 10,
 };
+
+export const wideInputStyle: CSSProperties = { width: '100%', padding: '11px 14px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 };

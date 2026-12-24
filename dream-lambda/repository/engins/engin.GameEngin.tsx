@@ -82,6 +82,7 @@ import { toErrorMessage } from '@/utils/index';
 import { dispatchRenderHandoff } from '@/engins/renderengin';
 import { newId } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
+import type { CSSProperties } from 'react';
 
 
 
@@ -227,6 +228,8 @@ export default function GameEngin(props: Props ){
     </ArtifactSlot>
   );
 }
+
+const capsBoldTextStyle: CSSProperties = { fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 };
 
 function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
   const gameBridge = useGameEnginBridge();
@@ -1250,7 +1253,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
 
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,0.84fr)]" style={{ marginBottom: 12 }}>
               <div style={{ borderRadius: 16, padding: '12px 14px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(125,211,252,0.12)' }}>
-                <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 }}>
+                <div style={capsBoldTextStyle}>
                   Now Playing Deck
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -1265,7 +1268,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
               </div>
 
               <div style={{ borderRadius: 16, padding: '12px 14px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(125,211,252,0.12)' }}>
-                <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 }}>
+                <div style={capsBoldTextStyle}>
                   Engine Status
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -1366,7 +1369,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
 
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]" style={{ marginTop: 14, marginBottom: 12 }}>
               <div style={{ borderRadius: 18, padding: '12px 14px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(125,211,252,0.12)' }}>
-                <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 }}>
+                <div style={capsBoldTextStyle}>
                   Launch Modes
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -1390,7 +1393,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
               </div>
 
               <div style={{ borderRadius: 18, padding: '12px 14px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(125,211,252,0.12)' }}>
-                <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 }}>
+                <div style={capsBoldTextStyle}>
                   Engine Capabilities
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -1415,7 +1418,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
             </div>
 
             <div style={{ marginTop: 14, borderRadius: 18, padding: '14px 16px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(125,211,252,0.14)' }}>
-              <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 }}>
+              <div style={capsBoldTextStyle}>
                 Side B session contract
               </div>
               <div style={{ fontSize: 12, color: 'rgba(220,235,255,0.82)', lineHeight: 1.7 }}>

@@ -6,6 +6,7 @@ import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import PositionIndicatorToggle from './dream.PositionIndicatorToggle';
 import { Toggle } from '@/components/ui/dream.Toggle';
 import { ArrowLink } from '@/components/ui/dream.ArrowLink';
+import { DescBox } from '@/components/ui/dream.DescBox';
 
 
 
@@ -93,10 +94,7 @@ export default function ControlsClient( ){
             </p>
             {rows.map(({ key, label, desc }) => (
               <div key={key} className="de-row">
-                <div style={{ flex: 1 }}>
-                  <div className="text-sm font-semibold" style={{ color: 'var(--de-heading)' }}>{label}</div>
-                  <div className="text-xs" style={{ color: 'var(--de-text-dim)' }}>{desc}</div>
-                </div>
+                <DescBox label={label} desc={desc} />
                 <Toggle value={settings[key]} onToggle={() => toggle(key)} label={label} />
               </div>
             ))}

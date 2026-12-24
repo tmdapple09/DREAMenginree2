@@ -1,4 +1,3 @@
-import ProfileShareButton from '@/components/dream.ProfileShareButton';
 import ProfileWidgetGrid, { DEFAULT_DREAMS, type ProfileDream } from '@/components/profile/dream.widget.ProfileWidgetGrid';
 import DreamWord from '@/components/ui/dream.DreamWord';
 import { createServerClient } from '@/supabase/server/serverClient';
@@ -9,6 +8,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { EyeBar } from '@/components/ui/dream.EyeBar';
+import { ShareRow } from '@/components/ui/dream.ShareRow';
+import { DceBox } from '@/components/ui/dream.DceBox';
 
 export const metadata = {
   title: 'ViewProfile – DREAMengin',
@@ -198,29 +199,7 @@ export default async function ViewProfilePage( ){
         <h1 style={{ fontSize: 22, fontWeight: 800, color: '#1a1a1a', margin: 0 }}>
           {handle ? `@${handle}` : 'My Profile'}
         </h1>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <ProfileShareButton />
-          <Link
-            href="/edit-profiledream"
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: '50%',
-              background: 'rgba(255,255,255,0.75)',
-              border: '1.5px solid rgba(0,0,0,0.1)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 14,
-              textDecoration: 'none',
-              color: '#666',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-            }}
-            title="Return to EditProfileDream"
-          >
-            <Pencil size={14} />
-          </Link>
-        </div>
+        <ShareRow />
       </div>
 
       
@@ -296,29 +275,7 @@ export default async function ViewProfilePage( ){
       </div>
 
       
-      <div style={{ textAlign: 'center', marginTop: 24 }}>
-        <Link href="/homedream" style={{ textDecoration: 'none' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 56,
-              height: 56,
-              borderRadius: '50%',
-              background: 'linear-gradient(135deg, #c8981a, #e0b830)',
-              boxShadow: '0 4px 20px rgba(200,152,26,0.45)',
-              fontSize: 24,
-              color: '#fff',
-              fontWeight: 800,
-              cursor: 'pointer',
-            }}
-            title="Go to HomeDream"
-          >
-            ∞
-          </div>
-        </Link>
-      </div>
+      <DceBox />
     </div>
   );
 }

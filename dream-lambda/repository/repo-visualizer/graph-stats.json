@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-24T22:54:56.652Z",
-  "totalFiles": 2325,
-  "totalNodes": 8357,
-  "totalEdges": 9026,
-  "totalFunctionAndClassNodes": 4939,
-  "orphanCount": 4169,
+  "generatedAt": "2026-12-24T22:58:57.825Z",
+  "totalFiles": 2331,
+  "totalNodes": 8369,
+  "totalEdges": 9055,
+  "totalFunctionAndClassNodes": 4945,
+  "orphanCount": 4173,
   "countsByType": {
     "folder": 640,
-    "function": 4667,
-    "tsx": 353,
+    "function": 4673,
+    "tsx": 359,
     "file": 82,
     "doc": 243,
     "config": 290,
@@ -27,7 +27,7 @@
   "topConnected": [
     {
       "id": "file:src/engin/generated/surfaces.ts",
-      "degree": 599,
+      "degree": 605,
       "label": "surfaces.ts",
       "type": "ts",
       "path": "src/engin/generated/surfaces.ts"

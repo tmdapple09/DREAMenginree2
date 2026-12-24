@@ -18,6 +18,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { dimButtonStyle } from '@/utils/shared';
 import type { CSSProperties } from 'react';
+import { ZapText } from '@/components/daydream/dream.ZapText';
 
 const VIZ_TYPES: Array<{ id: VizType; label: string; desc: string }> = [
   {
@@ -593,17 +594,7 @@ export default function LabDreamIDE() {
                 }}
               >
                 {liveMode ? (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      color: "#f59e0b",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 4,
-                    }}
-                  >
-                    <Zap className="w-3.5 h-3.5" /> Auto-run on change
-                  </span>
+                  <ZapText />
                 ) : (
                   <button
                     type="button"
@@ -832,17 +823,7 @@ export default function LabDreamIDE() {
                 }}
               >
                 {liveMode ? (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      color: "#f59e0b",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 4,
-                    }}
-                  >
-                    <Zap className="w-3.5 h-3.5" /> Auto-run on change
-                  </span>
+                  <ZapText />
                 ) : (
                   <button
                     type="button"

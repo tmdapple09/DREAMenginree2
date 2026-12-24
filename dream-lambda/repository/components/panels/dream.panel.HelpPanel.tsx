@@ -4,6 +4,7 @@ import { useDreamSystem } from '@/dreamdmbar/runtime/DreamSystemContext';
 import { BookOpen, HelpCircle, MessageCircle, Wand2 } from 'lucide-react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { headerStyle } from '@/components/panels/shared';
+import { DescBox } from '@/components/ui/dream.DescBox';
 
 
 
@@ -43,10 +44,7 @@ export default function HelpPanel( ){
             {GUIDES.map(({ icon, title, desc }) => (
               <div key={title} className="de-row">
                 <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(42,138,184,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>{icon}</div>
-                <div style={{ flex: 1 }}>
-                  <div className="text-sm font-semibold" style={{ color: 'var(--de-heading)' }}>{title}</div>
-                  <div className="text-xs" style={{ color: 'var(--de-text-dim)' }}>{desc}</div>
-                </div>
+                <DescBox label={title} desc={desc} />
               </div>
             ))}
           </div>

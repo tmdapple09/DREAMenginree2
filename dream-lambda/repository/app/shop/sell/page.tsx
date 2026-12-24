@@ -12,6 +12,7 @@ import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import { capsTextStyle } from '@/utils/shared';
 import { dollarSignStyle } from '@/utils/shared';
 import { inputStyle } from '@/utils/shared';
+import { wideInputStyle } from '@/utils/shared';
 
 const SHOP_SELL_DRAFT_KEY = 'de:shop:sell-draft';
 
@@ -116,7 +117,7 @@ export default function SellItemPage( ){
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter item title"
                   required
-                  style={{ width: '100%', padding: '11px 14px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                  style={wideInputStyle}
                 />
               </label>
 

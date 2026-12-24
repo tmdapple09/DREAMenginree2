@@ -458,6 +458,15 @@ export interface BuildPreviewOptions {
 }
 
 
+function matchedOf(matches: ScopeMatch[], activeCell: EditableCell, bounds: { start: number; end: number; }) {
+  return matches.push({
+    cellId: activeCell.id,
+    start: bounds.start, end: bounds.end,
+    matched: activeCell.code.slice(bounds.start, bounds.end),
+    lineNo: lineNumberAt(activeCell.code, bounds.start),
+  });
+}
+
 export function buildEditPreview(opts: BuildPreviewOptions): EditPreview {
   const { cells, activeCellId, cursorOffset, scope, target, replacement } = opts;
   const activeCell = cells.find((c) => c.id === activeCellId) ?? cells[0];
@@ -471,12 +480,7 @@ export function buildEditPreview(opts: BuildPreviewOptions): EditPreview {
         ? findFirstOccurrence(activeCell.code, target)
         : wordBoundsAt(activeCell.code, cursorOffset);
       if (bounds && bounds.start !== bounds.end) {
-        matches.push({
-          cellId: activeCell.id,
-          start: bounds.start, end: bounds.end,
-          matched: activeCell.code.slice(bounds.start, bounds.end),
-          lineNo: lineNumberAt(activeCell.code, bounds.start),
-        });
+        matchedOf(matches, activeCell, bounds);
       }
       break;
     }
@@ -484,12 +488,7 @@ export function buildEditPreview(opts: BuildPreviewOptions): EditPreview {
     case 'line': {
       if (!activeCell) break;
       const bounds = lineBoundsAt(activeCell.code, cursorOffset);
-      matches.push({
-        cellId: activeCell.id,
-        start: bounds.start, end: bounds.end,
-        matched: activeCell.code.slice(bounds.start, bounds.end),
-        lineNo: lineNumberAt(activeCell.code, bounds.start),
-      });
+      matchedOf(matches, activeCell, bounds);
       break;
     }
 
@@ -497,12 +496,7 @@ export function buildEditPreview(opts: BuildPreviewOptions): EditPreview {
       if (!activeCell) break;
       const bounds = blockBoundsAt(activeCell.code, cursorOffset);
       if (bounds) {
-        matches.push({
-          cellId: activeCell.id,
-          start: bounds.start, end: bounds.end,
-          matched: activeCell.code.slice(bounds.start, bounds.end),
-          lineNo: lineNumberAt(activeCell.code, bounds.start),
-        });
+        matchedOf(matches, activeCell, bounds);
       }
       break;
     }
@@ -511,12 +505,7 @@ export function buildEditPreview(opts: BuildPreviewOptions): EditPreview {
       if (!activeCell) break;
       const bounds = functionBoundsAt(activeCell.code, cursorOffset);
       if (bounds) {
-        matches.push({
-          cellId: activeCell.id,
-          start: bounds.start, end: bounds.end,
-          matched: activeCell.code.slice(bounds.start, bounds.end),
-          lineNo: lineNumberAt(activeCell.code, bounds.start),
-        });
+        matchedOf(matches, activeCell, bounds);
       }
       break;
     }

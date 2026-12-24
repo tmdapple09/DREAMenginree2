@@ -1,5 +1,6 @@
 import { createSphereSDF, meshToSnapshot, runDualContouring, type Mesh, type MeshDiagnostics, type Vec3 } from '@/engins/isosurfaceDualContouring';
 import { clamp } from '@/engins/gameengin/games/madmaxi-wildfall-world';
+import { cross as crossVec } from '@/engins/shared';
 export { meshToSnapshot, validateMesh } from '@/engins/isosurfaceDualContouring';
 import type { DomainObject } from '@/engins/contentengin/assetTypes';
 import { scanMeshForGameReadiness, type IntrinsicAssetScanReport } from '@/engins/contentengin/scan/intrinsicAssetScanner';
@@ -99,7 +100,6 @@ function addVec(a: Vec3, b: Vec3): Vec3 { return { x: a.x + b.x, y: a.y + b.y, z
 function subVec(a: Vec3, b: Vec3): Vec3 { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
 function mulVec(a: Vec3, s: number): Vec3 { return { x: a.x * s, y: a.y * s, z: a.z * s }; }
 function dotVec(a: Vec3, b: Vec3): number { return a.x * b.x + a.y * b.y + a.z * b.z; }
-function crossVec(a: Vec3, b: Vec3): Vec3 { return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x }; }
 function lenSq(v: Vec3): number { return dotVec(v, v); }
 function normalize(v: Vec3): Vec3 { const l = Math.sqrt(lenSq(v)); return l <= 1e-12 ? { ...ZERO } : mulVec(v, 1 / l); }
 function distance(a: Vec3, b: Vec3): number { return Math.sqrt(lenSq(subVec(a, b))); }

@@ -19,6 +19,7 @@ import {
     User
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { DescBox } from '@/components/ui/dream.DescBox';
 
 
 
@@ -144,10 +145,7 @@ export default function SettingsPanel( ){
                 <div style={{ width: 38, height: 38, borderRadius: 10, background: iconBg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: `0 2px 8px ${iconBg}40` }}>
                   <Icon className="w-4 h-4 text-white" />
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div className="text-sm font-semibold" style={{ color: 'var(--de-heading)' }}>{label}</div>
-                  <div className="text-xs" style={{ color: 'var(--de-text-dim)' }}>{desc}</div>
-                </div>
+                <DescBox label={label} desc={desc} />
                 <ChevronRight className="w-4 h-4" style={{ color: 'var(--de-text-dim)', opacity: 0.5 }} />
               </button>
             ))}

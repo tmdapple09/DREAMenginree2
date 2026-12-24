@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T22:54:55.765Z",
+  "generatedAt": "2026-12-24T22:58:56.924Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 316,
+    "surface": 322,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -2835,6 +2835,15 @@
       ]
     },
     {
+      "id": "components/daydream/dream.ZapText",
+      "slot": "surface",
+      "path": "components/daydream/dream.ZapText.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ZapText"
+      ]
+    },
+    {
       "id": "components/daydream/dreamsurface.daydream.BrandDaydream",
       "slot": "surface",
       "path": "components/daydream/dreamsurface.daydream.BrandDaydream.tsx",
@@ -5379,6 +5388,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.AdsLink",
+      "slot": "surface",
+      "path": "components/ui/dream.AdsLink.tsx",
+      "engine": "Universal",
+      "exports": [
+        "AdsLink"
+      ]
+    },
+    {
       "id": "components/ui/dream.ArrowLink",
       "slot": "surface",
       "path": "components/ui/dream.ArrowLink.tsx",
@@ -5394,6 +5412,33 @@
       "engine": "Universal",
       "exports": [
         "default"
+      ]
+    },
+    {
+      "id": "components/ui/dream.BackButton",
+      "slot": "surface",
+      "path": "components/ui/dream.BackButton.tsx",
+      "engine": "Universal",
+      "exports": [
+        "BackButton"
+      ]
+    },
+    {
+      "id": "components/ui/dream.DceBox",
+      "slot": "surface",
+      "path": "components/ui/dream.DceBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "DceBox"
+      ]
+    },
+    {
+      "id": "components/ui/dream.DescBox",
+      "slot": "surface",
+      "path": "components/ui/dream.DescBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "DescBox"
       ]
     },
     {
@@ -5461,6 +5506,15 @@
       "engine": "Universal",
       "exports": [
         "RaisedKnob"
+      ]
+    },
+    {
+      "id": "components/ui/dream.ShareRow",
+      "slot": "surface",
+      "path": "components/ui/dream.ShareRow.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ShareRow"
       ]
     },
     {
@@ -10488,6 +10542,7 @@
       "path": "engins/shared.ts",
       "engine": "Universal",
       "exports": [
+        "cross",
         "rowStyle"
       ]
     },

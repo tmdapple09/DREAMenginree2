@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { capsTextStyle } from '@/utils/shared';
+import { wideInputStyle } from '@/utils/shared';
 
 
 
@@ -129,7 +130,7 @@ export default function NewProjectPage( ){
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="My Awesome Project"
                   required
-                  style={{ width: '100%', padding: '11px 14px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                  style={wideInputStyle}
                 />
               </label>
 

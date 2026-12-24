@@ -23,6 +23,21 @@ import type { CSSProperties } from 'react';
 
 const glassCardStyle: CSSProperties = { background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" };
 
+function PrincipleGrid({ widgetSystem }: { widgetSystem: readonly { title: string; description: string; }[] }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+      {widgetSystem.map((principle) => (
+        <div key={principle.title} style={glassCardStyle}>
+          <div className="de-widget-body">
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: 'rgba(220,235,255,0.95)', marginBottom: 6 }}>{principle.title}</h3>
+            <p style={{ fontSize: 13, color: 'rgba(165,195,235,0.65)', lineHeight: 1.6 }}>{principle.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function AboutPage( ){
 
   const features = [
@@ -226,31 +241,13 @@ export default function AboutPage( ){
         
         <section className="mb-12">
           <h2 style={{ fontSize: 22, fontWeight: 800, color: 'rgba(220,235,255,0.95)', marginBottom: 20, textAlign: 'center' }}>How it feels to use</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-            {navigationPrinciples.map((principle) => (
-              <div key={principle.title} style={glassCardStyle}>
-                <div className="de-widget-body">
-                  <h3 style={{ fontSize: 14, fontWeight: 700, color: 'rgba(220,235,255,0.95)', marginBottom: 6 }}>{principle.title}</h3>
-                  <p style={{ fontSize: 13, color: 'rgba(165,195,235,0.65)', lineHeight: 1.6 }}>{principle.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <PrincipleGrid widgetSystem={navigationPrinciples} />
         </section>
 
         
         <section className="mb-12">
           <h2 style={{ fontSize: 22, fontWeight: 800, color: 'rgba(220,235,255,0.95)', marginBottom: 20, textAlign: 'center' }}>Tools that fit your space</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-            {widgetSystem.map((item) => (
-              <div key={item.title} style={glassCardStyle}>
-                <div className="de-widget-body">
-                  <h3 style={{ fontSize: 14, fontWeight: 700, color: 'rgba(220,235,255,0.95)', marginBottom: 6 }}>{item.title}</h3>
-                  <p style={{ fontSize: 13, color: 'rgba(165,195,235,0.65)', lineHeight: 1.6 }}>{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <PrincipleGrid widgetSystem={widgetSystem} />
         </section>
 
         

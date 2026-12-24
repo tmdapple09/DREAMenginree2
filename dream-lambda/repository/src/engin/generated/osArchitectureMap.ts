@@ -23,7 +23,7 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 316,
+  "surface": 322,
   "route-surface": 277,
   "dreamsurface": 15,
   "engin": 279,
@@ -391,7 +391,7 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 316,
+    "surface": 322,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -2301,6 +2301,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/daydream/dream.ZapText",
+      "slot": "surface",
+      "path": "components/daydream/dream.ZapText.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/daydream/dreamsurface.daydream.BrandDaydream",
       "slot": "surface",
       "path": "components/daydream/dreamsurface.daydream.BrandDaydream.tsx",
@@ -3795,6 +3801,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.AdsLink",
+      "slot": "surface",
+      "path": "components/ui/dream.AdsLink.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.ArrowLink",
       "slot": "surface",
       "path": "components/ui/dream.ArrowLink.tsx",
@@ -3804,6 +3816,24 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.AuthenticatedPageHeader",
       "slot": "surface",
       "path": "components/ui/dream.AuthenticatedPageHeader.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.BackButton",
+      "slot": "surface",
+      "path": "components/ui/dream.BackButton.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.DceBox",
+      "slot": "surface",
+      "path": "components/ui/dream.DceBox.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.DescBox",
+      "slot": "surface",
+      "path": "components/ui/dream.DescBox.tsx",
       "engine": "Universal"
     },
     {
@@ -3846,6 +3876,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.RaisedKnob",
       "slot": "surface",
       "path": "components/ui/dream.RaisedKnob.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.ShareRow",
+      "slot": "surface",
+      "path": "components/ui/dream.ShareRow.tsx",
       "engine": "Universal"
     },
     {
@@ -6617,7 +6653,7 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 316 |
+| surface | 322 |
 | route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 279 |

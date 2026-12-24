@@ -5,6 +5,7 @@ import { BookOpen, HelpCircle, MessageCircle, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import { DescBox } from '@/components/ui/dream.DescBox';
 
 
 
@@ -63,10 +64,7 @@ export default async function HelpPage( ){
                 <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(42,138,184,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }}>
                   {icon}
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div className="text-sm font-semibold" style={{ color: 'var(--de-heading)' }}>{title}</div>
-                  <div className="text-xs" style={{ color: 'var(--de-text-dim)' }}>{desc}</div>
-                </div>
+                <DescBox label={title} desc={desc} />
               </div>
             ))}
           </div>
