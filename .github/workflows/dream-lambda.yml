@@ -40,10 +40,21 @@
 #   16 optics                the code travels like a pulse down a fibre, spreading and
 #                            holding together
 #
-# Each round it chooses how to build itself (practise, grow quantum units, change its step
-# size), keeps the round only if it got better on files it never trained on, and otherwise
-# puts everything back. At the end of a run it changes the copy where it has proved
-# reliable: broken references, and names that do not fit the code around them.
+# Each round it chooses how to build itself: practise, grow quantum units, change its step
+# size, or follow the straightest path in the geometry of its own answers. Every round is
+# kept, better or worse, so it can go through worse to get past where it is stuck; its best
+# version so far is kept beside it, and only that version works on the copy. Each round is
+# also scored against a twin of the same size that never practised, and the log records how
+# straight its path through learning was, so the idea that information follows the
+# straightest path its geometry allows is tested on every run.
+#
+# It also rewrites its own program, by the rules proved in DREAM16_Fusion: which parts it
+# runs, which of the sixteen equations are wired in, how the pulse is sent, how long its
+# thought settles, and where its search for a better program starts. A rewrite is kept only
+# if it gets more hidden code right, by more than luck, and no worse on either protected
+# set of files. Every earlier program is saved. At the end of a run it changes the copy
+# where it has proved reliable: broken references, and names that do not fit the code
+# around them.
 
 name: DREAM Lambda
 
@@ -51,7 +62,7 @@ on:
   workflow_dispatch:
     inputs:
       rounds:
-        description: How many rounds to run (about a minute and a half each)
+        description: How many rounds to run (about two and a half minutes each)
         type: number
         default: 8
 
@@ -414,9 +425,10 @@ jobs:
                               for i, toks in self.tokens.items()}
                   code = [i for i, a in self.ids.items() if repo.files[i].endswith(CODE) and len(a) >= 16]
                   held = {i for i in code if zlib.crc32(repo.files[i].encode()) % 10 == 0}
-                  self.exam_files = sorted(held)
-                  self.train_files = [i for i in code if i not in held]
-                  self.bag_files = [i for i in self.ids if i not in held and len(self.ids[i])]
+                  check = {i for i in code if zlib.crc32(repo.files[i].encode()) % 10 == 1}   # for judging rewrites of its program
+                  self.exam_files, self.check_files = sorted(held), sorted(check)
+                  self.train_files = [i for i in code if i not in held and i not in check]
+                  self.bag_files = [i for i in self.ids if i not in held and i not in check and len(self.ids[i])]
                   rows, cols, vals = [], [], []
                   for i, a in self.ids.items():
                       u, c = np.unique(a, return_counts=True)
@@ -628,6 +640,31 @@ jobs:
               return x / jnp.sqrt(jnp.sum(x * x, -1, keepdims=True) + 1e-8)
 
 
+          # The program the network runs. Weights are what it learns; the program is how it computes.
+          # Each part can be on or off, each of the sixteen readings wired or cut, the pulse sent as it
+          # is, at half strength or reversed (the three modes of DREAM16_Fusion), and the thought can
+          # settle for 0 to 3 steps. "look" is where its own search for a better program starts, so the
+          # way it proposes changes is part of the program and is rewritten with it.
+          PARTS = ["optics", "forward quantum", "backward quantum", "membrane", "context", "connection", "flow"]
+          LOOKS = ["pulse", "wires", "parts", "depth"]
+          PULSE = {1.0: "as it is", 0.5: "at half strength", -1.0: "reversed"}
+          START = {"parts": {k: 1 for k in PARTS}, "wire": [1] * 16, "depth": 3, "pulse": 1.0, "look": "pulse"}
+
+
+          def gates(prog):
+              return dict(part=jnp.asarray([float(prog["parts"][k]) for k in PARTS], jnp.float32),
+                          wire=jnp.asarray(prog["wire"], jnp.float32), pulse=jnp.asarray(prog["pulse"], jnp.float32),
+                          depth=jnp.asarray([1.0 if i < prog["depth"] else 0.0 for i in range(3)], jnp.float32))
+
+
+          def describe(prog):
+              off = [k for k in PARTS if not prog["parts"][k]]
+              cut = [EQUATIONS[i] for i in range(16) if not prog["wire"][i]]
+              return (f"{len(PARTS) - len(off)} of {len(PARTS)} parts on" + (f" (off: {', '.join(off)})" if off else "")
+                      + f"; {16 - len(cut)} of 16 equations wired" + (f" (cut: {', '.join(cut)})" if cut else "")
+                      + f"; pulse {PULSE[prog['pulse']]}; thought settles {prog['depth']} steps; looks at {prog['look']} first")
+
+
           def units(p):
               return p["qf"].shape[1]
 
@@ -686,17 +723,29 @@ jobs:
               return jnp.swapaxes(vs, 0, 1), jnp.swapaxes(ms, 0, 1)
 
 
-          # One pass of the code through all the equations.
-          def through(p, x, w, push, light):
+          # One pass of the code through all the equations. The program's gates switch parts off.
+          def through(p, x, w, push, light, turned=None):
+              g = w["part"]
               o, power = optics(p, x + light)
-              f, rhos, turn, h = quantum(p["qf"], p["qgam"], x, push)
+              f, rhos, turn, h = quantum(p["qf"], p["qgam"], x, push) if turned is None else turned
               b, *_ = quantum(p["qb"], p["qgam"], x[:, ::-1], push)
-              v, m = membrane(p, jnp.concatenate([o, f, b[:, ::-1]], -1))
-              z0 = jnp.concatenate([o, f, b[:, ::-1], v, jnp.broadcast_to(w["ctx"][:, None], (*v.shape[:2], w["ctx"].shape[-1]))], -1) @ p["zin"]
-              z = z0
-              for _ in range(3):                      # 10, neural ODE: the thought settles over continuous depth
-                  z = z + 0.5 * (jnp.tanh(z @ p["odeA"] + p["odeb"]) - z / 2)
-              return dict(power=power, rhos=rhos, turn=turn, h=h, v=v, m=m, z=z, dz=z - z0)
+              o, f, b = g[0] * o, g[1] * f, g[2] * b[:, ::-1]
+              v, m = membrane(p, jnp.concatenate([o, f, b], -1))
+              v = g[3] * v
+              ctx = g[4] * jnp.broadcast_to(w["ctx"][:, None], (*v.shape[:2], w["ctx"].shape[-1]))
+              blocks = [o, f, b, v, ctx]
+              z0 = jnp.concatenate(blocks, -1) @ p["zin"]
+              at, used = 0, []
+              for blk in blocks:
+                  part = blk @ p["zin"][at:at + blk.shape[-1]]
+                  used.append(jnp.mean(jnp.sqrt(jnp.sum(part ** 2, -1) + 1e-12)))
+                  at += blk.shape[-1]
+              z, steps = z0, []
+              for i in range(3):                      # 10, neural ODE: the thought settles over continuous depth
+                  dz = w["depth"][i] * 0.5 * (jnp.tanh(z @ p["odeA"] + p["odeb"]) - z / 2)
+                  steps.append(jnp.mean(jnp.sqrt(jnp.sum(dz ** 2, -1) + 1e-12)))
+                  z = z + dz
+              return dict(power=power, rhos=rhos, turn=turn, h=h, v=v, m=m, z=z, dz=z - z0, used=used, steps=steps)
 
 
           # One number from each equation, in the order of the Lean file (read16).
@@ -733,17 +782,24 @@ jobs:
           # weight, and the change in the thought set the strength of a pulse on every quantum unit.
           # The pulse changes the quantum state, the quantum signal is added to the light, and the
           # code goes through all the equations again with both in place.
-          def encode(p, toks, w):
+          def encode(p, toks, w, detail=False):
               x = p["emb"][toks]
               k = units(p)
               r = through(p, x, w, jnp.zeros((x.shape[0], k, GEN)), jnp.zeros(x.shape, jnp.complex64))
               seen = read16(p, toks, w, r) * jax.lax.stop_gradient(p["scale"])
               drive = p["bias16"] + jnp.mean(r["dz"], 1)[:, :k] + (seen * w["wire"]) @ p["w16"].T
-              push = drive[..., None] * p["dir"]
-              _, rhos, _, _ = quantum(p["qf"], p["qgam"], x, push)
-              signal = rhos[..., 0, 1].imag
+              push = w["pulse"] * drive[..., None] * p["dir"]
+              turned = quantum(p["qf"], p["qgam"], x, push)      # done once and read twice (share in DREAM16_Fusion)
+              signal = turned[1][..., 0, 1].imag
               light = jax.lax.complex(signal @ p["modeR"], signal @ p["modeI"])
-              return through(p, x, w, push, light)["z"]
+              r2 = through(p, x, w, push, light, turned)
+              g = w["part"][5]
+              z = g * r2["z"] + (1 - g) * r["z"]
+              if not detail:
+                  return z
+              wires = jnp.mean(jnp.abs(seen * w["wire"]), 0) * jnp.mean(jnp.abs(p["w16"]), 0)
+              second = jnp.mean(jnp.sqrt(jnp.sum((g * (r2["z"] - r["z"])) ** 2, -1) + 1e-12))
+              return z, dict(used=jnp.stack(r2["used"] + [second]), steps=jnp.stack(r2["steps"]), wires=wires)
 
 
           # 11, flow matching: the direction that carries a damaged reading to the clean one.
@@ -772,7 +828,8 @@ jobs:
 
 
           def window_context(p, c, own, fid, ctx, side):
-              return dict(ctx=jnp.concatenate([own @ p["emb"], ctx[fid]], -1), side=side[fid], wire=c["wire"])
+              return dict(ctx=jnp.concatenate([own @ p["emb"], ctx[fid]], -1), side=side[fid],
+                          wire=c["wire"], part=c["part"], depth=c["depth"], pulse=c["pulse"])
 
 
           # 12, evidence bound: a file is squeezed into a short summary and rebuilt from it.
@@ -805,7 +862,7 @@ jobs:
               zc = jax.lax.stop_gradient(encode(p, b["clean"], wctx).reshape(-1, E)[b["pos"]])
               s, w = b["s"][:, None], b["w"]
               fm = jnp.sum(w * jnp.sum((velocity(p, (1 - s) * zn + s * zc, s) - (zc - zn)) ** 2, -1)) / jnp.sum(w)
-              lp = jax.nn.log_softmax(boltzmann(p, zn + velocity(p, zn, jnp.zeros_like(s))))
+              lp = jax.nn.log_softmax(boltzmann(p, zn + c["part"][6] * velocity(p, zn, jnp.zeros_like(s))))
               target = b["clean"].reshape(-1)[b["pos"]]
               ce = -(0.95 * jnp.take_along_axis(lp, target[:, None], 1)[:, 0] + 0.05 * lp.mean(-1))   # collisions relax toward balance
               code = jnp.sum(w * ce) / jnp.sum(w)
@@ -818,23 +875,50 @@ jobs:
 
           # 10, adjoint: the exact gradient of the whole score flows back through every equation.
           @jax.jit
-          def practise(p, m, v, t, rate, b, e, l, c):
+          def practise(p, m, v, t, rate, curve, b, e, l, c):
               g = jax.grad(objective)(p, b, e, l, c)
               size = jnp.sqrt(sum(jnp.sum(x ** 2) for x in jax.tree_util.tree_leaves(g)) + 1e-12)
               g = jax.tree_util.tree_map(lambda x: x * jnp.minimum(1.0, 5.0 / size), g)
-              scale, t = p["scale"], t + 1
+              t = t + 1
               m = jax.tree_util.tree_map(lambda m, g: 0.9 * m + 0.1 * g, m, g)
               v = jax.tree_util.tree_map(lambda v, g: 0.99 * v + 0.01 * g * g, v, g)
-              p = jax.tree_util.tree_map(lambda p, m, v: p * (1 - 1e-3 * rate) - rate * (m / (1 - 0.9 ** t))
-                                         / (jnp.sqrt(v / (1 - 0.99 ** t)) + 1e-8), p, m, v)      # the penalty is the (1 - 1e-3 rate)
-              return {**p, "scale": scale}, m, v, t
+
+              # v holds how sharply its answers change along each connection: the geometry of its answers.
+              # The flat step treats every direction alike. The curved step is the straightest path in
+              # that geometry: long strides where its answers barely change, short ones where they change fast.
+              def move(p, m, v):
+                  mh, vh = m / (1 - 0.9 ** t), v / (1 - 0.99 ** t)
+                  flat = mh / (jnp.sqrt(vh) + 1e-8)
+                  floor = jnp.mean(vh) + 1e-12
+                  curved = mh * jnp.sqrt(floor) / (vh + floor)
+                  return -rate * ((1 - curve) * flat + curve * curved) - 1e-3 * rate * p    # the last term is the penalty
+
+              d = jax.tree_util.tree_map(move, p, m, v)
+              d["scale"] = jnp.zeros_like(d["scale"])
+              p = jax.tree_util.tree_map(lambda p, d: p + d, p, d)
+              return p, m, v, t, jnp.sqrt(sum(jnp.sum(x ** 2) for x in jax.tree_util.tree_leaves(d)))
 
 
           @jax.jit
           def read_code(p, c, toks, own, fid):
               _, ctx, side = context(p, c)
               z = encode(p, toks, window_context(p, c, own, fid, ctx, side))
-              return jax.nn.log_softmax(boltzmann(p, z + velocity(p, z, jnp.zeros((*z.shape[:-1], 1)))))
+              return jax.nn.log_softmax(boltzmann(p, z + c["part"][6] * velocity(p, z, jnp.zeros((*z.shape[:-1], 1)))))
+
+
+          @jax.jit
+          def guess_code(p, c, toks, own, fid):
+              lp = read_code(p, c, toks, own, fid)
+              return jnp.where(jnp.all(jnp.isfinite(lp)), jnp.argmax(lp, -1), -1)
+
+
+          # How much each part of the program is actually doing on the code it is shown.
+          @jax.jit
+          def usage(p, c, toks, own, fid):
+              _, ctx, side = context(p, c)
+              z, info = encode(p, toks, window_context(p, c, own, fid, ctx, side), detail=True)
+              flow = jnp.mean(jnp.sqrt(jnp.sum((c["part"][6] * velocity(p, z, jnp.zeros((*z.shape[:-1], 1)))) ** 2, -1) + 1e-12))
+              return jnp.concatenate([info["used"], flow[None]]), info["steps"], info["wires"]
 
 
           @jax.jit
@@ -880,12 +964,12 @@ jobs:
               return jnp.asarray(emb, jnp.float32)
 
 
-          def born(code, links, k=4):
+          def born(code, links, k=4, emb=None):
               rng = np.random.default_rng(1)
               n = lambda shape, s: jnp.asarray(rng.normal(0, s, shape), jnp.float32)
               z = lambda shape: jnp.zeros(shape, jnp.float32)
               F = features(k)
-              return {"emb": stdp(code), "bias": z(len(code.vocab)), "logT": z(()),
+              return {"emb": stdp(code) if emb is None else emb, "bias": z(len(code.vocab)), "logT": z(()),
                       "beta2": n((E,), 0.3), "beta3": n((E,), 0.3), "gamma": n((E,), 0.3), "alpha": jnp.full((E,), -2.0),
                       "qf": n((E, k, GEN), 0.2), "qb": n((E, k, GEN), 0.2), "qgam": jnp.full((k,), -1.0),
                       "hhI": n((F, E), 0.1), "hhm": n((F, E), 0.1), "hha": z((E,)), "hhg": z((E,)), "hhE": z((E,)), "hhL": z((E,)),
@@ -925,6 +1009,20 @@ jobs:
                       lw[i], carried = row, carried + 1
               return {**p, "lw": jnp.asarray(lw, jnp.float32)}, dict(neurons=old.shape[1], words=len(words), carried=carried,
                                                                        share=float((s[:k] ** 2).sum() / (s ** 2).sum()))
+
+
+          # A saved version from an earlier run may know fewer words than the copy has now; new words
+          # are given fresh meanings so every word has one.
+          def fit_words(p, code, links):
+              rng, p = np.random.default_rng(5), dict(p)
+              for k, size, s in (("emb", len(code.vocab), 0.05), ("lw", len(links.words), 0.3)):
+                  short = size - p[k].shape[0]
+                  if short > 0:
+                      p[k] = jnp.concatenate([p[k], jnp.asarray(rng.normal(0, s, (short, E)), jnp.float32)])
+              short = len(code.vocab) - p["bias"].shape[0]
+              if short > 0:
+                  p["bias"] = jnp.concatenate([p["bias"], jnp.zeros(short, jnp.float32)])
+              return p
 
 
           def more_words(p, code, links):
@@ -974,7 +1072,7 @@ jobs:
                       # The first network had a different shape. It is kept, untouched, for the record.
                       old = f"{HOME}/memory/first-network"
                       os.makedirs(old, exist_ok=True)
-                      for f in (self.state, self.weights):
+                      for f in (self.state, self.weights, self.best):
                           if os.path.exists(f):
                               shutil.move(f, f"{old}/{os.path.basename(f)}")
                       return {"rounds": state.get("rounds", 0), "runs": state.get("runs", 0),
@@ -983,6 +1081,19 @@ jobs:
                       return state, None
                   with np.load(self.weights) as z:
                       return state, {k: jnp.asarray(z[k].astype(F32)) for k in z.files}
+
+              best = f"{HOME}/memory/best.npz"
+
+              def write_best(self, p):
+                  os.makedirs(f"{HOME}/memory", exist_ok=True)
+                  np.savez_compressed(self.best, **{k: np.asarray(v).astype(np.float16 if np.asarray(v).size > 50000 else F32)
+                                                    for k, v in p.items()})
+
+              def read_best(self):
+                  if not os.path.exists(self.best):
+                      return None
+                  with np.load(self.best) as z:
+                      return {k: jnp.asarray(z[k].astype(F32)) for k in z.files}
 
               def write(self, state, p):
                   os.makedirs(f"{HOME}/memory", exist_ok=True)
@@ -997,7 +1108,8 @@ jobs:
                        "Boltzmann", "forward diffusion", "reverse diffusion", "neural ODE", "flow matching", "evidence bound",
                        "membrane voltage", "gating", "spike timing", "optics"]
           BUILD = {"learn": "kept its shape and practised", "grow": "grew two quantum units",
-                   "bolder": "took bigger learning steps", "finer": "took smaller learning steps"}
+                   "bolder": "took bigger learning steps", "finer": "took smaller learning steps",
+                   "curve": "followed the straightest path in the geometry of its answers"}
 
 
           class Run:
@@ -1012,7 +1124,7 @@ jobs:
                   self.base = dict(bval=jnp.asarray((b.data / norm[b.row]).astype(F32)), bcol=jnp.asarray(b.col.astype(np.int32)),
                                    brow=jnp.asarray(b.row.astype(np.int32)), psi=jnp.asarray(self.psi),
                                    esrc=jnp.asarray(esrc), edst=jnp.asarray(edst), ew=jnp.asarray(ew),
-                                   wire=jnp.ones(16, jnp.float32), fw_ids=jnp.asarray(self.links.fw[0]), fw_vals=jnp.asarray(self.links.fw[1]))
+                                   fw_ids=jnp.asarray(self.links.fw[0]), fw_vals=jnp.asarray(self.links.fw[1]))
                   rng = np.random.default_rng(0)
                   if self.code.exam_files:
                       clean, fid, _ = self.code.windows(rng, self.code.exam_files, 8 * BATCH)
@@ -1020,7 +1132,35 @@ jobs:
                       self.exam_code = (clean, noisy, hit, fid, self.code.own(clean, fid))
                   else:
                       self.exam_code = None
-                  self.p = p
+                  self.check = {}
+                  for seed, name in ((11, "reference"), (12, "watched")):
+                      if self.code.check_files:
+                          clean, fid, _ = self.code.windows(np.random.default_rng(seed), self.code.check_files, 4 * BATCH)
+                          noisy, hit, _ = self.code.damage(np.random.default_rng(seed + 100), clean)
+                          self.check[name] = (clean, noisy, hit, fid, self.code.own(clean, fid))
+                  self.program = json.loads(json.dumps(state.get("program") or START))
+                  self.p, self.meanings, self.twins = p, None, {}
+
+              def first_meanings(self):
+                  if self.meanings is None:
+                      self.meanings = stdp(self.code)
+                  return self.meanings
+
+              # A twin the same size that starts exactly as this network started, and never practises.
+              # What this network scores above its twin is what practice taught it, not its size.
+              def twin(self, k):
+                  if (k, json.dumps(self.program, sort_keys=True)) not in self.twins:
+                      kept = self.phi, self.charge
+                      if k not in self.newborn:
+                          q, _ = remember(born(self.code, self.links, k, emb=self.first_meanings()), self.links)
+                          self.newborn[k] = self.set_scale(q)
+                      q = self.newborn[k]
+                      self.twins[(k, json.dumps(self.program, sort_keys=True))] = self.exam(q, self.consts(q))
+                      self.phi, self.charge = kept
+                  return self.twins[(k, json.dumps(self.program, sort_keys=True))]
+
+              phi = charge = None
+              newborn = {}
 
               def consts(self, p):
                   charge = np.zeros(len(self.repo.files), F32)
@@ -1035,7 +1175,7 @@ jobs:
                       charge[sorted(set(range(len(charge))) - set(files))] = charge[files].mean()
                   self.charge = charge
                   self.phi = field(self.lap, self.mass, charge)
-                  return {**self.base, "phi": jnp.asarray(self.phi)}
+                  return {**self.base, "phi": jnp.asarray(self.phi), **gates(self.program)}
 
               def ask_links(self, p, c, rows, src, refs=None, gone=None):
                   rid, rval = padded(rows, self.links.index, 40)
@@ -1057,15 +1197,15 @@ jobs:
               # Skill: hidden code filled back in, and references found, on files it never trained on.
               # Trust: how sure it must be before a reference answer is right 95 times in 100, tested
               # on references whose file moved and on references whose file is gone.
+              # Which hidden pieces of code it gets right, one by one.
+              def answers(self, p, c, quiz):
+                  clean, noisy, hit, fid, own = quiz
+                  out = [np.asarray(guess_code(p, c, jnp.asarray(noisy[s:s + BATCH]), jnp.asarray(own[s:s + BATCH]),
+                                               jnp.asarray(fid[s:s + BATCH]))) for s in range(0, len(clean), BATCH)]
+                  return (np.concatenate(out) == clean)[hit]
+
               def code_skill(self, p, c):
-                  if not self.exam_code:
-                      return 0.0
-                  clean, noisy, hit, fid, own = self.exam_code
-                  right = 0
-                  for s in range(0, len(clean), BATCH):
-                      lp = np.asarray(read_code(p, c, jnp.asarray(noisy[s:s + BATCH]), jnp.asarray(own[s:s + BATCH]), jnp.asarray(fid[s:s + BATCH])))
-                      right += int((lp.argmax(-1) == clean[s:s + BATCH])[hit[s:s + BATCH]].sum())
-                  return right / max(1, int(hit.sum()))
+                  return float(self.answers(p, c, self.exam_code).mean()) if self.exam_code else 0.0
 
               # Each reading is put on the same footing once, at birth, so the learned weights can be compared.
               def set_scale(self, p):
@@ -1076,7 +1216,7 @@ jobs:
               # What each equation's wire is worth: cut it and see how much skill is lost.
               def cut_wires(self, p, c):
                   whole = self.code_skill(p, c)
-                  lost = [whole - self.code_skill(p, {**c, "wire": jnp.ones(16, jnp.float32).at[i].set(0)}) for i in range(16)]
+                  lost = [whole - self.code_skill(p, {**c, "wire": c["wire"].at[i].set(0)}) for i in range(16)]
                   return whole, whole - self.code_skill(p, {**c, "wire": jnp.zeros(16, jnp.float32)}), lost
 
               def exam(self, p, c):
@@ -1103,16 +1243,81 @@ jobs:
                   return dict(code=code, found=found, sure=sure, score=(code + found) / 2)
 
 
+          # A rewrite of its own program, by the rules of DREAMRewrite and DREAM16_Fusion:
+          #   the program proposes changes to itself, and the first one that is valid, no worse on
+          #   either protected set, and strictly better is installed. If none of its own proposals is,
+          #   it goes on through every other single change. At most one rewrite a round. The program it
+          #   replaced is kept, so any rewrite can be undone.
+          # Better means more hidden code filled in right, by more than luck would give. Switching a
+          # part off is never better by itself, so a connection that has not learned to help yet is
+          # not thrown away for being quiet. The judging is redone every round with what it knows by
+          # then, so there is always a next rewrite to find as long as it keeps learning.
+          def proposals(prog, use):
+              def change(kind, set_to):
+                  q = json.loads(json.dumps(prog))
+                  set_to(q)
+                  q["look"] = kind
+                  return q
+
+              parts_use, _, wires_use = use
+              out = {"pulse": [change("pulse", lambda q, v=v: q.update(pulse=v)) for v in (0.5, -1.0, 1.0) if v != prog["pulse"]],
+                     "parts": [change("parts", lambda q, k=PARTS[i]: q["parts"].update({k: 1 - q["parts"][k]}))
+                               for i in np.argsort(parts_use)],
+                     "wires": [change("wires", lambda q, i=int(i): q["wire"].__setitem__(i, 1 - q["wire"][i]))
+                               for i in np.argsort(wires_use)],
+                     "depth": [change("depth", lambda q, v=v: q.update(depth=v)) for v in (prog["depth"] - 1, prog["depth"] + 1) if 0 <= v <= 3]}
+              order = [prog["look"]] + [k for k in LOOKS if k != prog["look"]]
+              return out[order[0]], [q for k in order[1:] for q in out[k]]
+
+
+          def rewrite(run, p, state, budget):
+              if len(run.check) < 2:
+                  return None
+              prog, began = run.program, time.time()
+              c = run.consts(p)
+              clean, noisy, hit, fid, own = (a[:BATCH] for a in run.check["reference"])
+              use = [np.asarray(a) for a in usage(p, c, jnp.asarray(noisy), jnp.asarray(own), jnp.asarray(fid))]
+              now = {k: run.answers(p, c, quiz) for k, quiz in run.check.items()}
+              mine, rest = proposals(prog, use)
+              # Its own proposals first. The others start from a different place each round, so if time
+              # runs out they all still get their turn.
+              turn = state.get("turn", 0) % max(1, len(rest))
+              tried, skipped = 0, 0
+              for n, q in enumerate(mine + rest[turn:] + rest[:turn]):
+                  if not any(q["parts"][k] for k in ("optics", "forward quantum", "backward quantum")):
+                      continue                            # not valid: it could not read the code at all
+                  if time.time() - began > budget:
+                      skipped += 1
+                      continue
+                  tried += 1
+                  cq, won, lost, safe = {**c, **gates(q)}, 0, 0, True
+                  for k, quiz in run.check.items():
+                      new = run.answers(p, cq, quiz)
+                      won += int((new & ~now[k]).sum())
+                      lost += int((now[k] & ~new).sum())
+                      safe = safe and int(new.sum()) >= int(now[k].sum())
+                      if not safe:
+                          break
+                  if safe and won - lost > 3 * math.sqrt(won + lost):
+                      state["programs"] = (state.get("programs", []) + [prog])[-200:]
+                      run.program = q
+                      return dict(done=True, tried=tried, won=won, lost=lost, own=n < len(mine), now=describe(q))
+              state["turn"] = turn + max(0, tried - len(mine))
+              return dict(done=False, tried=tried, left=skipped)
+
+
           def one_round(memory, run):
               state, p = memory.read()
               number = state["rounds"] + 1
               rng = np.random.default_rng(number)
               c = run.consts(p)
               before = run.exam(p, c)
-              kept_p, kept_rate = dict(p), state["rate"]
 
               # The network chooses how to build itself, from what has worked before.
-              prefer, options = state["builder"], list(BUILD)
+              prefer = state["builder"]
+              for o in BUILD:
+                  prefer.setdefault(o, 0.0)
+              options = list(BUILD)
               pull = np.exp(4 * np.array([prefer[o] for o in options]))
               choice = "learn" if not any("units" in h for h in state["history"]) else str(rng.choice(options, p=pull / pull.sum()))
               if choice == "grow" and units(p) + 2 <= E:
@@ -1120,35 +1325,58 @@ jobs:
               elif choice in ("bolder", "finer"):
                   state["rate"] = float(np.clip(state["rate"] * (1.4 if choice == "bolder" else 1 / 1.4), 1e-4, 0.01))
 
+              start = dict(p)
               m = jax.tree_util.tree_map(jnp.zeros_like, p)
               v = jax.tree_util.tree_map(jnp.zeros_like, p)
-              t, steps, until = jnp.asarray(0.0), 0, None
+              t, steps, until, path = jnp.asarray(0.0), 0, None, 0.0
               while until is None or time.time() < until or steps < 3:
                   fade = min(1.0, (steps + 1) / 10) * (1.0 if until is None else max(0.1, min(1.0, 2 * (until - time.time()) / SECONDS)))
-                  p, m, v, t = practise(p, m, v, t, state["rate"] * fade, run.code.batch(rng), run.code.bag_batch(rng),
-                                        run.links.batch(rng), c)
+                  p, m, v, t, stride = practise(p, m, v, t, state["rate"] * fade, 1.0 if choice == "curve" else 0.0,
+                                                run.code.batch(rng), run.code.bag_batch(rng), run.links.batch(rng), c)
+                  path += float(stride)
                   steps += 1
                   if until is None:
                       jax.block_until_ready(p)
                       until = time.time() + SECONDS        # the first step also builds the program; practice time starts after
               after = run.exam(p, c)
 
-              # A round is kept only if it got better on files it never trained on. Otherwise every
-              # weight and its step size go back, and it remembers that the choice failed.
+              # How straight its path was: the distance from where it started the round to where it ended,
+              # over the length of the path it took. 1 is a straight line.
+              reach = math.sqrt(sum(float(jnp.sum((p[k] - start[k]) ** 2)) for k in p))
+              straight = reach / path if path > 0 else 0.0
+
+              # Every round is kept, better or worse: going through worse is how it gets past where it is
+              # stuck. The best version so far is kept beside it, and only the best works on the copy.
               gain = after["score"] - before["score"]
-              kept = gain > 0
-              if not kept:
-                  p, state["rate"], after = kept_p, kept_rate, before
               prefer[choice] = float(np.clip(prefer[choice] + 0.3 * np.tanh(100 * gain), -1, 1))
+              twin = run.twin(units(p))
+              change = attempt(lambda: rewrite(run, p, state, float(os.environ.get("REWRITE_SECONDS") or 45)), lambda e: None)
+              if change and change["done"]:
+                  after = run.exam(p, run.consts(p))
+              state["program"] = run.program
+              best = after["score"] > state.get("best", -1.0)
+              if best:
+                  state.update(best=after["score"], best_round=number, best_code=round(after["code"], 4),
+                               best_found=round(after["found"], 4), best_program=run.program)
+                  memory.write_best(p)
               state.update(rounds=number, units=units(p), weights=connections(p), code=round(after["code"], 4),
                            found=round(after["found"], 4), sure=round(after["sure"], 4))
-              state["history"] = (state["history"] + [{"round": number, "choice": choice, "gain": round(gain, 4), "kept": kept,
+              state["history"] = (state["history"] + [{"round": number, "choice": choice, "gain": round(gain, 4),
                                                        "code": round(after["code"], 4), "found": round(after["found"], 4),
-                                                       "units": units(p)}])[-400:]
+                                                       "units": units(p), "straight": round(straight, 4),
+                                                       "twin_code": round(twin["code"], 4), "twin_found": round(twin["found"], 4),
+                                                       "best": best, "rewrite": change}])[-400:]
               memory.write(state, p)
-              print(f"Round {number}: {BUILD[choice]}{'' if kept else ', made it worse, so it undid it'}. {units(p)} quantum units, "
-                    f"{connections(p):,} connections, {steps} steps. On files it never trained on it fills in hidden code "
-                    f"{after['code']:.0%} right and finds the right file {after['found']:.0%} of the time.", flush=True)
+              print(f"Round {number}: {BUILD[choice]}. {units(p)} quantum units, {connections(p):,} connections, {steps} steps, "
+                    f"path {straight:.2f} straight. On files it never trained on: hidden code {after['code']:.0%} "
+                    f"({100 * (after['code'] - before['code']):+.1f}), right file {after['found']:.0%} "
+                    f"({100 * (after['found'] - before['found']):+.1f}){', its best so far' if best else ''}. "
+                    f"Its never-trained twin: hidden code {twin['code']:.0%}, right file {twin['found']:.0%}.", flush=True)
+              if change and change["done"]:
+                  print(f"  Rewrote its own program: {change['won']} more right, {change['lost']} fewer. Now: {change['now']}.", flush=True)
+              elif change:
+                  print(f"  Tried {change['tried']} rewrites of its own program, none better yet"
+                        + (f" ({change['left']} left for later rounds)." if change["left"] else "."), flush=True)
 
 
           # ---------------------------------------------------------------- working on the copy
@@ -1349,6 +1577,8 @@ jobs:
                        f"- **Size:** {state['units']} quantum units, {state['weights']:,} connections",
                        f"- **Skill, on files it never trained on:** fills in hidden code {state['code']:.0%} right, "
                        f"finds the file a reference means {state['found']:.0%} of the time",
+                       f"- **Its best so far:** round {state.get('best_round', '?')}, hidden code {state.get('best_code', 0):.0%}, "
+                       f"right file {state.get('best_found', 0):.0%}. That version is the one that worked on the copy.",
                        f"- **The copy:** {state['files']:,} files. {len(now)} of {state['broken']} broken references connected "
                        f"({len(new)} new, {len(better)} corrected, {len(undone)} undone). {len(extra['fixes'])} names changed.",
                        "- **Built on:** " + "; ".join(extra["used"])]
@@ -1356,9 +1586,29 @@ jobs:
                   o = extra["carried"]
                   lines.append(f"- **Carried over:** the memory of the {o['neurons']}-neuron network, {o['carried']:,} of its {o['words']:,} "
                                f"words with {o['share']:.0%} of what it had learned about them")
-              lines += ["", "How it built itself:", ""]
-              lines += [f"- Round {h['round']}: {BUILD[h['choice']]}, {h.get('units', '')} units, code {h.get('code', 0):.0%}, "
-                        f"references {h['found']:.0%}" + ("" if h.get("kept", True) else " (made it worse, so it undid it)") for h in did]
+              lines += ["", "How it built itself (twin: a network the same size that started the same way and never practised):", "",
+                        "| Round | What it did | Units | Hidden code | Right file | Twin: code | Twin: file | Path straightness |",
+                        "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+              for h in did:
+                  lines.append(f"| {h['round']}{' best' if h.get('best') else ''} | {BUILD[h['choice']]}"
+                               f"{'' if h.get('kept', True) else ' (undone)'} | {h.get('units', '')} | {h.get('code', 0):.1%} | "
+                               f"{h['found']:.1%} | {h.get('twin_code', 0):.1%} | {h.get('twin_found', 0):.1%} | {h.get('straight', 0):.3f} |")
+              if did and "twin_code" in did[-1]:
+                  h = did[-1]
+                  lines += ["", f"What practice taught it, beyond its size and how it started: hidden code "
+                                f"{100 * (h['code'] - h['twin_code']):+.1f} points, right file {100 * (h['found'] - h['twin_found']):+.1f} points."]
+              paths = [h for h in state["history"] if "straight" in h and h.get("kept", True)]
+              if len(paths) >= 5:
+                  a, b = np.array([h["straight"] for h in paths]), np.array([h["gain"] for h in paths])
+                  r = float(np.corrcoef(a, b)[0, 1]) if a.std() > 0 and b.std() > 0 else 0.0
+                  flat = [h["gain"] for h in paths if h["choice"] != "curve"]
+                  curve = [h["gain"] for h in paths if h["choice"] == "curve"]
+                  lines += ["", f"Straight paths and learning, over {len(paths)} rounds: correlation {r:+.2f} between how straight "
+                                f"a round's path was and how much it gained (+1 means straighter always gained more, 0 means no link). "
+                                f"Rounds along the geometry of its answers: {len(curve)}"
+                                + (f", average gain {100 * np.mean(curve):+.2f} points against {100 * np.mean(flat):+.2f} for the rest."
+                                   if curve and flat else ".")
+                                + (" With fewer than 20 rounds this is a first look, not an answer." if len(paths) < 20 else "")]
               if new or better or undone or extra["fixes"]:
                   lines += ["", "What it changed in the copy:", ""]
                   lines += [f"- `{r['file']}`: `{r['from']}` to `{r['written']}` ({r['sure']:.0%} sure)" for r in new]
@@ -1369,13 +1619,25 @@ jobs:
               lines += ["", "What it brought up to date in what was already built:", ""]
               lines += [f"- `{p}`" for p in changed] or ["- Nothing needed it."]
               lines += [f"- {t}" for t in trouble]
+              tries = [h for h in did if h.get("rewrite")]
+              rewrites = [h for h in tries if h["rewrite"]["done"]]
+              lines += ["", "Its own program (how it computes, which it rewrites itself):", "",
+                        f"- Now: {describe(state.get('program') or START)}.",
+                        f"- Tried {sum(h['rewrite']['tried'] for h in tries)} rewrites this run and kept {len(rewrites)}. "
+                        f"{len(state.get('programs', []))} in its life so far, and every earlier program is saved so it can go back."]
+              for h in rewrites:
+                  r = h["rewrite"]
+                  lines.append(f"- Round {h['round']}: {r['won']} more right, {r['lost']} fewer "
+                               f"({'its own proposal' if r['own'] else 'found by trying the rest'}). Became: {r['now']}.")
               whole, all_cut, lost = extra["wires"]
               lines += ["", "What the sixteen connections are worth, on hidden code it never trained on:", "",
                         f"- All sixteen connected: {whole:.1%} right. All sixteen cut: {whole - all_cut:.1%} right.",
                         "- Differences under half a point are chance, not skill.", "",
-                        "| Equation | How much it listens | Skill lost if cut |", "| --- | --- | --- |"]
+                        "| Equation | Wired in its program | How much it listens | Skill lost if cut |", "| --- | --- | --- | --- |"]
+              wired = (state.get("program") or START)["wire"]
               for i in np.argsort(-extra["listens"]):
-                  lines.append(f"| {i + 1:02d} {EQUATIONS[i]} | {extra['listens'][i]:.3f} | {100 * lost[i]:+.1f} points |")
+                  lines.append(f"| {i + 1:02d} {EQUATIONS[i]} | {'yes' if wired[i] else 'cut'} | {extra['listens'][i]:.3f} | "
+                               f"{100 * lost[i]:+.1f} points |")
               rule = extra["rule"]
               lines += ["", "Names: " + (f"it changes a name when the name in place has under {rule[0]:.1%} chance and another "
                                           f"name from the same file has over {rule[1]:.0%}. On {rule[4]} test names it had swapped "
@@ -1417,7 +1679,7 @@ jobs:
               try:
                   return step()
               except Exception as e:
-                  print(f"A finishing step stopped: {type(e).__name__}: {e}", flush=True)
+                  print(f"A step stopped: {type(e).__name__}: {e}", flush=True)
                   return otherwise(f"{type(e).__name__}: {str(e)[:200]}")
 
 
@@ -1430,7 +1692,7 @@ jobs:
               run = Run(state, p)
               born_now = p is None
               if born_now:
-                  p, state["carried"] = remember(born(run.code, run.links), run.links)
+                  p, state["carried"] = remember(born(run.code, run.links, emb=run.first_meanings()), run.links)
                   p = run.set_scale(p)
                   state.update(version=3, rate=0.003, builder={o: 0.0 for o in BUILD}, history=state.get("history", []))
                   old = state["carried"]
@@ -1443,6 +1705,8 @@ jobs:
               state.update(vocab=run.code.vocab, link_words=run.links.words, units=units(p), weights=connections(p),
                            files=len(run.repo.files), links=len(run.repo.links), broken=len(run.repo.open))
               state.setdefault("history", [])
+              if "best" in state:
+                  state.setdefault("best_program", START)
               memory.write(state, p)
               print(f"{len(run.repo.files):,} files, {len(run.repo.links):,} references between them, "
                     f"{len(run.repo.open)} broken, {len(run.code.vocab):,} tokens it knows by name.")
@@ -1452,7 +1716,11 @@ jobs:
                   one_round(memory, run)
                   done += 1
 
-              state, p = memory.read()
+              state, now = memory.read()
+              best = memory.read_best()
+              p = fit_words(best, run.code, run.links) if best else now
+              current_program = run.program
+              run.program = state["best_program"] if best and "best_program" in state else current_program
               c = run.consts(p)
               sure = run.exam(p, c)["sure"]
               fixes, rule = attempt(lambda: name_fixes(run, p, c), lambda e: ([], None))
@@ -1474,12 +1742,14 @@ jobs:
               upkeep = attempt(lambda: refresh(run.repo), lambda e: ([], [f"The upkeep step stopped: {e}"]))
               _, mu = run.ask_links(p, c, [[]], np.zeros(1, np.int32))
               twins, odd = attempt(lambda: findings(run, mu), lambda e: ([], []))
-              wires = run.cut_wires(p, c)
-              listens = np.abs(np.asarray(p["w16"])).mean(0)
+              run.program = current_program
+              c = run.consts(now)
+              wires = run.cut_wires(now, c)
+              listens = np.abs(np.asarray(now["w16"])).mean(0)
               state["runs"] += 1
               state["repairs"] = repairs
               state["fixes"] = (state.get("fixes", []) + fixes)[-2000:]
-              memory.write(state, p)
+              memory.write(state, now)
               write_log(state, first, done, {"fixes": fixes, "rule": rule, "twins": twins, "odd": odd, "wires": wires, "listens": listens, "used": run.built.used, "upkeep": upkeep,
                                                "carried": state["carried"] if born_now else None})
               save_folder(f"DREAM Lambda run {state['runs']}: {state['units']} units, code {state['code']:.0%}, "
