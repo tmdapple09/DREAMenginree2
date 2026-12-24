@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-12-24T01:03:47.246Z",
+  "totalFiles": 2289,
+  "totalNodes": 8293,
+  "totalEdges": 8605,
+  "totalFunctionAndClassNodes": 4915,
+  "orphanCount": 4201,
+  "countsByType": {
+    "folder": 636,
+    "file": 82,
+    "doc": 236,
+    "config": 282,
+    "function": 4643,
+    "python": 18,
+    "class": 272,
+    "js": 9,
+    "mjs": 30,
+    "route": 249,
+    "ts": 963,
+    "tsx": 344,
+    "css": 8,
+    "cjs": 5,
+    "sql-table": 152,
+    "sql-policy": 301,
+    "sql": 63
+  },
+  "topConnected": [
+    {
+      "id": "file:src/engin/generated/surfaces.ts",
+      "degree": 588,
+      "label": "surfaces.ts",
+      "type": "ts",
+      "path": "src/engin/generated/surfaces.ts"
+    },
+    {
+      "id": "file:engine/generated/surfaces.ts",
+      "degree": 573,
+      "label": "surfaces.ts",
+      "type": "ts",
+      "path": "engine/generated/surfaces.ts"
+    },
+    {
+      "id": "file:supabase/client/safeGetUser.ts",
+      "degree": 354,
+      "label": "safeGetUser.ts",
+      "type": "ts",
+      "path": "supabase/client/safeGetUser.ts"
+    },
+    {
+      "id": "file:supabase/server/serverClient.ts",
+      "degree": 351,
+      "label": "serverClient.ts",
+      "type": "ts",
+      "path": "supabase/server/serverClient.ts"
+    },
+    {
+      "id": "file:src/engin/generated/engins.ts",
+      "degree": 277,
+      "label": "engins.ts",
+      "type": "ts",
+      "path": "src/engin/generated/engins.ts"
+    },
+    {
+      "id": "file:engine/generated/engins.ts",
+      "degree": 218,
+      "label": "engins.ts",
+      "type": "ts",
+      "path": "engine/generated/engins.ts"
+    },
+    {
+      "id": "function:supabase/client/safeGetUser.ts#safeGetUser",
+      "degree": 192,
+      "label": "safeGetUser",
+      "type": "function",
+      "path": "supabase/client/safeGetUser.ts"
+    },
+    {
+      "id": "function:supabase/server/serverClient.ts#createServerClient",
+      "degree": 182,
+      "label": "createServerClient",
+      "type": "function",
+      "path": "supabase/server/serverClient.ts"
+    },
+    {
+      "id": "file:utils/index.ts",
+      "degree": 178,
+      "label": "index.ts",
+      "type": "ts",
+      "path": "utils/index.ts"
+    },
+    {
+      "id": "function:utils/index.ts#toErrorMessage",
+      "degree": 109,
+      "label": "toErrorMessage",
+      "type": "function",
+      "path": "utils/index.ts"
+    }
+  ]
+}

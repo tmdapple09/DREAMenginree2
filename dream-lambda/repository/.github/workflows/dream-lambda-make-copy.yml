@@ -1,0 +1,54 @@
+# DREAM Lambda, step one. Run this once.
+#
+# It puts a copy of this entire repository in the folder dream-lambda/repository.
+# Nothing outside that folder is changed. After this, use the "DREAM Lambda" action:
+# it works only on the files in that folder.
+
+name: DREAM Lambda - make the copy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dream-lambda
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Copy the entire repository into the folder
+        shell: bash
+        run: |
+          FOLDER=dream-lambda/repository
+          if [ -d "$FOLDER" ]; then
+            echo "$FOLDER is already here, so nothing was changed. To start over, delete that folder and run this again."
+            exit 0
+          fi
+          git config user.name "DREAM Lambda"
+          git config user.email "dream-lambda@users.noreply.github.com"
+
+          make_copy() {
+            git fetch --quiet --depth=1 origin "$GITHUB_REF_NAME" && git reset --quiet FETCH_HEAD || return 1
+            git read-tree --prefix="$FOLDER/" FETCH_HEAD || return 1
+            git rm -r -q --cached --ignore-unmatch -- "$FOLDER/dream-lambda" "$@"
+            git commit --quiet -m "DREAM Lambda: copy of the entire repository [skip ci] [skip vercel]" || return 1
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          }
+
+          for try in 1 2 3; do
+            if make_copy 2> problem.txt; then
+              echo "Done. $(git ls-tree -r --name-only HEAD -- "$FOLDER" | wc -l) files are in $FOLDER."
+              exit 0
+            fi
+            cat problem.txt
+            # If GitHub refuses workflow files inside the copy, make the copy without them.
+            if grep -q "workflows. permission" problem.txt; then
+              make_copy "$FOLDER/.github/workflows" && echo "Done, without the workflow files." && exit 0
+            fi
+          done
+          exit 1

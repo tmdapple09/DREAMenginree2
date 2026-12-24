@@ -1,0 +1,48 @@
+
+
+
+@view-transition {
+  navigation: auto;
+}
+
+
+.dream-dm-bar {
+  view-transition-name: dream-dm-bar;
+}
+
+
+.gold-button {
+  view-transition-name: gold-button;
+}
+
+
+.primary-surface {
+  view-transition-name: primary-surface;
+}
+
+
+::view-transition-old(primary-surface) {
+  animation: 200ms ease-out both fade-out;
+}
+
+::view-transition-new(primary-surface) {
+  animation: 200ms ease-in both fade-in;
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+::view-transition-old(gold-button),
+::view-transition-new(gold-button) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+

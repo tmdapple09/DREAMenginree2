@@ -1,0 +1,63 @@
+import type {
+    CartridgeAchievementsAPI,
+    CartridgeAssetsAPI,
+    CartridgeAudioAPI,
+    CartridgeHapticsAPI,
+    CartridgeNetworkAPI,
+    CartridgeSaveAPI,
+} from '../cartridge';
+
+
+
+function warn(capability: string, method: string): void {
+  if (process.env.NODE_ENV !== 'production') {
+    console.warn(
+      `[GameEngin] Cartridge called api.${capability}.${method}() but did not declare '${capability}' in capabilities[]. ` +
+      `The stub no-op was used. Add '${capability}' to your cartridge capabilities to activate the real implementation.`,
+    );
+  }
+}
+
+export const stubSaveAPI: CartridgeSaveAPI = {
+  async list()             { warn('save', 'list'); return []; },
+  async load()             { warn('save', 'load'); return null; },
+  async write()            { warn('save', 'write'); },
+  async erase()            { warn('save', 'erase'); },
+  async autoSave()         { warn('save', 'autoSave'); },
+};
+
+export const stubAchievementsAPI: CartridgeAchievementsAPI = {
+  async unlock()           { warn('achievements', 'unlock'); },
+  async progress()         { warn('achievements', 'progress'); },
+  async getAll()           { warn('achievements', 'getAll'); return []; },
+};
+
+export const stubAudioAPI: CartridgeAudioAPI = {
+  async resume()           { warn('audio', 'resume'); },
+  async play()             { warn('audio', 'play'); return { stop: () => {}, setVolume: () => {} }; },
+  sfx()                    { warn('audio', 'sfx'); },
+  registerSFX()            { warn('audio', 'registerSFX'); },
+  setMusicVolume()         { warn('audio', 'setMusicVolume'); },
+  setSFXVolume()           { warn('audio', 'setSFXVolume'); },
+  fadeOut()                { warn('audio', 'fadeOut'); },
+};
+
+export const stubHapticsAPI: CartridgeHapticsAPI = {
+  rumble()                 { warn('haptics', 'rumble'); },
+  tap()                    { warn('haptics', 'tap'); },
+  impact()                 { warn('haptics', 'impact'); },
+};
+
+export const stubAssetsAPI: CartridgeAssetsAPI = {
+  prefetch()               { warn('assets', 'prefetch'); },
+  get()                    { warn('assets', 'get'); return null; },
+  resolve(path: string)    { warn('assets', 'resolve'); return path; },
+};
+
+export const stubNetworkAPI: CartridgeNetworkAPI = {
+  async joinSession()      { warn('network', 'joinSession'); return ''; },
+  async leaveSession()     { warn('network', 'leaveSession'); },
+  broadcast()              { warn('network', 'broadcast'); },
+  onMessage()              { warn('network', 'onMessage'); return () => {}; },
+  getPlayers()             { warn('network', 'getPlayers'); return []; },
+};

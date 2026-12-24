@@ -1,0 +1,7 @@
+import { NextRequest, NextResponse } from 'next/server';
+
+
+
+export async function POST(req: NextRequest): Promise<NextResponse> {
+  return NextResponse.redirect(new URL('/api/ai/eams', req.url), 308);
+}

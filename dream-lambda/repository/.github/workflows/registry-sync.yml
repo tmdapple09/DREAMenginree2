@@ -1,0 +1,59 @@
+name: Sync Engine Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-engine-registry-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  update-registry:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '25.9.0'
+
+      - name: Run Registry Wire-Up
+        run: node scripts/wire-orphans.mjs
+
+      - name: Upload generated Engin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: engin-generated-${{ github.ref_name }}
+          path: |
+            engine/generated/**
+            build-memory/registry.json
+            build-memory/os-architecture-map.md
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Push Updates
+        run: |
+          git config user.name "DREAMengin-Bot"
+          git config user.email "bot@dreamengin.com"
+
+          git add engine/generated/ build-memory/registry.json build-memory/os-architecture-map.md
+
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update engine registry [skip ci]"
+
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          else
+            echo "No generated changes to commit."
+          fi

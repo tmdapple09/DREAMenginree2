@@ -1,0 +1,235 @@
+
+
+
+
+
+
+
+
+
+
+export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+
+export interface LogEntry {
+  id: string;
+  timestamp: string;
+  level: LogLevel;
+  message: string;
+  
+  context?: Record<string, unknown>;
+  
+  source?: string;
+}
+
+export interface MetricPoint {
+  id: string;
+  timestamp: string;
+  
+  name: string;
+  value: number;
+  
+  labels?: Record<string, string>;
+  unit?: string;
+}
+
+export interface TraceSpan {
+  id: string;
+  
+  trace_id: string;
+  timestamp: string;
+  
+  name: string;
+  duration_ms: number;
+  status: 'ok' | 'error' | 'timeout';
+  tags?: Record<string, string>;
+}
+
+export interface TelemetrySnapshot {
+  logs: LogEntry[];
+  metrics: MetricPoint[];
+  traces: TraceSpan[];
+  
+  collected_at: string;
+}
+
+const MAX_ENTRIES = 500;
+
+
+const logBuffer: LogEntry[] = [];
+const metricBuffer: MetricPoint[] = [];
+const traceBuffer: TraceSpan[] = [];
+
+let _counter = 0;
+
+function nextId(prefix: string): string {
+  _counter += 1;
+  return `${prefix}-${_counter}-${Date.now()}`;
+}
+
+function pushCapped<T>(buffer: T[], entry: T): void {
+  buffer.push(entry);
+  if (buffer.length > MAX_ENTRIES) {
+    buffer.shift();
+  }
+}
+
+let _otelBridge: typeof import('./otelBridge') | null = null;
+
+
+function getOtelBridge(): typeof import('./otelBridge') | null {
+  if (_otelBridge !== undefined && _otelBridge !== null) return _otelBridge;
+  if (typeof window !== 'undefined') return null; 
+  try {
+    
+
+    _otelBridge = require('./otelBridge') as typeof import('./otelBridge');
+  } catch {
+    _otelBridge = null;
+  }
+  return _otelBridge;
+}
+
+
+export function collectLog(
+  level: LogLevel,
+  message: string,
+  context?: Record<string, unknown>,
+  source?: string,
+): void {
+  pushCapped(logBuffer, {
+    id: nextId('log'),
+    timestamp: new Date().toISOString(),
+    level,
+    message,
+    context,
+    source,
+  });
+  getOtelBridge()?.otelRecordLog(level, source);
+}
+
+
+export function collectMetric(
+  name: string,
+  value: number,
+  labels?: Record<string, string>,
+  unit?: string,
+): void {
+  pushCapped(metricBuffer, {
+    id: nextId('met'),
+    timestamp: new Date().toISOString(),
+    name,
+    value,
+    labels,
+    unit,
+  });
+  getOtelBridge()?.otelRecordMetric(name, value, labels);
+}
+
+
+export function collectTrace(
+  name: string,
+  duration_ms: number,
+  status: TraceSpan['status'],
+  tags?: Record<string, string>,
+  trace_id?: string,
+): void {
+  pushCapped(traceBuffer, {
+    id: nextId('trc'),
+    trace_id: trace_id ?? `trace-${Date.now()}`,
+    timestamp: new Date().toISOString(),
+    name,
+    duration_ms,
+    status,
+    tags,
+  });
+  getOtelBridge()?.otelRecordTrace(name, duration_ms, status, tags);
+}
+
+
+export function getSnapshot(windowMs: number = 5 * 60 * 1000): TelemetrySnapshot {
+  const cutoff = new Date(Date.now() - windowMs).toISOString();
+  return {
+    logs: logBuffer.filter((e) => e.timestamp >= cutoff),
+    metrics: metricBuffer.filter((e) => e.timestamp >= cutoff),
+    traces: traceBuffer.filter((e) => e.timestamp >= cutoff),
+    collected_at: new Date().toISOString(),
+  };
+}
+
+
+export function getBufferStats(): { logs: number; metrics: number; traces: number } {
+  return {
+    logs: logBuffer.length,
+    metrics: metricBuffer.length,
+    traces: traceBuffer.length,
+  };
+}
+
+
+export function clearBuffers(): void {
+  logBuffer.length = 0;
+  metricBuffer.length = 0;
+  traceBuffer.length = 0;
+  _counter = 0;
+}
+
+
+export function collectBatchLogs(
+  entries: ReadonlyArray<{ level: LogLevel; message: string; context?: Record<string, unknown>; source?: string }>,
+): void {
+  for (const e of entries) {
+    collectLog(e.level, e.message, e.context, e.source);
+  }
+}
+
+
+export function getErrorRate(windowMs: number = 5 * 60 * 1000): number {
+  const cutoff = new Date(Date.now() - windowMs).toISOString();
+  const errorCount = logBuffer.filter(
+    (e) => e.timestamp >= cutoff && e.level === 'error',
+  ).length;
+  const windowMinutes = windowMs / 60_000;
+  return windowMinutes > 0 ? errorCount / windowMinutes : 0;
+}
+
+
+export function getP95Latency(windowMs: number = 5 * 60 * 1000): number {
+  const cutoff = new Date(Date.now() - windowMs).toISOString();
+  const durations = traceBuffer
+    .filter((t) => t.timestamp >= cutoff)
+    .map((t) => t.duration_ms)
+    .sort((a, b) => a - b);
+  if (durations.length === 0) return 0;
+  const idx = Math.floor(durations.length * 0.95);
+  return durations[Math.min(idx, durations.length - 1)];
+}
+
+
+export function groupTracesByTraceId(windowMs: number = 5 * 60 * 1000): Map<string, TraceSpan[]> {
+  const cutoff = new Date(Date.now() - windowMs).toISOString();
+  const result = new Map<string, TraceSpan[]>();
+  for (const span of traceBuffer) {
+    if (span.timestamp < cutoff) continue;
+    const bucket = result.get(span.trace_id) ?? [];
+    bucket.push(span);
+    result.set(span.trace_id, bucket);
+  }
+  return result;
+}
+
+export interface LogSeverityCounts {
+  debug: number;
+  info: number;
+  warn: number;
+  error: number;
+}
+
+
+export function getLogCountsBySeverity(windowMs: number = 5 * 60 * 1000): LogSeverityCounts {
+  const cutoff = new Date(Date.now() - windowMs).toISOString();
+  const counts: LogSeverityCounts = { debug: 0, info: 0, warn: 0, error: 0 };
+  for (const e of logBuffer) {
+    if (e.timestamp >= cutoff) counts[e.level]++;
+  }
+  return counts;
+}

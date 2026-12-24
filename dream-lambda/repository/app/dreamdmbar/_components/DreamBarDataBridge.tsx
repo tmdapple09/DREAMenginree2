@@ -1,0 +1,180 @@
+'use client';
+
+import { useDualRuntime } from '@/components/runtime/dream.DualRuntimeContainer';
+import { useDreamSystem } from '@/dreamdmbar/runtime/DreamSystemContext';
+import { DIVIDER_H } from '@/dreamdmbar/runtime/barInteractions';
+import type { SystemPanelId } from '@/components/panels/panelTypes';
+import { EnginDispatcher } from '@/engine/runtime/EnginDispatcher';
+import { dreamOSBus } from '@/engine/runtime/dreamOSBus';
+import { createClient } from '@/supabase/client/client';
+import { useCallback, useEffect } from 'react';
+
+type ProfileLike = {
+  id?: string;
+  handle?: string | null;
+  display_name?: string | null;
+  avatar_url?: string | null;
+};
+
+const DEFAULT_WORKFLOW_SPLIT = 0.5;
+
+
+export default function DreamBarDataBridge({
+  userId,
+  profile,
+  initialPosts,
+  isAdmin,
+}: {
+  userId: string;
+  profile: ProfileLike | null;
+  initialPosts: unknown[];
+  isAdmin?: boolean;
+}) {
+  const dualRuntime = useDualRuntime();
+  const {
+    registerRuntimeCallbacks,
+    unregisterRuntimeCallbacks,
+    closeBothMenus,
+    closeDrEams,
+    splitRatio,
+    setSplitRatio,
+    isBarMinimized,
+    setIsBarMinimized,
+    setHomeData,
+  } = useDreamSystem();
+
+  
+  useEffect(() => {
+    setHomeData({ userId, profile: profile ?? null, initialPosts, isAdmin: isAdmin ?? false });
+    return () => setHomeData(null);
+  }, [userId, profile, initialPosts, isAdmin, setHomeData]);
+
+  
+  useEffect(() => {
+    const sb = createClient();
+    let subscription: { unsubscribe: () => void } | null = null;
+    try {
+      const result = sb.auth.onAuthStateChange((event: string) => {
+        if (event === 'SIGNED_OUT') {
+          (window.top ?? window).location.href = '/login';
+        }
+      });
+      subscription = result?.data?.subscription ?? null;
+    } catch {
+      
+      
+      
+      
+    }
+    return () => subscription?.unsubscribe();
+  }, []);
+
+  const revealSplitRuntime = useCallback((nextRatio = DEFAULT_WORKFLOW_SPLIT) => {
+    setIsBarMinimized(false);
+    setSplitRatio((current) => {
+      if (current >= 0.98 || current <= 0.02) {
+        return nextRatio;
+      }
+      return current;
+    });
+  }, [setIsBarMinimized, setSplitRatio]);
+
+  const returnHome = useCallback(() => {
+    dualRuntime.goToHome();
+    revealSplitRuntime(DEFAULT_WORKFLOW_SPLIT);
+    closeBothMenus();
+    closeDrEams();
+  }, [closeBothMenus, closeDrEams, dualRuntime, revealSplitRuntime]);
+
+  const openHomeDreamSpace = useCallback(() => {
+    dualRuntime.goToHomeDreamSpace();
+    revealSplitRuntime(DEFAULT_WORKFLOW_SPLIT);
+  }, [dualRuntime, revealSplitRuntime]);
+
+  
+  const returnDreamSpace = useCallback(() => {
+    dualRuntime.setBottomRuntime('DreamSpace');
+    dualRuntime.setDominantRuntime('DreamSpace');
+    setIsBarMinimized(false);
+    setSplitRatio((current) => (current >= 0.5 ? 0.25 : current));
+    closeBothMenus();
+    closeDrEams();
+  }, [closeBothMenus, closeDrEams, dualRuntime, setIsBarMinimized, setSplitRatio]);
+
+  const openInSurface = useCallback((id: SystemPanelId) => {
+    dualRuntime.setTopRuntime({ type: 'panel', name: id });
+    revealSplitRuntime(Math.max(splitRatio, 0.5));
+  }, [dualRuntime, revealSplitRuntime, splitRatio]);
+
+  const openInDominant = useCallback((path: string) => {
+    const world = { type: 'custom' as const, path };
+    if (dualRuntime.state.dominantRegion === 'DreamSpace') {
+      dualRuntime.setBottomRuntime(world);
+      revealSplitRuntime(Math.min(splitRatio, 0.5));
+      return;
+    }
+    dualRuntime.setTopRuntime(world);
+    revealSplitRuntime(Math.max(splitRatio, 0.5));
+  }, [dualRuntime, revealSplitRuntime, splitRatio]);
+
+  useEffect(() => {
+    registerRuntimeCallbacks({
+      returnHome,
+      openInSurface,
+      openInDominant,
+      openHomeDreamSpace,
+      returnDreamSpace,
+    });
+    return unregisterRuntimeCallbacks;
+  }, [openHomeDreamSpace, openInDominant, openInSurface, registerRuntimeCallbacks, returnDreamSpace, returnHome, unregisterRuntimeCallbacks]);
+
+  
+  useEffect(() => {
+    if (splitRatio >= 0.55) {
+      dualRuntime.setDominantRuntime('Surface Space');
+      return;
+    }
+    if (splitRatio <= 0.45) {
+      dualRuntime.setDominantRuntime('DreamSpace');
+    }
+  }, [dualRuntime, splitRatio]);
+
+  
+  useEffect(() => {
+    dreamOSBus.publishRuntimeContext({
+      region: 'Surface Space',
+      world: dualRuntime.state.surfaceSpaceWorld,
+      splitRatio,
+      dominant: dualRuntime.state.dominantRegion === 'Surface Space',
+    });
+    dreamOSBus.publishRuntimeContext({
+      region: 'DreamSpace',
+      world: dualRuntime.state.dreamSpaceWorld,
+      splitRatio: 1 - splitRatio,
+      dominant: dualRuntime.state.dominantRegion === 'DreamSpace',
+    });
+  }, [
+    dualRuntime.state.dominantRegion,
+    dualRuntime.state.dreamSpaceWorld,
+    dualRuntime.state.surfaceSpaceWorld,
+    splitRatio,
+  ]);
+
+  
+  useEffect(() => {
+    const dispatcher = EnginDispatcher.getInstance();
+    const updateSeam = () => {
+      const vh = window.innerHeight;
+      const dividerHeight = isBarMinimized ? 0 : DIVIDER_H;
+      const seamY = Math.round(((vh - dividerHeight) * splitRatio) + dividerHeight / 2);
+      dispatcher.setDreamDMBarY(seamY);
+    };
+
+    updateSeam();
+    window.addEventListener('resize', updateSeam);
+    return () => window.removeEventListener('resize', updateSeam);
+  }, [isBarMinimized, splitRatio]);
+
+  return null;
+}
+
