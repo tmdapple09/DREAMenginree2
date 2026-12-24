@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-03T11:54:04.847Z",
+  "generated_at": "2026-12-24T07:38:31.582Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 30,
   "events": [
@@ -7,6 +7,9 @@
       "event": "beforeunload",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engine/intelligence/useSessionIntelligence.ts",
+        "dream-lambda/repository/engins/gameengin/games/useRemoteChannel.ts",
+        "dream-lambda/repository/engins/gameengin/launcher.ts",
         "engine/intelligence/useSessionIntelligence.ts",
         "engins/gameengin/games/useRemoteChannel.ts",
         "engins/gameengin/launcher.ts"
@@ -16,6 +19,7 @@
       "event": "de-ctrl-button",
       "payload_type": "ButtonInteractionEvent",
       "files": [
+        "dream-lambda/repository/engins/gameengin/games/gameControllerButtons.ts",
         "engins/gameengin/games/gameControllerButtons.ts"
       ]
     },
@@ -26,6 +30,11 @@
         "components/games/dream.EchoArena.tsx",
         "components/games/dream.NeonDrift.tsx",
         "components/games/madmaxi/dream.MadmaxiGame.tsx",
+        "dream-lambda/repository/components/games/dream.EchoArena.tsx",
+        "dream-lambda/repository/components/games/dream.NeonDrift.tsx",
+        "dream-lambda/repository/components/games/madmaxi/dream.MadmaxiGame.tsx",
+        "dream-lambda/repository/engins/gameengin/GameRuntime.tsx",
+        "dream-lambda/repository/engins/gameengin/games/useGameInputKeyboardBridge.ts",
         "engins/gameengin/GameRuntime.tsx",
         "engins/gameengin/games/useGameInputKeyboardBridge.ts"
       ]
@@ -34,6 +43,7 @@
       "event": "de-game-layout-change",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engins/gameengin/games/useImmersiveGameLayout.ts",
         "engins/gameengin/games/useImmersiveGameLayout.ts"
       ]
     },
@@ -41,6 +51,7 @@
       "event": "de-game-start",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engins/gameengin/games/hooks.ts",
         "engins/gameengin/games/hooks.ts"
       ]
     },
@@ -48,7 +59,8 @@
       "event": "de-theme-changed",
       "payload_type": null,
       "files": [
-        "components/dream.ThemeApplicator.tsx"
+        "components/dream.ThemeApplicator.tsx",
+        "dream-lambda/repository/components/dream.ThemeApplicator.tsx"
       ]
     },
     {
@@ -56,20 +68,24 @@
       "payload_type": null,
       "files": [
         "app/settings/appearance/page.tsx",
-        "components/dream.VoidThemeToggle.tsx"
+        "components/dream.VoidThemeToggle.tsx",
+        "dream-lambda/repository/app/settings/appearance/page.tsx",
+        "dream-lambda/repository/components/dream.VoidThemeToggle.tsx"
       ]
     },
     {
       "event": "de:avatar:updated",
       "payload_type": null,
       "files": [
-        "components/games/dream.GamesHub.tsx"
+        "components/games/dream.GamesHub.tsx",
+        "dream-lambda/repository/components/games/dream.GamesHub.tsx"
       ]
     },
     {
       "event": "de:input-intent",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/dreamdmbar/dreamsurface.dreamdmbar.tsx",
         "dreamdmbar/dreamsurface.dreamdmbar.tsx"
       ]
     },
@@ -77,41 +93,47 @@
       "event": "de:open-side-b",
       "payload_type": null,
       "files": [
-        "components/daydream/dream.shell.DaydreamShell.tsx"
+        "components/daydream/dream.shell.DaydreamShell.tsx",
+        "dream-lambda/repository/components/daydream/dream.shell.DaydreamShell.tsx"
       ]
     },
     {
       "event": "dragover",
       "payload_type": null,
       "files": [
-        "components/dreams/dream.GlobalDragLayer.tsx"
+        "components/dreams/dream.GlobalDragLayer.tsx",
+        "dream-lambda/repository/components/dreams/dream.GlobalDragLayer.tsx"
       ]
     },
     {
       "event": "dream:drag-end",
       "payload_type": null,
       "files": [
-        "components/dreams/dream.GlobalDragLayer.tsx"
+        "components/dreams/dream.GlobalDragLayer.tsx",
+        "dream-lambda/repository/components/dreams/dream.GlobalDragLayer.tsx"
       ]
     },
     {
       "event": "dream:drag-move",
       "payload_type": null,
       "files": [
-        "components/dreams/dream.GlobalDragLayer.tsx"
+        "components/dreams/dream.GlobalDragLayer.tsx",
+        "dream-lambda/repository/components/dreams/dream.GlobalDragLayer.tsx"
       ]
     },
     {
       "event": "dream:drag-start",
       "payload_type": null,
       "files": [
-        "components/dreams/dream.GlobalDragLayer.tsx"
+        "components/dreams/dream.GlobalDragLayer.tsx",
+        "dream-lambda/repository/components/dreams/dream.GlobalDragLayer.tsx"
       ]
     },
     {
       "event": "dreamengin:boogieman",
       "payload_type": "PolicyResult",
       "files": [
+        "dream-lambda/repository/engine/policy/boogiePolicy.ts",
         "engine/policy/boogiePolicy.ts"
       ]
     },
@@ -119,6 +141,7 @@
       "event": "dreamengin:idari",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engine/agents/agentBus.ts",
         "engine/agents/agentBus.ts"
       ]
     },
@@ -126,7 +149,8 @@
       "event": "drop",
       "payload_type": null,
       "files": [
-        "components/dreams/dream.GlobalDragLayer.tsx"
+        "components/dreams/dream.GlobalDragLayer.tsx",
+        "dream-lambda/repository/components/dreams/dream.GlobalDragLayer.tsx"
       ]
     },
     {
@@ -134,7 +158,9 @@
       "payload_type": null,
       "files": [
         "components/dreams/dream.PlatformErrorReporter.tsx",
-        "components/gameengin/dream.cartridge.CartridgeErrorBoundary.tsx"
+        "components/gameengin/dream.cartridge.CartridgeErrorBoundary.tsx",
+        "dream-lambda/repository/components/dreams/dream.PlatformErrorReporter.tsx",
+        "dream-lambda/repository/components/gameengin/dream.cartridge.CartridgeErrorBoundary.tsx"
       ]
     },
     {
@@ -142,6 +168,9 @@
       "payload_type": null,
       "files": [
         "components/gameengin/input/DualSenseManager.ts",
+        "dream-lambda/repository/components/gameengin/input/DualSenseManager.ts",
+        "dream-lambda/repository/engins/gameengin/games/DualSenseManager.ts",
+        "dream-lambda/repository/engins/gameengin/games/useGamepad.ts",
         "engins/gameengin/games/DualSenseManager.ts",
         "engins/gameengin/games/useGamepad.ts"
       ]
@@ -151,6 +180,9 @@
       "payload_type": null,
       "files": [
         "components/gameengin/input/DualSenseManager.ts",
+        "dream-lambda/repository/components/gameengin/input/DualSenseManager.ts",
+        "dream-lambda/repository/engins/gameengin/games/DualSenseManager.ts",
+        "dream-lambda/repository/engins/gameengin/games/useGamepad.ts",
         "engins/gameengin/games/DualSenseManager.ts",
         "engins/gameengin/games/useGamepad.ts"
       ]
@@ -159,6 +191,7 @@
       "event": "offline",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engine/offline/offlineCache.ts",
         "engine/offline/offlineCache.ts"
       ]
     },
@@ -166,6 +199,8 @@
       "event": "online",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engine/offline/offlineCache.ts",
+        "dream-lambda/repository/engine/runtime/offlineQueue.ts",
         "engine/offline/offlineCache.ts",
         "engine/runtime/offlineQueue.ts"
       ]
@@ -180,6 +215,14 @@
         "components/home/dream.NeuralSeamCanvas.tsx",
         "components/home/dream.bar.PersistentDreamBar.tsx",
         "components/runtime/dream.shell.RuntimeShell.tsx",
+        "dream-lambda/repository/app/dreamdmbar/_components/HomeDreamRegion.tsx",
+        "dream-lambda/repository/components/dream.HomeFeed.tsx",
+        "dream-lambda/repository/components/dream.widget.AnchorWidget.tsx",
+        "dream-lambda/repository/components/home/dream.NeuralSeamCanvas.tsx",
+        "dream-lambda/repository/components/home/dream.bar.PersistentDreamBar.tsx",
+        "dream-lambda/repository/components/runtime/dream.shell.RuntimeShell.tsx",
+        "dream-lambda/repository/dreamdmbar/dreamsurface.dreamdmbar.tsx",
+        "dream-lambda/repository/hooks/useResponsive.ts",
         "dreamdmbar/dreamsurface.dreamdmbar.tsx",
         "hooks/useResponsive.ts"
       ]
@@ -188,14 +231,16 @@
       "event": "pointercancel",
       "payload_type": null,
       "files": [
-        "components/dream.FirstTouchActivator.tsx"
+        "components/dream.FirstTouchActivator.tsx",
+        "dream-lambda/repository/components/dream.FirstTouchActivator.tsx"
       ]
     },
     {
       "event": "pointerdown",
       "payload_type": null,
       "files": [
-        "components/dream.FirstTouchActivator.tsx"
+        "components/dream.FirstTouchActivator.tsx",
+        "dream-lambda/repository/components/dream.FirstTouchActivator.tsx"
       ]
     },
     {
@@ -204,6 +249,9 @@
       "files": [
         "components/dream.FirstTouchActivator.tsx",
         "components/home/dream.ActiveModuleSurface.tsx",
+        "dream-lambda/repository/components/dream.FirstTouchActivator.tsx",
+        "dream-lambda/repository/components/home/dream.ActiveModuleSurface.tsx",
+        "dream-lambda/repository/engine/rendering/god-tier/useGodTier.ts",
         "engine/rendering/god-tier/useGodTier.ts"
       ]
     },
@@ -212,13 +260,16 @@
       "payload_type": null,
       "files": [
         "components/dream.FirstTouchActivator.tsx",
-        "components/home/dream.ActiveModuleSurface.tsx"
+        "components/home/dream.ActiveModuleSurface.tsx",
+        "dream-lambda/repository/components/dream.FirstTouchActivator.tsx",
+        "dream-lambda/repository/components/home/dream.ActiveModuleSurface.tsx"
       ]
     },
     {
       "event": "starmaker:load-recording",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engins/engin.StarMakerEngin.tsx",
         "engins/engin.StarMakerEngin.tsx"
       ]
     },
@@ -226,6 +277,7 @@
       "event": "storage",
       "payload_type": null,
       "files": [
+        "dream-lambda/repository/engins/renderengin/serviceRuntime.ts",
         "engins/renderengin/serviceRuntime.ts"
       ]
     },
@@ -234,7 +286,9 @@
       "payload_type": null,
       "files": [
         "components/dreams/dream.PlatformErrorReporter.tsx",
-        "components/gameengin/dream.cartridge.CartridgeErrorBoundary.tsx"
+        "components/gameengin/dream.cartridge.CartridgeErrorBoundary.tsx",
+        "dream-lambda/repository/components/dreams/dream.PlatformErrorReporter.tsx",
+        "dream-lambda/repository/components/gameengin/dream.cartridge.CartridgeErrorBoundary.tsx"
       ]
     }
   ]
