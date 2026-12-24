@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-20T01:18:27.606Z",
+  "generatedAt": "2026-12-24T10:20:17.583Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
@@ -21,7 +21,7 @@
     "dr-eams-tool": 26,
     "hook": 13,
     "engine-system": 0,
-    "engine-utility": 1
+    "engine-utility": 0
   },
   "entries": [
     {
@@ -10688,21 +10688,6 @@
       "engine": "Universal",
       "exports": [
         "useViewCounter"
-      ]
-    },
-    {
-      "id": "lib/gameReadyIntegrity",
-      "slot": "engine-utility",
-      "path": "lib/gameReadyIntegrity.ts",
-      "engine": "Universal",
-      "exports": [
-        "certificatePayload",
-        "computeIndexedGeometryDigest",
-        "digestObject",
-        "sha256Hex",
-        "stableStringify",
-        "verifyGameReadyCertificate",
-        "verifySha256Integrity"
       ]
     },
     {

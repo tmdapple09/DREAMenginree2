@@ -2,6 +2,173 @@
 
 Newest run first.
 
+## Run 3 (2026-12-24 10:20 UTC)
+
+- **Rounds:** 64 (114 in its life so far)
+- **Size:** 8 quantum units, 1,396,614 connections
+- **Skill, on files it never practised on:** fills in hidden code 16.9% right, finds the file a reference means 83.0% of the time. Its twin, the same size and never practised: 0.0% and 92.8%. The difference is what practice taught it. Measured once, after the last round, and nothing it learns depends on it.
+- **The copy:** 2,307 files. 30 of 49 broken references connected (0 new, 0 corrected, 0 undone). 0 names changed.
+- **Built on:** build-memory/actions.json (880 facts); build-memory/events.json (151 facts); build-memory/registry.json (12,436 facts); build-memory/routes.json (180 facts); build-memory/schema.json (0 facts); build-memory/ui-surfaces.json (622 facts); repo-visualizer/graph.json (5,040 connections); Dreamengin.names.json (4,826 names); 370 data files, 67 of them from the brain
+- **Carried over:** the memory of the 2152-neuron network, 10,664 of its 10,664 words with 91% of what it had learned about them
+
+How it built itself. The scores are its guesses while practising, before it learned from each one. "How it went" is against what it expected: past 2 either way leaves a permanent mark, less than that fades.
+
+| Round | What it did | Units | Hidden code | Right file | How it went | Path straightness |
+| --- | --- | --- | --- | --- | --- | --- |
+| 51 | kept its shape and practised | 4 | 4.7% | 83.5% | +0.0 | 0.919 |
+| 52 | took smaller learning steps | 4 | 7.4% | 89.0% | +4.1 marked | 0.712 |
+| 53 | kept its shape and practised | 4 | 9.2% | 89.5% | +1.2 | 0.918 |
+| 54 | took smaller learning steps | 4 | 10.1% | 88.8% | +0.1 | 0.920 |
+| 55 | took smaller learning steps | 4 | 10.5% | 89.4% | +0.0 | 0.929 |
+| 56 | took smaller learning steps | 4 | 10.7% | 89.3% | -0.3 | 0.921 |
+| 57 | took smaller learning steps | 4 | 13.7% | 89.9% | +0.8 | 0.933 |
+| 58 | took smaller learning steps | 4 | 13.4% | 90.0% | -0.3 | 0.935 |
+| 59 | took smaller learning steps | 4 | 14.2% | 89.0% | -0.6 | 0.944 |
+| 60 | took smaller learning steps | 4 | 14.1% | 90.1% | -0.2 | 0.945 |
+| 61 | took smaller learning steps | 4 | 14.6% | 89.8% | -0.3 | 0.940 |
+| 62 | took smaller learning steps | 4 | 14.8% | 89.6% | -0.4 | 0.942 |
+| 63 | took smaller learning steps | 4 | 14.3% | 89.5% | -0.8 | 0.945 |
+| 64 | equation 03 propagator cut (sprang back) | 4 | 14.4% | 90.3% | +0.2 | 0.944 |
+| 65 | kept its shape and practised | 4 | 14.9% | 89.5% | -0.2 | 0.944 |
+| 66 | equation 08 forward diffusion cut (sprang back) | 4 | 14.2% | 89.5% | -0.6 | 0.946 |
+| 67 | took smaller learning steps | 4 | 15.2% | 90.3% | +0.5 | 0.948 |
+| 68 | took smaller learning steps | 4 | 13.5% | 90.4% | -1.2 | 0.947 |
+| 69 | took smaller learning steps | 4 | 15.0% | 89.5% | +0.0 | 0.945 |
+| 70 | took smaller learning steps | 4 | 15.1% | 90.1% | +0.6 | 0.947 |
+| 71 | took smaller learning steps | 4 | 13.6% | 89.9% | -1.3 | 0.948 |
+| 72 | followed the straightest path in the geometry of its answers | 4 | 15.5% | 90.0% | +1.3 | 0.841 |
+| 73 | took smaller learning steps | 4 | 14.2% | 89.6% | -0.9 | 0.945 |
+| 74 | followed the straightest path in the geometry of its answers | 4 | 14.8% | 89.8% | +0.4 | 0.833 |
+| 75 | took bigger learning steps | 4 | 16.2% | 89.7% | +1.1 | 0.945 |
+| 76 | took smaller learning steps | 4 | 14.7% | 90.1% | -0.7 | 0.944 |
+| 77 | took smaller learning steps | 4 | 16.0% | 89.8% | +0.5 | 0.942 |
+| 78 | took smaller learning steps | 4 | 15.5% | 90.1% | -0.2 | 0.946 |
+| 79 | followed the straightest path in the geometry of its answers | 4 | 14.0% | 90.4% | -1.4 | 0.837 |
+| 80 | took smaller learning steps | 4 | 16.1% | 89.8% | +1.0 | 0.939 |
+| 81 | took smaller learning steps | 4 | 15.4% | 90.2% | -0.0 | 0.941 |
+| 82 | equation 12 evidence bound cut (sprang back) | 4 | 15.0% | 90.1% | -0.6 | 0.947 |
+| 83 | took smaller learning steps | 4 | 16.1% | 89.7% | -0.0 | 0.943 |
+| 84 | took smaller learning steps | 4 | 15.2% | 89.5% | -1.4 | 0.940 |
+| 85 | kept its shape and practised | 4 | 17.1% | 89.7% | +1.9 | 0.943 |
+| 86 | took smaller learning steps | 4 | 16.3% | 89.9% | -0.2 | 0.942 |
+| 87 | took smaller learning steps | 4 | 15.8% | 90.0% | -0.7 | 0.942 |
+| 88 | grew two quantum units | 6 | 16.2% | 89.9% | +0.0 | 0.937 |
+| 89 | took smaller learning steps | 6 | 15.8% | 89.8% | -0.5 | 0.937 |
+| 90 | took smaller learning steps | 6 | 15.3% | 89.5% | -1.1 | 0.942 |
+| 91 | took bigger learning steps | 6 | 15.2% | 89.8% | +0.1 | 0.943 |
+| 92 | took smaller learning steps | 6 | 15.6% | 90.3% | +1.5 | 0.942 |
+| 93 | equation 04 currents cut (sprang back) | 6 | 16.4% | 89.4% | +0.2 | 0.941 |
+| 94 | took smaller learning steps | 6 | 15.6% | 90.2% | +0.3 | 0.941 |
+| 95 | took smaller learning steps | 6 | 16.5% | 90.1% | +1.1 | 0.932 |
+| 96 | took smaller learning steps | 6 | 16.0% | 90.2% | -0.5 | 0.939 |
+| 97 | took smaller learning steps | 6 | 16.5% | 89.7% | -0.5 | 0.937 |
+| 98 | equation 12 evidence bound cut (sprang back) | 6 | 15.5% | 89.4% | -2.1 marked | 0.938 |
+| 99 | took smaller learning steps | 6 | 16.5% | 89.7% | -0.3 | 0.943 |
+| 100 | took smaller learning steps | 6 | 16.9% | 89.7% | +0.5 | 0.937 |
+| 101 | followed the straightest path in the geometry of its answers | 6 | 16.8% | 89.3% | -0.8 | 0.804 |
+| 102 | took bigger learning steps | 6 | 15.8% | 90.2% | -0.5 | 0.938 |
+| 103 | took smaller learning steps | 6 | 16.7% | 90.1% | +1.3 | 0.935 |
+| 104 | took smaller learning steps | 6 | 17.2% | 90.3% | +1.2 | 0.937 |
+| 105 | took smaller learning steps | 6 | 16.1% | 89.4% | -2.9 marked | 0.937 |
+| 106 | pulse reversed (sprang back) | 6 | 16.7% | 89.6% | -0.0 | 0.927 |
+| 107 | took smaller learning steps | 6 | 18.1% | 89.6% | +1.1 | 0.914 |
+| 108 | followed the straightest path in the geometry of its answers | 6 | 17.5% | 90.4% | +0.1 | 0.799 |
+| 109 | took smaller learning steps | 6 | 16.0% | 90.2% | -2.3 marked | 0.935 |
+| 110 | equation 03 propagator cut (sprang back) | 6 | 16.9% | 90.2% | -0.2 | 0.937 |
+| 111 | kept its shape and practised | 6 | 16.7% | 89.9% | -1.0 | 0.933 |
+| 112 | grew two quantum units | 8 | 17.3% | 89.2% | -0.5 | 0.934 |
+| 113 | kept its shape and practised | 8 | 17.0% | 89.8% | -0.0 | 0.930 |
+| 114 | followed the straightest path in the geometry of its answers | 8 | 17.1% | 89.8% | -0.0 | 0.795 |
+
+Its permanent marks (what it leans toward or away from from now on):
+
+- For took smaller learning steps: +0.8
+- Against changing its own program: -0.1
+- Against equation 12 evidence bound cut: -0.1
+
+Where it goes wrong most (it practises these more):
+
+- `app/mission/page.tsx`
+- `engine/vm/index.ts`
+- `components/customize/dream.GlobalCustomizeUI.tsx`
+- `engine/editor/universalEditor.ts`
+- `components/contentengin/ExportPanel.tsx`
+
+What it has down best:
+
+- `engins/gameengin/index.ts`
+- `src/engin/generated/osArchitectureMap.ts`
+- `engine/generated/osArchitectureMap.ts`
+- `tailwind.config.ts`
+- `engins/forgeengin/forge-ngn/piece-registry.ts`
+
+Straight paths and learning, over 64 rounds: correlation -0.33 between how straight a round's path was and how well it went (+1 means straighter always went better, 0 means no link). It took the straightest path in the geometry of its answers 6 times.
+
+What it brought up to date in what was already built:
+
+- `Dreamengin.names.json`
+- `VISUAL-SCHEMATIC.md`
+- `build-memory/os-architecture-map.md`
+- `build-memory/registry.json`
+- `repo-visualizer/graph-stats.json`
+- `repo-visualizer/graph.json`
+- `src/engin/generated/osArchitectureMap.ts`
+- `src/engin/generated/systems.ts`
+
+Its own program (how it computes, which it rewrites itself):
+
+- Now: 7 of 7 parts on; 16 of 16 equations wired; pulse as it is; thought settles 3 steps.
+- Changes tried this run: 7. Stayed: 0. 0 have stayed in its life so far, and every earlier program is saved.
+
+How much it listens to each equation:
+
+| Equation | Wired in | Listens |
+| --- | --- | --- |
+| 04 currents | yes | 0.017 |
+| 08 forward diffusion | yes | 0.011 |
+| 01 Lindblad | yes | 0.010 |
+| 15 spike timing | yes | 0.010 |
+| 09 reverse diffusion | yes | 0.010 |
+| 10 neural ODE | yes | 0.009 |
+| 02 optimal control | yes | 0.009 |
+| 14 gating | yes | 0.009 |
+| 16 optics | yes | 0.009 |
+| 07 Boltzmann | yes | 0.009 |
+| 05 continuity and Poisson | yes | 0.009 |
+| 03 propagator | yes | 0.008 |
+| 13 membrane voltage | yes | 0.008 |
+| 11 flow matching | yes | 0.008 |
+| 12 evidence bound | yes | 0.008 |
+| 06 Schrodinger | yes | 0.007 |
+
+Names: not changed yet; in practice it is not right 95 times in 100.
+
+Files that read almost the same (left alone):
+
+- `engine/generated/surfaces.ts` and `src/engin/generated/surfaces.ts`
+- `engins/CodeEngin/modules/ai-co-pilot/useAgentSession.ts` and `engins/codeengin-ui/modules/ai-co-pilot/useAgentSession.ts`
+- `engins/CodeEngin/core/parser.ts` and `engins/codeengin-ui/core/parser.ts`
+- `engine/generated/osArchitectureMap.ts` and `src/engin/generated/osArchitectureMap.ts`
+- `engins/CodeEngin/modules/ai-co-pilot/dream.panel.AgentPanel.tsx` and `engins/codeengin-ui/modules/ai-co-pilot/dream.panel.AgentPanel.tsx`
+- `app/engines/games/builder/page.tsx` and `app/engines/games/scores/page.tsx`
+- `app/engines/code/ai/page.tsx` and `app/engines/code/projects/page.tsx`
+- `app/engines/lab/experiments/page.tsx` and `app/engines/lab/quantum/page.tsx`
+- `app/engines/music/arrange/page.tsx` and `app/engines/music/studio/page.tsx`
+- `app/engines/music/arrange/page.tsx` and `app/engines/music/library/page.tsx`
+
+Where the repository is least like itself (left alone):
+
+- `next-env.d.ts`
+- `tests/setup-env.ts`
+- `tailwindcss-animate.d.ts`
+- `engine/dreamnav/tau.ts`
+- `src/engin/generated/brain.ts`
+- `scripts/postbuild.ts`
+- `engine/generated/brain.ts`
+- `components/games/css-modules.d.ts`
+- `src/engin/generated/rulesets.ts`
+- `postcss.config.js`
+
 ## Run 2 (2026-12-24 07:36 UTC)
 
 - **Rounds:** 18 (50 in its life so far)

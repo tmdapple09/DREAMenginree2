@@ -41,7 +41,7 @@ export const osSlotCounts = {
   "dr-eams-tool": 26,
   "hook": 13,
   "engine-system": 0,
-  "engine-utility": 1
+  "engine-utility": 0
 } as const;
 
 export const osGeneratedRouters = {
@@ -409,7 +409,7 @@ export const osArchitectureGraph = {
     "dr-eams-tool": 26,
     "hook": 13,
     "engine-system": 0,
-    "engine-utility": 1
+    "engine-utility": 0
   }
 } as const;
 
@@ -6098,12 +6098,6 @@ export const osArchitectureStageEntries = {
       "slot": "hook",
       "path": "hooks/useViewCounter.ts",
       "engine": "Universal"
-    },
-    {
-      "id": "lib/gameReadyIntegrity",
-      "slot": "engine-utility",
-      "path": "lib/gameReadyIntegrity.ts",
-      "engine": "Universal"
     }
   ],
   "rerender-persistence": [
@@ -6557,7 +6551,7 @@ User Action / Agent / CI
 | dr-eams-tool | 26 |
 | hook | 13 |
 | engine-system | 0 |
-| engine-utility | 1 |
+| engine-utility | 0 |
 
 ## Architecture Stages
 

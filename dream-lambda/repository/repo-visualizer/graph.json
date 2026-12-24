@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T01:03:47.246Z",
+  "generatedAt": "2026-12-24T10:20:18.862Z",
   "root": ".",
   "nodes": [
     {
@@ -3062,6 +3062,26 @@
       "tags": []
     },
     {
+      "id": "file:.github/workflows/dream-lambda-make-copy.yml",
+      "label": "dream-lambda-make-copy.yml",
+      "type": "config",
+      "path": ".github/workflows/dream-lambda-make-copy.yml",
+      "parent": "folder:.github/workflows",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "file:.github/workflows/dream-lambda.yml",
+      "label": "dream-lambda.yml",
+      "type": "config",
+      "path": ".github/workflows/dream-lambda.yml",
+      "parent": "folder:.github/workflows",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
+    },
+    {
       "id": "file:.github/workflows/dream-train-semantic-pascal-llm-model.yml",
       "label": "dream-train-semantic-pascal-llm-model.yml",
       "type": "config",
@@ -3756,16 +3776,6 @@
       "label": "website-feature-.yml",
       "type": "config",
       "path": ".github/workflows/website-feature-.yml",
-      "parent": "folder:.github/workflows",
-      "loc": null,
-      "isOrphan": false,
-      "tags": []
-    },
-    {
-      "id": "file:.github/workflows/zerro.yml",
-      "label": "zerro.yml",
-      "type": "config",
-      "path": ".github/workflows/zerro.yml",
       "parent": "folder:.github/workflows",
       "loc": null,
       "isOrphan": false,
@@ -24365,7 +24375,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 30,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -24375,7 +24385,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 44,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -24385,7 +24395,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 50,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -24395,7 +24405,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 56,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -24405,7 +24415,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 80,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -24415,7 +24425,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 89,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -24425,7 +24435,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 109,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -24435,7 +24445,7 @@
       "path": "components/ui-system/responsive.ts",
       "parent": "file:components/ui-system/responsive.ts",
       "loc": 127,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -28988,7 +28998,7 @@
       "path": "dreamr/activity/aqs.ts",
       "parent": "file:dreamr/activity/aqs.ts",
       "loc": 92,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -29122,7 +29132,7 @@
       "path": "dreamr/activity/scoring.ts",
       "parent": "file:dreamr/activity/scoring.ts",
       "loc": 31,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -29132,7 +29142,7 @@
       "path": "dreamr/activity/scoring.ts",
       "parent": "file:dreamr/activity/scoring.ts",
       "loc": 36,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -29142,7 +29152,7 @@
       "path": "dreamr/activity/scoring.ts",
       "parent": "file:dreamr/activity/scoring.ts",
       "loc": 41,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -29162,7 +29172,7 @@
       "path": "dreamr/activity/scoring.ts",
       "parent": "file:dreamr/activity/scoring.ts",
       "loc": 58,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -29222,7 +29232,7 @@
       "path": "dreamr/activity/scoring.ts",
       "parent": "file:dreamr/activity/scoring.ts",
       "loc": 138,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -29372,7 +29382,7 @@
       "path": "dreamr/activity/visibility-score.ts",
       "parent": "file:dreamr/activity/visibility-score.ts",
       "loc": 166,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -31074,7 +31084,7 @@
       "path": "engine/agents/adari.ts",
       "parent": "file:engine/agents/adari.ts",
       "loc": 85,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -31084,7 +31094,7 @@
       "path": "engine/agents/adari.ts",
       "parent": "folder:engine/agents",
       "loc": null,
-      "isOrphan": true,
+      "isOrphan": false,
       "tags": []
     },
     {
@@ -34170,7 +34180,7 @@
       "path": "engine/data-transform.ts",
       "parent": "file:engine/data-transform.ts",
       "loc": 45,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -34180,7 +34190,7 @@
       "path": "engine/data-transform.ts",
       "parent": "file:engine/data-transform.ts",
       "loc": 75,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -34190,7 +34200,7 @@
       "path": "engine/data-transform.ts",
       "parent": "file:engine/data-transform.ts",
       "loc": 110,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -35077,7 +35087,7 @@
       "path": "engine/dreams/types.ts",
       "parent": "file:engine/dreams/types.ts",
       "loc": 297,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -35137,7 +35147,7 @@
       "path": "engine/dreams/types.ts",
       "parent": "file:engine/dreams/types.ts",
       "loc": 371,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -35147,7 +35157,7 @@
       "path": "engine/dreams/types.ts",
       "parent": "file:engine/dreams/types.ts",
       "loc": 400,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -35157,7 +35167,7 @@
       "path": "engine/dreams/types.ts",
       "parent": "file:engine/dreams/types.ts",
       "loc": 405,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -40190,7 +40200,7 @@
       "path": "engine/observability/collector.ts",
       "parent": "file:engine/observability/collector.ts",
       "loc": 176,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -40200,7 +40210,7 @@
       "path": "engine/observability/collector.ts",
       "parent": "file:engine/observability/collector.ts",
       "loc": 185,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -40210,7 +40220,7 @@
       "path": "engine/observability/collector.ts",
       "parent": "file:engine/observability/collector.ts",
       "loc": 195,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -40220,7 +40230,7 @@
       "path": "engine/observability/collector.ts",
       "parent": "file:engine/observability/collector.ts",
       "loc": 207,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -40230,7 +40240,7 @@
       "path": "engine/observability/collector.ts",
       "parent": "file:engine/observability/collector.ts",
       "loc": 227,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -42614,7 +42624,7 @@
       "path": "engine/runtime/coercionTable.ts",
       "parent": "file:engine/runtime/coercionTable.ts",
       "loc": 129,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -43996,7 +44006,7 @@
       "path": "engine/runtime/offlineQueue.ts",
       "parent": "file:engine/runtime/offlineQueue.ts",
       "loc": 123,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -44016,7 +44026,7 @@
       "path": "engine/runtime/offlineQueue.ts",
       "parent": "file:engine/runtime/offlineQueue.ts",
       "loc": 178,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -44086,7 +44096,7 @@
       "path": "engine/runtime/offlineQueue.ts",
       "parent": "file:engine/runtime/offlineQueue.ts",
       "loc": 297,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -44506,7 +44516,7 @@
       "path": "engine/runtime/swapManager.ts",
       "parent": "file:engine/runtime/swapManager.ts",
       "loc": 38,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -44526,7 +44536,7 @@
       "path": "engine/runtime/swapManager.ts",
       "parent": "file:engine/runtime/swapManager.ts",
       "loc": 56,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -44536,7 +44546,7 @@
       "path": "engine/runtime/swapManager.ts",
       "parent": "file:engine/runtime/swapManager.ts",
       "loc": 66,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -44546,7 +44556,7 @@
       "path": "engine/runtime/swapManager.ts",
       "parent": "file:engine/runtime/swapManager.ts",
       "loc": 73,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -64380,7 +64390,7 @@
       "path": "engins/rulesets/workflowEngine.ts",
       "parent": "file:engins/rulesets/workflowEngine.ts",
       "loc": 22,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -64390,7 +64400,7 @@
       "path": "engins/rulesets/workflowEngine.ts",
       "parent": "file:engins/rulesets/workflowEngine.ts",
       "loc": 65,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -64400,7 +64410,7 @@
       "path": "engins/rulesets/workflowEngine.ts",
       "parent": "file:engins/rulesets/workflowEngine.ts",
       "loc": 100,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -77932,7 +77942,7 @@
       "path": "supabase/vector.ts",
       "parent": "folder:supabase",
       "loc": null,
-      "isOrphan": true,
+      "isOrphan": false,
       "tags": [
         "supabase-table:content_embeddings",
         "supabase-table:content_embeddings",
@@ -82494,7 +82504,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 45,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82504,7 +82514,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 78,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82514,7 +82524,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 109,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82524,7 +82534,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 114,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82534,7 +82544,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 120,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82544,7 +82554,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 140,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82554,7 +82564,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 145,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82564,7 +82574,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 151,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82574,7 +82584,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 163,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82584,7 +82594,7 @@
       "path": "utils/index.ts",
       "parent": "file:utils/index.ts",
       "loc": 168,
-      "isOrphan": true,
+      "isOrphan": false,
       "exported": true
     },
     {
@@ -82686,6 +82696,333 @@
       "parent": "folder:.",
       "loc": null,
       "isOrphan": false,
+      "tags": []
+    },
+    {
+      "id": "folder:zeta",
+      "label": "zeta",
+      "type": "folder",
+      "path": "zeta",
+      "parent": "folder:.",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
+      "id": "file:zeta/DETAILED_REPORT.md",
+      "label": "DETAILED_REPORT.md",
+      "type": "doc",
+      "path": "zeta/DETAILED_REPORT.md",
+      "parent": "folder:zeta",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/README.md",
+      "label": "README.md",
+      "type": "doc",
+      "path": "zeta/README.md",
+      "parent": "folder:zeta",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "folder:zeta/data",
+      "label": "data",
+      "type": "folder",
+      "path": "zeta/data",
+      "parent": "folder:zeta",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
+      "id": "file:zeta/data/rar_format.txt",
+      "label": "rar_format.txt",
+      "type": "doc",
+      "path": "zeta/data/rar_format.txt",
+      "parent": "folder:zeta/data",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/data/summary.json",
+      "label": "summary.json",
+      "type": "config",
+      "path": "zeta/data/summary.json",
+      "parent": "folder:zeta/data",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/data/tables2_format.txt",
+      "label": "tables2_format.txt",
+      "type": "doc",
+      "path": "zeta/data/tables2_format.txt",
+      "parent": "folder:zeta/data",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/data/torridity_table.csv",
+      "label": "torridity_table.csv",
+      "type": "file",
+      "path": "zeta/data/torridity_table.csv",
+      "parent": "folder:zeta/data",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/latest.json",
+      "label": "latest.json",
+      "type": "config",
+      "path": "zeta/latest.json",
+      "parent": "folder:zeta",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "function:zeta/pipeline.py#now",
+      "label": "now",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 31,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#stamp",
+      "label": "stamp",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 34,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#atomic_write_json",
+      "label": "atomic_write_json",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 37,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#load_zeros",
+      "label": "load_zeros",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 46,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#append_zero",
+      "label": "append_zero",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 61,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#extend_zeros",
+      "label": "extend_zeros",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 66,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#ollama_ask_json",
+      "label": "ollama_ask_json",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 85,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#run_role",
+      "label": "run_role",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 269,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#torridity_check",
+      "label": "torridity_check",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 284,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#write_data_exports",
+      "label": "write_data_exports",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 318,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#write_plots",
+      "label": "write_plots",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 402,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#write_readme",
+      "label": "write_readme",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 543,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#write_detailed_report",
+      "label": "write_detailed_report",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 574,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "function:zeta/pipeline.py#main",
+      "label": "main",
+      "type": "function",
+      "path": "zeta/pipeline.py",
+      "parent": "file:zeta/pipeline.py",
+      "loc": 688,
+      "isOrphan": true,
+      "exported": true
+    },
+    {
+      "id": "file:zeta/pipeline.py",
+      "label": "pipeline.py",
+      "type": "python",
+      "path": "zeta/pipeline.py",
+      "parent": "folder:zeta",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "folder:zeta/state",
+      "label": "state",
+      "type": "folder",
+      "path": "zeta/state",
+      "parent": "folder:zeta",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
+      "id": "file:zeta/state/available_models.txt",
+      "label": "available_models.txt",
+      "type": "doc",
+      "path": "zeta/state/available_models.txt",
+      "parent": "folder:zeta/state",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/state/phase1_extraction.json",
+      "label": "phase1_extraction.json",
+      "type": "config",
+      "path": "zeta/state/phase1_extraction.json",
+      "parent": "folder:zeta/state",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/state/phase2_scanning.json",
+      "label": "phase2_scanning.json",
+      "type": "config",
+      "path": "zeta/state/phase2_scanning.json",
+      "parent": "folder:zeta/state",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/state/phase3_analysis.json",
+      "label": "phase3_analysis.json",
+      "type": "config",
+      "path": "zeta/state/phase3_analysis.json",
+      "parent": "folder:zeta/state",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/state/phase4_synthesis.json",
+      "label": "phase4_synthesis.json",
+      "type": "config",
+      "path": "zeta/state/phase4_synthesis.json",
+      "parent": "folder:zeta/state",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/state/skip.txt",
+      "label": "skip.txt",
+      "type": "doc",
+      "path": "zeta/state/skip.txt",
+      "parent": "folder:zeta/state",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/state/torridity.json",
+      "label": "torridity.json",
+      "type": "config",
+      "path": "zeta/state/torridity.json",
+      "parent": "folder:zeta/state",
+      "loc": null,
+      "isOrphan": true,
+      "tags": []
+    },
+    {
+      "id": "file:zeta/zeros.txt",
+      "label": "zeros.txt",
+      "type": "doc",
+      "path": "zeta/zeros.txt",
+      "parent": "folder:zeta",
+      "loc": null,
+      "isOrphan": true,
       "tags": []
     }
   ],
@@ -104517,6 +104854,11 @@
     },
     {
       "source": "file:hooks/useResponsive.ts",
+      "target": "file:components/ui-system/responsive.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:hooks/useResponsive.ts",
       "target": "file:components/ui-system/runtimeViewport.ts",
       "kind": "import"
     },
@@ -104613,6 +104955,11 @@
     {
       "source": "file:scripts/generate-readme.ts",
       "target": "file:scripts/readme-autosync.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:scripts/postbuild.ts",
+      "target": "file:engine/agents/adari.ts",
       "kind": "import"
     },
     {
@@ -109281,6 +109628,26 @@
       "kind": "import"
     },
     {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "file:dreamr/activity/types.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "file:dreamr/activity/scoring.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "file:dreamr/activity/aqs.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "file:dreamr/activity/visibility-score.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:tests/activity-revenue-split.test.ts",
       "target": "file:dreamr/activity/revenueSplit.ts",
       "kind": "import"
@@ -109416,6 +109783,41 @@
       "kind": "import"
     },
     {
+      "source": "file:tests/coercion-table.test.ts",
+      "target": "file:engine/runtime/coercionTable.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "file:engine/observability/collector.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/compositeengin-features.test.ts",
+      "target": "file:engins/contentengin/composite/motionCapture.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/compositeengin-features.test.ts",
+      "target": "file:engins/contentengin/composite/compositor.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/compositeengin-features.test.ts",
+      "target": "file:engins/contentengin/composite/rotoscope.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/compositeengin-features.test.ts",
+      "target": "file:engins/contentengin/composite/fxSimulation.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/compositeengin-features.test.ts",
+      "target": "file:engins/contentengin/composite/matchmover.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:tests/conform-memory-map.test.ts",
       "target": "file:engine/runtime/memory.ts",
       "kind": "import"
@@ -109458,6 +109860,16 @@
     {
       "source": "file:tests/content-publish-intent.test.ts",
       "target": "file:engins/contentengin/content/publishIntent.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/contentengin-features.test.ts",
+      "target": "file:engins/contentengin/content/transcriptEditor.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/contentengin-features.test.ts",
+      "target": "file:engins/contentengin/content/voiceClone.ts",
       "kind": "import"
     },
     {
@@ -109543,6 +109955,11 @@
     {
       "source": "file:tests/creative-optimizero.test.ts",
       "target": "file:optimizer/creative-optimizero.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/data-transform-extended.test.ts",
+      "target": "file:engine/data-transform.ts",
       "kind": "import"
     },
     {
@@ -109716,6 +110133,16 @@
       "kind": "import"
     },
     {
+      "source": "file:tests/drop-target-registry.test.ts",
+      "target": "file:engine/runtime/dropTargetRegistry.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/drop-target-registry.test.ts",
+      "target": "file:engine/runtime/coercionTable.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:tests/dual-runtime-bridge-peer-activity.test.ts",
       "target": "file:engine/runtime/dualRuntimeBridge.ts",
       "kind": "import"
@@ -109828,6 +110255,11 @@
     {
       "source": "file:tests/engin-runtime-core.test.ts",
       "target": "file:engine/engin-runtime/EnginRuleSetContract.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "file:engins/rulesets/workflowEngine.ts",
       "kind": "import"
     },
     {
@@ -110071,6 +110503,11 @@
       "kind": "import"
     },
     {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "file:engins/gameengin/power-systems.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:tests/gameengin-progression.test.ts",
       "target": "file:engins/gameengin/brain-reader.ts",
       "kind": "import"
@@ -110181,6 +110618,11 @@
       "kind": "import"
     },
     {
+      "source": "file:tests/instance-manager.test.ts",
+      "target": "file:engine/runtime/instanceManager.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:tests/integration-wiring.test.ts",
       "target": "file:engins/forgeengin/forge/forgeRegistry.ts",
       "kind": "import"
@@ -110283,6 +110725,11 @@
     {
       "source": "file:tests/notifications.test.ts",
       "target": "file:dreamdmbar/notifications/notificationHelpers.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/offline-queue.test.ts",
+      "target": "file:engine/runtime/offlineQueue.ts",
       "kind": "import"
     },
     {
@@ -110466,6 +110913,11 @@
       "kind": "import"
     },
     {
+      "source": "file:tests/platform-utils.test.ts",
+      "target": "file:engins/gameengin/platform.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:tests/post-media.test.ts",
       "target": "file:engins/contentengin/media/postMedia.ts",
       "kind": "import"
@@ -110473,6 +110925,11 @@
     {
       "source": "file:tests/readme-autosync.test.ts",
       "target": "file:scripts/readme-autosync.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/readme-autosync.test.ts",
+      "target": "file:engine/dreams/types.ts",
       "kind": "import"
     },
     {
@@ -110573,6 +111030,11 @@
     {
       "source": "file:tests/repository-state-analysis-section.test.ts",
       "target": "file:scripts/repository-state-analysis-section.mjs",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "file:components/ui-system/responsive.ts",
       "kind": "import"
     },
     {
@@ -110731,8 +111193,18 @@
       "kind": "import"
     },
     {
+      "source": "file:tests/swap-manager-extended.test.ts",
+      "target": "file:engine/runtime/swapManager.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:tests/swipe-calibration.test.ts",
       "target": "file:dreamr/runtime/swipeCalibration.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/tech-foundation.test.ts",
+      "target": "file:supabase/vector.ts",
       "kind": "import"
     },
     {
@@ -110763,6 +111235,11 @@
     {
       "source": "file:tests/user-sim.test.ts",
       "target": "file:engine/user-sim/userSimAgent.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "file:utils/index.ts",
       "kind": "import"
     },
     {
@@ -120706,6 +121183,36 @@
       "kind": "call"
     },
     {
+      "source": "file:hooks/useResponsive.ts",
+      "target": "function:components/ui-system/responsive.ts#getBreakpoint",
+      "kind": "call"
+    },
+    {
+      "source": "file:hooks/useResponsive.ts",
+      "target": "function:components/ui-system/responsive.ts#isAtLeast",
+      "kind": "call"
+    },
+    {
+      "source": "file:hooks/useResponsive.ts",
+      "target": "function:components/ui-system/responsive.ts#isBelow",
+      "kind": "call"
+    },
+    {
+      "source": "file:hooks/useResponsive.ts",
+      "target": "function:components/ui-system/responsive.ts#pickByBreakpoint",
+      "kind": "call"
+    },
+    {
+      "source": "file:hooks/useResponsive.ts",
+      "target": "function:components/ui-system/responsive.ts#fluid",
+      "kind": "call"
+    },
+    {
+      "source": "file:hooks/useResponsive.ts",
+      "target": "function:components/ui-system/responsive.ts#readViewportWidth",
+      "kind": "call"
+    },
+    {
       "source": "file:hooks/useSharedDream.ts",
       "target": "function:engine/sharedDream.ts#broadcastStatePatch",
       "kind": "call"
@@ -120801,6 +121308,11 @@
       "kind": "call"
     },
     {
+      "source": "file:scripts/postbuild.ts",
+      "target": "function:engine/agents/adari.ts#assertBuildInvariants",
+      "kind": "call"
+    },
+    {
       "source": "file:scripts/update-readme.mjs",
       "target": "function:scripts/update-readme-status-utils.mjs#extractPnpmVersion",
       "kind": "call"
@@ -120818,6 +121330,71 @@
     {
       "source": "file:supabase/vector.ts",
       "target": "function:utils/index.ts#toErrorMessage",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#calculateActivityPoints",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#getTierMultiplier",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#shouldPromoteActivity",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#getTierDisplayName",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#getVerificationStrength",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#getInnovationBonus",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#calculateDecayDate",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/scoring.ts#isDecayed",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/aqs.ts#calculateRealShitRate",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/aqs.ts#formatRealShitRate",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/aqs.ts#getAQSTier",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/aqs.ts#formatAQS",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/activity-first-protocol.test.ts",
+      "target": "function:dreamr/activity/visibility-score.ts#estimateVisibilityScore",
       "kind": "call"
     },
     {
@@ -121023,6 +121600,56 @@
     {
       "source": "file:tests/code-dream-preview.test.ts",
       "target": "function:engins/codeengin/ai/drEamsCodeAssist.ts#matchCodeVocabulary",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/coercion-table.test.ts",
+      "target": "function:engine/runtime/coercionTable.ts#coerceRawPayload",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/coercion-table.test.ts",
+      "target": "function:engine/runtime/coercionTable.ts#classifyDrop",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#clearBuffers",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#collectBatchLogs",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#getLogCountsBySeverity",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#getErrorRate",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#collectLog",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#getP95Latency",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#collectTrace",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/collector-extended.test.ts",
+      "target": "function:engine/observability/collector.ts#groupTracesByTraceId",
       "kind": "call"
     },
     {
@@ -121293,6 +121920,31 @@
     {
       "source": "file:tests/creative-optimizero.test.ts",
       "target": "function:optimizer/creative-optimizero.ts#createUIOptimizero",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/data-transform-extended.test.ts",
+      "target": "function:engine/data-transform.ts#encodeToLedger",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/data-transform-extended.test.ts",
+      "target": "function:engine/data-transform.ts#decodeFromLedger",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/data-transform-extended.test.ts",
+      "target": "function:engine/data-transform.ts#normalizeBuffer",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/data-transform-extended.test.ts",
+      "target": "function:engine/data-transform.ts#computeBufferStats",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/data-transform-extended.test.ts",
+      "target": "function:engine/data-transform.ts#zscore",
       "kind": "call"
     },
     {
@@ -122021,6 +122673,51 @@
       "kind": "call"
     },
     {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#isValidTransition",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#createWorkflow",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#advanceStage",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#abandonWorkflow",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#checkHandoffEligibility",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#describeWorkflow",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#workflowsForEngin",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#handoffsFrom",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/engin-workflow.test.ts",
+      "target": "function:engins/rulesets/workflowEngine.ts#findWorkflowDef",
+      "kind": "call"
+    },
+    {
       "source": "file:tests/enginpipe/manifest.test.ts",
       "target": "function:engins/forgeengin/enginpipe/artifact/manifest.ts#parseManifest",
       "kind": "call"
@@ -122553,6 +123250,91 @@
     {
       "source": "file:tests/gameengin-loop.test.ts",
       "target": "function:app/api/gameengin/crash-report/route.ts#POST",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#RollbackNetcode",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#ComputeShaderPipeline",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#AdvancedPhysicsWorld",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#OctreeBVH",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#WorkerJobSystem",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#ProceduralWorldGen",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#ReplayBuffer",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#BehaviorTreeEngine",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#GPUProfiler",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#AnimationStateMachine",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#LODSystem",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#ClientSidePrediction",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#WGSLShaderManager",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#TerrainEngine",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#GlobalIllumProbes",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#AssetStreamManager",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/gameengin-power-systems.test.ts",
+      "target": "class:engins/gameengin/power-systems.ts#PhysicsMaterialSystem",
       "kind": "call"
     },
     {
@@ -123271,6 +124053,31 @@
       "kind": "call"
     },
     {
+      "source": "file:tests/offline-queue.test.ts",
+      "target": "function:engine/runtime/offlineQueue.ts#enqueue",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/offline-queue.test.ts",
+      "target": "function:engine/runtime/offlineQueue.ts#getQueueStatus",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/offline-queue.test.ts",
+      "target": "function:engine/runtime/offlineQueue.ts#dequeue",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/offline-queue.test.ts",
+      "target": "function:engine/runtime/offlineQueue.ts#flushQueue",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/offline-queue.test.ts",
+      "target": "function:engine/runtime/offlineQueue.ts#isOnline",
+      "kind": "call"
+    },
+    {
       "source": "file:tests/optimizer.test.ts",
       "target": "class:optimizer/constraint-solver.ts#ConstraintSolver",
       "kind": "call"
@@ -123602,6 +124409,26 @@
     },
     {
       "source": "file:tests/readme-autosync.test.ts",
+      "target": "function:engine/dreams/types.ts#createDream",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/readme-autosync.test.ts",
+      "target": "function:engine/dreams/types.ts#isDream",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/readme-autosync.test.ts",
+      "target": "function:engine/dreams/types.ts#dreamCan",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/readme-autosync.test.ts",
+      "target": "function:engine/dreams/types.ts#resolveDreamSurfaceAdapter",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/readme-autosync.test.ts",
       "target": "file:scripts/readme-autosync.ts",
       "kind": "call"
     },
@@ -123688,6 +124515,46 @@
     {
       "source": "file:tests/repository-state-analysis-section.test.ts",
       "target": "function:scripts/repository-state-analysis-section.mjs#buildRepositoryStateAnalysisSection",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#getBreakpoint",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#isAtLeast",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#isBelow",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#clamp",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#fluid",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#pickByBreakpoint",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#cssClamp",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/responsive.test.ts",
+      "target": "function:components/ui-system/responsive.ts#readViewportWidth",
       "kind": "call"
     },
     {
@@ -124096,6 +124963,36 @@
       "kind": "call"
     },
     {
+      "source": "file:tests/swap-manager-extended.test.ts",
+      "target": "function:engine/runtime/swapManager.ts#clearSwap",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/swap-manager-extended.test.ts",
+      "target": "function:engine/runtime/swapManager.ts#setSwap",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/swap-manager-extended.test.ts",
+      "target": "function:engine/runtime/swapManager.ts#getSwap",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/swap-manager-extended.test.ts",
+      "target": "function:engine/runtime/swapManager.ts#getAllSwapStates",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/swap-manager-extended.test.ts",
+      "target": "function:engine/runtime/swapManager.ts#resetAllSwaps",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/swap-manager-extended.test.ts",
+      "target": "function:engine/runtime/swapManager.ts#toggleSwap",
+      "kind": "call"
+    },
+    {
       "source": "file:tests/swipe-calibration.test.ts",
       "target": "function:dreamr/runtime/swipeCalibration.ts#resetCalibration",
       "kind": "call"
@@ -124193,6 +125090,56 @@
     {
       "source": "file:tests/user-sim.test.ts",
       "target": "function:engine/user-sim/userSimAgent.ts#runJourney",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#debounce",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#throttle",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#clamp",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#truncate",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#retry",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#sleep",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#deepClone",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#groupBy",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#unique",
+      "kind": "call"
+    },
+    {
+      "source": "file:tests/utils-extended.test.ts",
+      "target": "function:utils/index.ts#assert",
       "kind": "call"
     },
     {
