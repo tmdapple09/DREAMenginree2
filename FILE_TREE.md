@@ -1,6 +1,6 @@
 # File Tree
 
-Generated: 2026-12-24T01:07:41.819Z
+Generated: 2026-12-24T06:25:00.472Z
 
 Marker guide:
 
@@ -13429,6 +13429,23 @@ Legend: `!` means unresolved import. Markers are explained above.
 |       +-- -> isError
 |       +-- -> sleep
 |       `-- -> throttle
++-- zeta
+|   +-- data
+|   |   +-- rar_format.txt
+|   |   +-- summary.json
+|   |   +-- tables2_format.txt
+|   |   `-- torridity_table.csv
+|   +-- state
+|   |   +-- available_models.txt
+|   |   +-- phase1_extraction.json
+|   |   +-- phase2_scanning.json
+|   |   +-- phase3_analysis.json
+|   |   +-- phase4_synthesis.json
+|   |   +-- skip.txt
+|   |   `-- torridity.json
+|   +-- latest.json
+|   +-- pipeline.py
+|   `-- zeros.txt
 +-- _manifest.json
 +-- .cursorrules
 +-- .env.example
