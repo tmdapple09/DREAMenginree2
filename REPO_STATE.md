@@ -1,6 +1,6 @@
 # DREAMengin Repository State
 
-Generated: 2026-12-10T10:43:58.653Z
+Generated: 2026-12-24T01:07:29.852Z
 
 Model: capability nodes + files as edges.
 
@@ -9279,23 +9279,6 @@ Legend: `!` means unresolved import. Markers are explained above.
 |   +-- supabase  [Supabase / Database]
 |   |   `-- server.ts
 |   `-- index.ts
-+-- zeta
-|   +-- data
-|   |   +-- rar_format.txt
-|   |   +-- summary.json
-|   |   +-- tables2_format.txt
-|   |   `-- torridity_table.csv
-|   +-- state
-|   |   +-- available_models.txt
-|   |   +-- phase1_extraction.json
-|   |   +-- phase2_scanning.json
-|   |   +-- phase3_analysis.json
-|   |   +-- phase4_synthesis.json
-|   |   +-- skip.txt
-|   |   `-- torridity.json
-|   +-- latest.json
-|   +-- pipeline.py
-|   `-- zeros.txt
 +-- _manifest.json
 +-- .cursorrules
 +-- .env.example
