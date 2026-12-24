@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:37:56.887Z",
+  "generated_at": "2026-12-24T22:45:59.776Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 124,
   "surfaces": [
@@ -29,6 +29,10 @@
         {
           "name": "IDariPanel",
           "from": "@/components/dream.panel.IDariPanel"
+        },
+        {
+          "name": "ArrowLink",
+          "from": "@/components/ui/dream.ArrowLink"
         }
       ]
     },
@@ -94,7 +98,12 @@
       "path": "/auth/reset-password",
       "file": "app/auth/reset-password/page.tsx",
       "component": "ResetPasswordPage",
-      "imports": []
+      "imports": [
+        {
+          "name": "SoftRow",
+          "from": "@/components/ui/dream.SoftRow"
+        }
+      ]
     },
     {
       "type": "page",
@@ -117,6 +126,10 @@
         {
           "name": "ConnectorsClient",
           "from": "./dream.ConnectorsClient"
+        },
+        {
+          "name": "ArrowLink",
+          "from": "@/components/ui/dream.ArrowLink"
         }
       ]
     },
@@ -1011,6 +1024,10 @@
         {
           "name": "PasswordField",
           "from": "@/components/auth/dream.PasswordField"
+        },
+        {
+          "name": "SoftRow",
+          "from": "@/components/ui/dream.SoftRow"
         }
       ]
     },
@@ -1161,7 +1178,12 @@
       "path": "/onboarding",
       "file": "app/onboarding/page.tsx",
       "component": "OnboardingPage",
-      "imports": []
+      "imports": [
+        {
+          "name": "SoftRow",
+          "from": "@/components/ui/dream.SoftRow"
+        }
+      ]
     },
     {
       "type": "page",

@@ -34,6 +34,7 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState }
 import { AgentPanel } from './codeengin-ui/modules/ai-co-pilot';
 import { parseCode, type ParseError, type ParsedSymbol } from './codeengin-ui/core/parser';
 import { messageOf } from '@/utils/shared';
+import { rowStyle } from '@/engins/shared';
 
 interface Props {
   onBack: () => void;
@@ -1194,7 +1195,7 @@ export default function CodeEngin({ onBack }: Props) {
 
             <aside style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <section style={{ ...PANEL, padding: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}><Terminal size={15} /><strong style={{ fontSize: 13 }}>Actions</strong></div>
+                <div style={rowStyle}><Terminal size={15} /><strong style={{ fontSize: 13 }}>Actions</strong></div>
                 <div style={{ display: 'grid', gap: 8 }}>
                   <button type="button" onClick={runDiagnostics} style={actionButtonStyle()}><ListChecks size={14} />Run diagnostics</button>
                   <button type="button" onClick={buildCheck} style={actionButtonStyle()}><CheckCircle size={14} />Build readiness</button>

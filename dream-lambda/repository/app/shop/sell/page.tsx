@@ -10,6 +10,8 @@ import { useEffect, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import { capsTextStyle } from '@/utils/shared';
+import { dollarSignStyle } from '@/utils/shared';
+import { inputStyle } from '@/utils/shared';
 
 const SHOP_SELL_DRAFT_KEY = 'de:shop:sell-draft';
 
@@ -135,24 +137,24 @@ export default function SellItemPage( ){
                 <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                   <span style={capsTextStyle}>Price ($)</span>
                   <div style={{ position: 'relative' }}>
-                    <DollarSign style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
+                    <DollarSign style={dollarSignStyle} />
                     <input
                       type="number" step="0.01" min="0"
                       value={price} onChange={(e) => setPrice(e.target.value)}
                       placeholder="0.00" required
-                      style={{ width: '100%', padding: '11px 14px 11px 36px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                      style={inputStyle}
                     />
                   </div>
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                   <span style={capsTextStyle}>Stock</span>
                   <div style={{ position: 'relative' }}>
-                    <Package style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
+                    <Package style={dollarSignStyle} />
                     <input
                       type="number" min="1"
                       value={stock} onChange={(e) => setStock(e.target.value)}
                       placeholder="1" required
-                      style={{ width: '100%', padding: '11px 14px 11px 36px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                      style={inputStyle}
                     />
                   </div>
                 </label>
@@ -162,12 +164,12 @@ export default function SellItemPage( ){
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 <span style={capsTextStyle}>Image URL (optional)</span>
                 <div style={{ position: 'relative' }}>
-                  <ImageIcon style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
+                  <ImageIcon style={dollarSignStyle} />
                   <input
                     type="url"
                     value={imageUrl} onChange={(e) => setImageUrl(e.target.value)}
                     placeholder="https://..."
-                    style={{ width: '100%', padding: '11px 14px 11px 36px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                    style={inputStyle}
                   />
                 </div>
               </label>

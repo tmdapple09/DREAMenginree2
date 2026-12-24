@@ -5370,5 +5370,14 @@
   "D5369": "runtimeLoadOf",
   "D5370": "checkPythonIndent",
   "D5371": "extractPythonSymbols",
-  "D5372": "unauthorizedResponse"
+  "D5372": "unauthorizedResponse",
+  "D5373": "SoftRow",
+  "D5374": "rowStyle",
+  "D5375": "ArrowLink",
+  "D5376": "inputStyle",
+  "D5377": "headerStyle",
+  "D5378": "dimTextStyle",
+  "D5379": "boldCardStyle",
+  "D5380": "dimButtonStyle",
+  "D5381": "dollarSignStyle"
 }

@@ -23,10 +23,10 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 310,
+  "surface": 312,
   "route-surface": 277,
   "dreamsurface": 15,
-  "engin": 278,
+  "engin": 279,
   "engine-ruleset": 0,
   "dreamr": 4,
   "dreamdmbar": 16,
@@ -391,10 +391,10 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 310,
+    "surface": 312,
     "route-surface": 277,
     "dreamsurface": 15,
-    "engin": 278,
+    "engin": 279,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -3795,6 +3795,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.ArrowLink",
+      "slot": "surface",
+      "path": "components/ui/dream.ArrowLink.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.AuthenticatedPageHeader",
       "slot": "surface",
       "path": "components/ui/dream.AuthenticatedPageHeader.tsx",
@@ -3834,6 +3840,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.SocialShareSheet",
       "slot": "surface",
       "path": "components/ui/dream.SocialShareSheet.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.SoftRow",
+      "slot": "surface",
+      "path": "components/ui/dream.SoftRow.tsx",
       "engine": "Universal"
     },
     {
@@ -5990,6 +6002,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "engins/shared",
+      "slot": "engin",
+      "path": "engins/shared.ts",
+      "engine": "Universal"
+    },
+    {
       "id": "engins/starmakerengin/audio-fingerprint/fingerprint",
       "slot": "engin",
       "path": "engins/starmakerengin/audio-fingerprint/fingerprint.ts",
@@ -6575,10 +6593,10 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 310 |
+| surface | 312 |
 | route-surface | 277 |
 | dreamsurface | 15 |
-| engin | 278 |
+| engin | 279 |
 | engine-ruleset | 0 |
 | dreamr | 4 |
 | dreamdmbar | 16 |

@@ -13,6 +13,7 @@ import { buildGameLaunchHref } from '@/engins/gameengin/games/navigation';
 import { GAME_QUALITY_PILLARS } from '@/engins/gameengin/games/quality-plan';
 import dynamic from 'next/dynamic';
 import { connection } from 'next/server';
+import { dimTextStyle } from '@/utils/shared';
 
 
 
@@ -171,7 +172,7 @@ export default async function GamesDaydreamPage( ){
                   </span>
                 </div>
                 <div className="de-widget-body" style={{ paddingTop: 12 }}>
-                  <div style={{ fontSize: 12, color: 'var(--de-text-dim)', lineHeight: 1.6, marginBottom: 12 }}>
+                  <div style={dimTextStyle}>
                     Browse the live GameEngin shelf here, then hand the chosen title to the runtime when you want to play.
                   </div>
                   <GamesHub />

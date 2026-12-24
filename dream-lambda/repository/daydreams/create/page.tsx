@@ -8,6 +8,7 @@ import { BarChart2, Brain, Calendar, FileText, PlusCircle, RefreshCw, Sparkles, 
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import { boldCardStyle } from '@/utils/shared';
 
 const WIDGETS: DaydreamWidget[] = [
   { id: 'note',      emoji: '📝', label: 'Quick Note',   desc: 'Capture a thought instantly',  color: '#f59e0b', href: '/engines/create/editor' },
@@ -340,7 +341,7 @@ export default async function CreateDaydreamPage( ){
         <div className="de-widget">
           <div className="de-widget-header">
             <span className="de-widget-title">🎮 Cinematic Intro Templates</span>
-            <span style={{ marginLeft: 'auto', fontSize: 10, color: '#8b5cf6', background: 'rgba(139,92,246,0.1)', padding: '2px 7px', borderRadius: 5, fontWeight: 700 }}>FREE</span>
+            <span style={boldCardStyle}>FREE</span>
           </div>
           <div className="de-widget-body">
             <p style={{ fontSize: 12, color: 'var(--de-text-dim)', marginBottom: 10 }}>

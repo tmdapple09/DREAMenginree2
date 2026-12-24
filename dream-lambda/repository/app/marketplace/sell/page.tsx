@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import { capsTextStyle } from '@/utils/shared';
+import { dollarSignStyle } from '@/utils/shared';
 
 
 
@@ -206,7 +207,7 @@ export default function MarketplaceSellPage( ){
                   Price (USD) — set 0 for free
                 </span>
                 <div style={{ position: 'relative' }}>
-                  <DollarSign style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
+                  <DollarSign style={dollarSignStyle} />
                   <input
                     type="number"
                     step="0.01"
@@ -229,7 +230,7 @@ export default function MarketplaceSellPage( ){
                   Tags <span style={{ fontWeight: 400 }}>(comma-separated, optional)</span>
                 </span>
                 <div style={{ position: 'relative' }}>
-                  <Tag style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
+                  <Tag style={dollarSignStyle} />
                   <input
                     type="text"
                     value={tags}

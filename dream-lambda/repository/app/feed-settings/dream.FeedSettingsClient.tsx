@@ -1,10 +1,11 @@
 'use client';
 
-import { ArrowLeft, Check, Loader2, Plus, Rss, Sliders } from 'lucide-react';
+import { Check, Loader2, Plus, Rss, Sliders } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import { Toggle } from '@/components/ui/dream.Toggle';
+import { ArrowLink } from '@/components/ui/dream.ArrowLink';
 
 
 
@@ -91,9 +92,7 @@ export default function FeedSettingsClient( ){
     <div className="de-sky-bg min-h-screen">
       <header className="sticky top-0 z-30 backdrop-blur-xl" style={{ background: 'rgba(255,255,255,0.85)', borderBottom: '1px solid rgba(160,195,240,0.3)' }}>
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Link href="/settings" className="p-2 -ml-2 rounded-full" style={{ background: 'rgba(160,195,240,0.15)' }}>
-            <ArrowLeft className="w-4 h-4" style={{ color: 'var(--de-text)' }} />
-          </Link>
+          <ArrowLink />
           <Rss className="w-5 h-5" style={{ color: 'var(--de-accent)' }} />
           <h1 className="text-lg font-bold" style={{ color: 'var(--de-heading)' }}>Feed</h1>
           {loading ? (

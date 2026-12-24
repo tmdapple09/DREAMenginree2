@@ -81,6 +81,7 @@ import { ArtifactSlot } from '@/engins/forgeengin/enginpipe/index';
 import { toErrorMessage } from '@/utils/index';
 import { dispatchRenderHandoff } from '@/engins/renderengin';
 import { newId } from '@/utils/shared';
+import { dimTextStyle } from '@/utils/shared';
 
 
 
@@ -1481,7 +1482,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
             </span>
           </div>
           <div className="de-widget-body">
-            <div style={{ fontSize: 12, color: 'var(--de-text-dim)', lineHeight: 1.6, marginBottom: 12 }}>
+            <div style={dimTextStyle}>
               GameEngin is the console home behind the Games shelf: saved launches, quick resume, controller memory, and your personal score deck. It should read like a premium game layer instead of a toy control panel.
             </div>
             {savedLaunches[0] && (
@@ -1586,7 +1587,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
             </span>
           </div>
           <div className="de-widget-body">
-            <div style={{ fontSize: 12, color: 'var(--de-text-dim)', lineHeight: 1.6, marginBottom: 12 }}>
+            <div style={dimTextStyle}>
               Pick up where you left off. Browse the full game library on the Games Daydream (Side A) — jump back in here for your last sessions.
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

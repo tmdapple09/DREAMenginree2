@@ -8,6 +8,7 @@ import { DEFAULT_OVERRIDES, THEME_PRESETS } from '@/components/ui-system/theme-e
 import { Check, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
+import { headerStyle } from '@/components/panels/shared';
 
 
 
@@ -94,7 +95,7 @@ export default function AppearancePanel( ){
   return (
     <div style={{ paddingBottom: 100 }}>
       
-      <header style={{ position: 'sticky', top: 0, zIndex: 10, background: 'rgba(244,248,253,0.92)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(160,195,240,0.2)', padding: '0 16px' }}>
+      <header style={headerStyle}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
           <ArrowButton openInSurface={openInSurface} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Theme & Appearance</span>

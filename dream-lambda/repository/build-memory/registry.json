@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-24T22:41:43.185Z",
+  "generatedAt": "2026-12-24T22:46:00.163Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 310,
+    "surface": 312,
     "route-surface": 277,
     "dreamsurface": 15,
-    "engin": 278,
+    "engin": 279,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -5020,7 +5020,8 @@
       "path": "components/panels/shared.ts",
       "engine": "Universal",
       "exports": [
-        "buttonStyle"
+        "buttonStyle",
+        "headerStyle"
       ]
     },
     {
@@ -5378,6 +5379,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.ArrowLink",
+      "slot": "surface",
+      "path": "components/ui/dream.ArrowLink.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ArrowLink"
+      ]
+    },
+    {
       "id": "components/ui/dream.AuthenticatedPageHeader",
       "slot": "surface",
       "path": "components/ui/dream.AuthenticatedPageHeader.tsx",
@@ -5442,6 +5452,15 @@
       "engine": "Universal",
       "exports": [
         "default"
+      ]
+    },
+    {
+      "id": "components/ui/dream.SoftRow",
+      "slot": "surface",
+      "path": "components/ui/dream.SoftRow.tsx",
+      "engine": "Universal",
+      "exports": [
+        "SoftRow"
       ]
     },
     {
@@ -10421,6 +10440,15 @@
         "WorkflowDef",
         "workflowsForEngin",
         "WorkflowStage"
+      ]
+    },
+    {
+      "id": "engins/shared",
+      "slot": "engin",
+      "path": "engins/shared.ts",
+      "engine": "Universal",
+      "exports": [
+        "rowStyle"
       ]
     },
     {

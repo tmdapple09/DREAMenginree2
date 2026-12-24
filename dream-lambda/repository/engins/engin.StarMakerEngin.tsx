@@ -83,6 +83,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { newId } from '@/utils/shared';
+import type { CSSProperties } from 'react';
 
 
 
@@ -1053,7 +1054,7 @@ export default function StarMakerEngin({ onBack, instanceId: instanceIdProp }: P
         />
 
         
-        <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+        <div style={barStyle}>
           <div style={{ ...DAW_STYLES.sectionHeader }}>
             <Sparkles className="w-3 h-3" style={{ color: DAW.accent }} />
             <span style={DAW_STYLES.sectionTitle}>OS Tools</span>
@@ -1147,7 +1148,7 @@ export default function StarMakerEngin({ onBack, instanceId: instanceIdProp }: P
         </div>
 
         
-        <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+        <div style={barStyle}>
           <div style={{ ...DAW_STYLES.sectionHeader }}>
             <Sparkles className="w-3 h-3" style={{ color: DAW.accent }} />
             <span style={DAW_STYLES.sectionTitle}>Journey</span>
@@ -1180,6 +1181,8 @@ const DAW = {
   purple:      '#a855f7',
   pink:        '#ec4899',
 } as const;
+
+const barStyle: CSSProperties = { background: DAW.surface, borderBottom: `1px solid ${DAW.border}` };
 
 const DAW_STYLES = {
   root: {
@@ -1434,7 +1437,7 @@ function DAWMultiTrackPanel({
   }
 
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       
       <div style={{ ...DAW_STYLES.sectionHeader }}>
         <Music className="w-3 h-3" style={{ color: DAW.accent }} />
@@ -1573,7 +1576,7 @@ function DAWStemSplitterPanel({
   }
 
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       <button type="button" onClick={() => setExpanded((e) => !e)}
         style={{
           width: '100%', background: '#111420',
@@ -1746,7 +1749,7 @@ function DAWPatternSequencer({
   onToggleBeat, onTogglePlayback, onQualityModeChange,
 }: DAWPatternSequencerProps) {
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       
       <div style={{ ...DAW_STYLES.sectionHeader }}>
         <Sparkles className="w-3 h-3" style={{ color: DAW.accent }} />
@@ -1951,7 +1954,7 @@ function DAWMixerEffectsPanel({ mixer, activeEffects, onMixerChange, onToggleEff
   const [fxExpanded, setFxExpanded] = useState(false);
 
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       <div style={{ ...DAW_STYLES.sectionHeader }}>
         <Sliders className="w-3 h-3" style={{ color: DAW.accent }} />
         <span style={DAW_STYLES.sectionTitle}>Mixer</span>
@@ -2078,7 +2081,7 @@ function DAWKeyPitchPanel({
     fontWeight: 700,
   };
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       <div style={{ ...DAW_STYLES.sectionHeader }}>
         <Radio className="w-3 h-3" style={{ color: DAW.accent }} />
         <span style={DAW_STYLES.sectionTitle}>Key / Tempo / Pitch</span>
@@ -2201,7 +2204,7 @@ function DAWChordMelodyPanel({
   onChangeChord, onChordPlay, onMelodyAsk,
 }: DAWChordMelodyPanelProps) {
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       <div style={{ ...DAW_STYLES.sectionHeader }}>
         <Music className="w-3 h-3" style={{ color: DAW.accent }} />
         <span style={DAW_STYLES.sectionTitle}>Chord Builder + AI Melody</span>
@@ -2285,7 +2288,7 @@ interface DAWReleasePanelProps {
 
 function DAWReleasePanel({ strategy, releases, loading, publishing, onPublish }: DAWReleasePanelProps) {
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       <div style={{ ...DAW_STYLES.sectionHeader }}>
         <Gauge className="w-3 h-3" style={{ color: DAW.accent }} />
         <span style={DAW_STYLES.sectionTitle}>Release Command</span>
@@ -2512,7 +2515,7 @@ function DAWPresetLibraryPanel({
   };
 
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}>
+    <div style={barStyle}>
       <div style={{ ...DAW_STYLES.sectionHeader, justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Sparkles className="w-3 h-3" style={{ color: DAW.accent }} />
@@ -3714,7 +3717,7 @@ function DAWFileIOPanel({
   const undoDepth = undoStackRef.current.length;
   const redoDepth = redoStackRef.current.length;
   return (
-    <div style={{ background: DAW.surface, borderBottom: `1px solid ${DAW.border}` }}
+    <div style={barStyle}
       onMouseUp={handleBarMouseUp}
       onMouseLeave={() => { handleBarMouseUp(); setHoveredBar(null); }}>
 

@@ -17,8 +17,11 @@ import {
     Users
 } from 'lucide-react';
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 
 
+
+const glassCardStyle: CSSProperties = { background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" };
 
 export default function AboutPage( ){
 
@@ -168,7 +171,7 @@ export default function AboutPage( ){
 
         
         <section className="mb-12">
-          <div style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" }}>
+          <div style={glassCardStyle}>
             <div className="de-widget-body" style={{ padding: '24px 20px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }} className="sm:flex-row sm:items-center sm:gap-6">
                 <div style={{ width: 80, height: 80, borderRadius: 20, flexShrink: 0, background: 'linear-gradient(135deg, rgba(42,138,184,0.14) 0%, rgba(42,138,184,0.08) 100%)', border: '1.5px solid rgba(42,138,184,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40 }}>∞</div>
@@ -186,7 +189,7 @@ export default function AboutPage( ){
 
         
         <section className="mb-12">
-          <div style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" }}>
+          <div style={glassCardStyle}>
             <div className="de-widget-body" style={{ padding: '24px 20px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }} className="sm:flex-row-reverse sm:items-center sm:gap-6">
                 <div style={{ width: 80, height: 80, borderRadius: 20, flexShrink: 0, background: 'linear-gradient(135deg, rgba(139,92,246,0.14) 0%, rgba(200,152,26,0.08) 100%)', border: '1.5px solid rgba(139,92,246,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36 }}>👾</div>
@@ -204,7 +207,7 @@ export default function AboutPage( ){
 
         
         <section className="mb-12">
-          <div style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" }}>
+          <div style={glassCardStyle}>
             <div className="de-widget-body" style={{ padding: '24px 20px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }} className="sm:flex-row sm:items-center sm:gap-6">
                 <div style={{ width: 80, height: 80, borderRadius: 20, flexShrink: 0, background: 'linear-gradient(135deg, rgba(16,185,129,0.14) 0%, rgba(200,152,26,0.08) 100%)', border: '1.5px solid rgba(16,185,129,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36 }}>🧠</div>
@@ -225,7 +228,7 @@ export default function AboutPage( ){
           <h2 style={{ fontSize: 22, fontWeight: 800, color: 'rgba(220,235,255,0.95)', marginBottom: 20, textAlign: 'center' }}>How it feels to use</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
             {navigationPrinciples.map((principle) => (
-              <div key={principle.title} style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" }}>
+              <div key={principle.title} style={glassCardStyle}>
                 <div className="de-widget-body">
                   <h3 style={{ fontSize: 14, fontWeight: 700, color: 'rgba(220,235,255,0.95)', marginBottom: 6 }}>{principle.title}</h3>
                   <p style={{ fontSize: 13, color: 'rgba(165,195,235,0.65)', lineHeight: 1.6 }}>{principle.description}</p>
@@ -240,7 +243,7 @@ export default function AboutPage( ){
           <h2 style={{ fontSize: 22, fontWeight: 800, color: 'rgba(220,235,255,0.95)', marginBottom: 20, textAlign: 'center' }}>Tools that fit your space</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
             {widgetSystem.map((item) => (
-              <div key={item.title} style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" }}>
+              <div key={item.title} style={glassCardStyle}>
                 <div className="de-widget-body">
                   <h3 style={{ fontSize: 14, fontWeight: 700, color: 'rgba(220,235,255,0.95)', marginBottom: 6 }}>{item.title}</h3>
                   <p style={{ fontSize: 13, color: 'rgba(165,195,235,0.65)', lineHeight: 1.6 }}>{item.description}</p>
@@ -255,7 +258,7 @@ export default function AboutPage( ){
           <h2 style={{ fontSize: 22, fontWeight: 800, color: 'rgba(220,235,255,0.95)', marginBottom: 20, textAlign: 'center' }}>What makes DREAMengin different</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
             {features.map((feature) => (
-              <div key={feature.title} style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" }}>
+              <div key={feature.title} style={glassCardStyle}>
                 <div className="de-widget-body">
                   <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${feature.color.replace('from-', '').replace(' to-', ', ')})`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
                     <feature.icon className="w-5 h-5" style={{ color: '#fff' }} />
@@ -271,7 +274,7 @@ export default function AboutPage( ){
         
         <section className="mb-12">
           <h2 style={{ fontSize: 22, fontWeight: 800, color: 'rgba(220,235,255,0.95)', marginBottom: 20, textAlign: 'center' }}>Explore the main spaces</h2>
-          <div style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, boxShadow: "0 4px 32px rgba(0,0,0,0.3)", overflow: "hidden" }}>
+          <div style={glassCardStyle}>
             <div className="de-widget-body" style={{ padding: '6px 8px' }}>
               {spaces.map((page) => (
                 <Link key={page.name} href={page.path} style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", minHeight: 52, cursor: "pointer", borderRadius: 10, transition: "background 0.12s", textDecoration: "none" }}>

@@ -76,6 +76,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { rowStyle } from '@/engins/shared';
 
 
 
@@ -447,7 +448,7 @@ export default function ForgeEngin({ onBack }: Props) {
         
         {momentum && (
           <div style={{ marginBottom: 24 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <div style={rowStyle}>
               <Sparkles className="w-4 h-4" style={{ color: getLevelColor(momentum.level) }} />
               <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Creative Momentum</span>
               <span style={{
@@ -530,7 +531,7 @@ export default function ForgeEngin({ onBack }: Props) {
 
         
         <div style={{ marginBottom: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <div style={rowStyle}>
             <BarChart3 className="w-4 h-4" style={{ color: FORGE.gold }} />
             <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Engine Status Matrix</span>
           </div>
@@ -564,7 +565,7 @@ export default function ForgeEngin({ onBack }: Props) {
         
         {nexus && nexus.totalTransitions > 0 && (
           <div style={{ marginBottom: 24 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <div style={rowStyle}>
               <Zap className="w-4 h-4" style={{ color: '#a855f7' }} />
               <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Engine Nexus</span>
               <span style={{
@@ -751,7 +752,7 @@ export default function ForgeEngin({ onBack }: Props) {
         
         {suggestions.length > 0 && (
           <div style={{ marginTop: 24 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <div style={rowStyle}>
               <Brain className="w-4 h-4" style={{ color: '#a855f7' }} />
               <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Forge Intelligence</span>
               <span style={{
@@ -774,7 +775,7 @@ export default function ForgeEngin({ onBack }: Props) {
 
         
         <div style={{ marginTop: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <div style={rowStyle}>
             <Wand2 className="w-4 h-4" style={{ color: '#22d3ee' }} />
             <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Describe Your Goal</span>
           </div>
@@ -940,7 +941,7 @@ export default function ForgeEngin({ onBack }: Props) {
 
         
         <div style={{ marginTop: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <div style={rowStyle}>
             <Zap className="w-4 h-4" style={{ color: '#a855f7' }} />
             <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Cross-Engine Linkages</span>
           </div>
@@ -987,7 +988,7 @@ export default function ForgeEngin({ onBack }: Props) {
 
         
         <div style={{ marginTop: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <div style={rowStyle}>
             <Workflow className="w-4 h-4" style={{ color: FORGE.gold }} />
             <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Workflow Launcher</span>
             <span style={{
@@ -1177,7 +1178,7 @@ export default function ForgeEngin({ onBack }: Props) {
         
         {transfers.length > 0 && (
           <div style={{ marginTop: 24 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <div style={rowStyle}>
               <ArrowRightLeft className="w-4 h-4" style={{ color: '#fb923c' }} />
               <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Cross-Engine Transfers</span>
               <span style={{
@@ -1226,7 +1227,7 @@ export default function ForgeEngin({ onBack }: Props) {
 
         
         <div style={{ marginTop: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <div style={rowStyle}>
             <Clock className="w-4 h-4" style={{ color: '#38bdf8' }} />
             <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Activity Timeline</span>
             {history.length > 0 && (
@@ -1298,7 +1299,7 @@ export default function ForgeEngin({ onBack }: Props) {
         
         {rituals && rituals.rituals.length > 0 && (
           <div style={{ marginTop: 24 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <div style={rowStyle}>
               <Sparkles className="w-4 h-4" style={{ color: '#fb923c' }} />
               <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Forge Rituals</span>
               <span style={{
@@ -1639,7 +1640,7 @@ function ActiveWorkflowPanel({ run, allWorkflows, onCompleteStep, onFailStep, on
 
   return (
     <div style={{ marginTop: 24 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+      <div style={rowStyle}>
         <RefreshCw className="w-4 h-4" style={{ color: '#22c55e' }} />
         <span style={{ fontSize: 13, fontWeight: 800, color: FORGE.text }}>Active Workflow</span>
         <span style={{
@@ -1670,7 +1671,7 @@ function ActiveWorkflowPanel({ run, allWorkflows, onCompleteStep, onFailStep, on
         background: `${workflow.accent}06`,
         border: `1px solid ${workflow.accent}20`,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+        <div style={rowStyle}>
           <span style={{ fontSize: 18 }}>{workflow.emoji}</span>
           <span style={{ fontSize: 14, fontWeight: 800, color: workflow.accent }}>{workflow.title}</span>
         </div>

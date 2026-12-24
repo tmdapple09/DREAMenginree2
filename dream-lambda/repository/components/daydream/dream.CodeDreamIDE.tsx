@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { dimButtonStyle } from '@/utils/shared';
 
 
 type Language = "python" | "javascript" | "typescript" | "bash";
@@ -1121,19 +1122,7 @@ export default function CodeDreamIDE() {
                     setStatus("idle");
                   }}
                   title="Reset to demo"
-                  style={{
-                    marginLeft: "auto",
-                    padding: "4px 8px",
-                    borderRadius: 6,
-                    fontSize: 10,
-                    border: "1px solid rgba(160,195,240,0.22)",
-                    background: "rgba(0,0,0,0.03)",
-                    color: "var(--de-text-dim)",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 3,
-                  }}
+                  style={dimButtonStyle}
                   aria-label="Reset code to demo"
                 >
                   <RefreshCw className="w-3 h-3" /> Reset
@@ -1555,19 +1544,7 @@ export default function CodeDreamIDE() {
                     setStatus("idle");
                   }}
                   title="Reset to demo"
-                  style={{
-                    marginLeft: "auto",
-                    padding: "4px 8px",
-                    borderRadius: 6,
-                    fontSize: 10,
-                    border: "1px solid rgba(160,195,240,0.22)",
-                    background: "rgba(0,0,0,0.03)",
-                    color: "var(--de-text-dim)",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 3,
-                  }}
+                  style={dimButtonStyle}
                   aria-label="Reset code to demo"
                 >
                   <RefreshCw className="w-3 h-3" /> Reset

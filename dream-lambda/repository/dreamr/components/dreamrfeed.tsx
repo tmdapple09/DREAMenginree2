@@ -38,6 +38,8 @@ import Image from 'next/image';
 import {
     useCallback, useEffect, useMemo, useRef, useState,
 } from 'react';
+import type { RefObject } from 'react';
+import type { TouchEventHandler } from 'react';
 
 
 
@@ -187,6 +189,33 @@ interface VideoCardProps {
   onShare: (id: string) => void;
 }
 
+function extentHandler(touchStart: RefObject<{ x: number; y: number; at: number; } | null>, onSwipeLeft: () => void, onSwipeRight: () => void): TouchEventHandler<HTMLDivElement> {
+  return e => {
+    const s = touchStart.current; touchStart.current = null; if (!s) return;
+    const t = e.changedTouches[0]; if (!t) return;
+    const dx = t.clientX - s.x, dy = t.clientY - s.y;
+    const release = resolveSwipeRelease({
+      pixelDelta: dx,
+      crossDelta: dy,
+      durationMs: Date.now() - s.at,
+      viewportExtent: window.innerWidth,
+      direction: 'negative',
+    });
+    if (release.shouldTrigger) {
+      onSwipeLeft();
+      return;
+    }
+    const rightRelease = resolveSwipeRelease({
+      pixelDelta: dx,
+      crossDelta: dy,
+      durationMs: Date.now() - s.at,
+      viewportExtent: window.innerWidth,
+      direction: 'positive',
+    });
+    if (rightRelease.shouldTrigger) onSwipeRight();
+  };
+}
+
 function VideoPostCard({ post, isActive, onSwipeLeft, onSwipeRight, onLike, liked, saved, onSave, onShare }: VideoCardProps) {
   const touchStart = useRef<{ x: number; y: number; at: number } | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -199,30 +228,7 @@ function VideoPostCard({ post, isActive, onSwipeLeft, onSwipeRight, onLike, like
     <div
       style={{ position: 'relative', width: '100%', height: '100%', scrollSnapAlign: 'start', overflow: 'hidden', flexShrink: 0, background: '#0d1526', fontFamily: DR.font }}
       onTouchStart={e => { const t = e.touches[0]; if (t) touchStart.current = { x: t.clientX, y: t.clientY, at: Date.now() }; }}
-      onTouchEnd={e => {
-        const s = touchStart.current; touchStart.current = null; if (!s) return;
-        const t = e.changedTouches[0]; if (!t) return;
-        const dx = t.clientX - s.x, dy = t.clientY - s.y;
-        const release = resolveSwipeRelease({
-          pixelDelta: dx,
-          crossDelta: dy,
-          durationMs: Date.now() - s.at,
-          viewportExtent: window.innerWidth,
-          direction: 'negative',
-        });
-        if (release.shouldTrigger) {
-          onSwipeLeft();
-          return;
-        }
-        const rightRelease = resolveSwipeRelease({
-          pixelDelta: dx,
-          crossDelta: dy,
-          durationMs: Date.now() - s.at,
-          viewportExtent: window.innerWidth,
-          direction: 'positive',
-        });
-        if (rightRelease.shouldTrigger) onSwipeRight();
-      }}
+      onTouchEnd={extentHandler(touchStart, onSwipeLeft, onSwipeRight)}
     >
       
       {isActive && <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, zIndex: 20, background: 'linear-gradient(90deg,#ef4444,#ff7043 50%,#ef4444)' }} />}
@@ -389,30 +395,7 @@ function PostCard({ post, isActive, onSwipeLeft, onSwipeRight, onLike, liked, sa
         fontFamily: DR.font,
       }}
       onTouchStart={e => { const t = e.touches[0]; if (t) touchStart.current = { x: t.clientX, y: t.clientY, at: Date.now() }; }}
-      onTouchEnd={e => {
-        const s = touchStart.current; touchStart.current = null; if (!s) return;
-        const t = e.changedTouches[0]; if (!t) return;
-        const dx = t.clientX - s.x, dy = t.clientY - s.y;
-        const release = resolveSwipeRelease({
-          pixelDelta: dx,
-          crossDelta: dy,
-          durationMs: Date.now() - s.at,
-          viewportExtent: window.innerWidth,
-          direction: 'negative',
-        });
-        if (release.shouldTrigger) {
-          onSwipeLeft();
-          return;
-        }
-        const rightRelease = resolveSwipeRelease({
-          pixelDelta: dx,
-          crossDelta: dy,
-          durationMs: Date.now() - s.at,
-          viewportExtent: window.innerWidth,
-          direction: 'positive',
-        });
-        if (rightRelease.shouldTrigger) onSwipeRight();
-      }}
+      onTouchEnd={extentHandler(touchStart, onSwipeLeft, onSwipeRight)}
     >
       
       {isImage(post.media_url) && (
@@ -530,30 +513,7 @@ function SuggestedContentCard({ post, onSwipeLeft, onSwipeRight }: {post: FeedPo
     <div
       style={{ position: 'relative', width: '100%', height: '100%', scrollSnapAlign: 'start', overflow: 'hidden', flexShrink: 0, background: DR.bg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '28px 24px', fontFamily: DR.font }}
       onTouchStart={e => { const t = e.touches[0]; if (t) touchStart.current = { x: t.clientX, y: t.clientY, at: Date.now() }; }}
-      onTouchEnd={e => {
-        const s = touchStart.current; touchStart.current = null; if (!s) return;
-        const t = e.changedTouches[0]; if (!t) return;
-        const dx = t.clientX - s.x, dy = t.clientY - s.y;
-        const release = resolveSwipeRelease({
-          pixelDelta: dx,
-          crossDelta: dy,
-          durationMs: Date.now() - s.at,
-          viewportExtent: window.innerWidth,
-          direction: 'negative',
-        });
-        if (release.shouldTrigger) {
-          onSwipeLeft();
-          return;
-        }
-        const rightRelease = resolveSwipeRelease({
-          pixelDelta: dx,
-          crossDelta: dy,
-          durationMs: Date.now() - s.at,
-          viewportExtent: window.innerWidth,
-          direction: 'positive',
-        });
-        if (rightRelease.shouldTrigger) onSwipeRight();
-      }}
+      onTouchEnd={extentHandler(touchStart, onSwipeLeft, onSwipeRight)}
     >
       
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 24 }}>

@@ -11,6 +11,8 @@ import OpenDaydreamSideBButton from "@/components/daydream/dream.OpenDaydreamSid
 import AuthenticatedPageHeader from "@/components/ui/dream.AuthenticatedPageHeader";
 import dynamic from "next/dynamic";
 import { connection } from "next/server";
+import { boldCardStyle } from '@/utils/shared';
+import { dimTextStyle } from '@/utils/shared';
 
 
 
@@ -213,12 +215,7 @@ export default async function LabDaydreamPage() {
             </div>
             <div className="de-widget-body" style={{ paddingTop: 12 }}>
               <div
-                style={{
-                  fontSize: 12,
-                  color: "var(--de-text-dim)",
-                  lineHeight: 1.6,
-                  marginBottom: 12,
-                }}
+                style={dimTextStyle}
               >
                 Your lab experiments live here. Click one to load it in LabEngin
                 for simulation, data visualization, and results publishing.
@@ -447,15 +444,7 @@ export default async function LabDaydreamPage() {
             <div className="de-widget-header">
               <span className="de-widget-title">⚡ WebGPU Compute</span>
               <span
-                style={{
-                  marginLeft: "auto",
-                  fontSize: 10,
-                  color: "#8b5cf6",
-                  background: "rgba(139,92,246,0.1)",
-                  padding: "2px 7px",
-                  borderRadius: 5,
-                  fontWeight: 700,
-                }}
+                style={boldCardStyle}
               >
                 FREE
               </span>

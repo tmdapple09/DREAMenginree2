@@ -9,6 +9,8 @@ import { useEffect, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import { capsTextStyle } from '@/utils/shared';
+import { dollarSignStyle } from '@/utils/shared';
+import { inputStyle } from '@/utils/shared';
 
 const ADS_CREATE_DRAFT_KEY = 'de:ads:create-draft';
 
@@ -158,22 +160,22 @@ export default function CreateAdSlotPage( ){
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 <span style={capsTextStyle}>Daily Rate ($)</span>
                 <div style={{ position: 'relative' }}>
-                  <DollarSign style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
+                  <DollarSign style={dollarSignStyle} />
                   <input
                     type="number" step="0.01" min="0"
                     value={priceDay} onChange={(e) => setPriceDay(e.target.value)} required
-                    style={{ width: '100%', padding: '11px 14px 11px 36px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                    style={inputStyle}
                   />
                 </div>
               </label>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 <span style={capsTextStyle}>Weekly Rate ($)</span>
                 <div style={{ position: 'relative' }}>
-                  <DollarSign style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
+                  <DollarSign style={dollarSignStyle} />
                   <input
                     type="number" step="0.01" min="0"
                     value={priceWeek} onChange={(e) => setPriceWeek(e.target.value)} required
-                    style={{ width: '100%', padding: '11px 14px 11px 36px', borderRadius: 10, background: 'var(--de-mist)', border: '1px solid var(--de-border)', color: 'var(--de-text)', fontSize: 14, outline: 'none', minHeight: 48 }}
+                    style={inputStyle}
                   />
                 </div>
               </label>

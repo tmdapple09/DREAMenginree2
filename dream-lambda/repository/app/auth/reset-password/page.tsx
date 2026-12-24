@@ -4,6 +4,7 @@ import { createClient } from "@/supabase/client/client";
 import { buildAuthCallbackUrl } from "@/supabase/config";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { SoftRow } from '@/components/ui/dream.SoftRow';
 
 
 
@@ -81,15 +82,7 @@ export default function ResetPasswordPage( ){
 
       
       <div className="sicc-soft-float" style={{ marginBottom: 32, textAlign: "center", position: 'relative' }}>
-        <div style={{
-          fontFamily: 'var(--font-cormorant, Georgia, serif)',
-          fontStyle: 'italic', fontWeight: 500,
-          fontSize: 40, letterSpacing: '-0.01em', lineHeight: 1,
-          display: 'flex', alignItems: 'baseline', justifyContent: 'center',
-        }}>
-          <span className="sicc-gradient-text" style={{ fontSize: 'inherit' }}>dream</span>
-          <span style={{ color: 'rgba(220,235,255,0.55)', fontWeight: 400 }}>engin</span>
-        </div>
+        <SoftRow />
         <div style={{ fontSize: 13, color: "rgba(165,195,235,0.50)", marginTop: 10, letterSpacing: "0.04em" }}>
           Reset your password
         </div>

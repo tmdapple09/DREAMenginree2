@@ -11,6 +11,8 @@ import { Code2, FileCode2, FolderOpen, Play, Upload } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { boldCardStyle } from '@/utils/shared';
+import { dimTextStyle } from '@/utils/shared';
 
 
 
@@ -197,12 +199,7 @@ export default async function CodeDaydreamPage() {
             </div>
             <div className="de-widget-body" style={{ paddingTop: 12 }}>
               <div
-                style={{
-                  fontSize: 12,
-                  color: "var(--de-text-dim)",
-                  lineHeight: 1.6,
-                  marginBottom: 12,
-                }}
+                style={dimTextStyle}
               >
                 Your saved code projects live here. Click any project to open it
                 in CodeEngin for editing, running, and previewing.
@@ -317,12 +314,7 @@ export default async function CodeDaydreamPage() {
             </div>
             <div className="de-widget-body" style={{ paddingTop: 10 }}>
               <div
-                style={{
-                  fontSize: 12,
-                  color: "var(--de-text-dim)",
-                  lineHeight: 1.6,
-                  marginBottom: 12,
-                }}
+                style={dimTextStyle}
               >
                 Upload zip archives or individual source files here. CodeEngin
                 unpacks them and makes them available for editing in the full
@@ -388,12 +380,7 @@ export default async function CodeDaydreamPage() {
             </div>
             <div className="de-widget-body">
               <div
-                style={{
-                  fontSize: 12,
-                  color: "var(--de-text-dim)",
-                  lineHeight: 1.6,
-                  marginBottom: 12,
-                }}
+                style={dimTextStyle}
               >
                 CodeEngin can render your code as different output types. Choose
                 a project above and select the preview mode in Side B.
@@ -971,15 +958,7 @@ export default async function CodeDaydreamPage() {
                 🎮 Game Engine Integration
               </span>
               <span
-                style={{
-                  marginLeft: "auto",
-                  fontSize: 10,
-                  color: "#8b5cf6",
-                  background: "rgba(139,92,246,0.1)",
-                  padding: "2px 7px",
-                  borderRadius: 5,
-                  fontWeight: 700,
-                }}
+                style={boldCardStyle}
               >
                 FREE
               </span>

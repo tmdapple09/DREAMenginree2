@@ -36,6 +36,8 @@ import {
 import Link from 'next/link';
 import { toErrorMessage } from '@/utils/index';
 import { newId } from '@/utils/shared';
+import { dimButtonStyle } from '@/utils/shared';
+import { boldCardStyle } from '@/utils/shared';
 
 
 
@@ -739,9 +741,7 @@ export default function LabEngin({ onBack, instanceId: instanceIdProp }: Props) 
                     </button>
                     <button type="button" onClick={() => { setSplitOut([]); }}
                       title="Clear output"
-                      style={{ marginLeft: 'auto', padding: '4px 8px', borderRadius: 6, fontSize: 10,
-                        border: '1px solid rgba(160,195,240,0.22)', background: 'rgba(0,0,0,0.03)',
-                        color: 'var(--de-text-dim)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}>
+                      style={dimButtonStyle}>
                       <RefreshCw className="w-3 h-3" /> Clear
                     </button>
                   </div>
@@ -1586,7 +1586,7 @@ export default function LabEngin({ onBack, instanceId: instanceIdProp }: Props) 
           <div className="de-widget-header">
             <Activity className="w-4 h-4 mr-1" style={{ color: '#8b5cf6' }} />
             <span className="de-widget-title">WebGPU Compute Monitor</span>
-            <span style={{ marginLeft: 'auto', fontSize: 10, color: '#8b5cf6', background: 'rgba(139,92,246,0.1)', padding: '2px 7px', borderRadius: 5, fontWeight: 700 }}>
+            <span style={boldCardStyle}>
               FREE
             </span>
           </div>

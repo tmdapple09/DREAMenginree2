@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import { SoftRow } from '@/components/ui/dream.SoftRow';
 
 
 
@@ -122,15 +123,7 @@ export default async function OnboardingPage( ){
 
         
         <div className="sicc-soft-float" style={{ textAlign: 'center', paddingBottom: 16, paddingTop: 8 }}>
-          <div style={{
-            fontFamily: 'var(--font-cormorant, Georgia, serif)',
-            fontStyle: 'italic', fontWeight: 500,
-            fontSize: 40, letterSpacing: '-0.01em', lineHeight: 1,
-            display: 'flex', alignItems: 'baseline', justifyContent: 'center',
-          }}>
-            <span className="sicc-gradient-text" style={{ fontSize: 'inherit' }}>dream</span>
-            <span style={{ color: 'rgba(220,235,255,0.55)', fontWeight: 400 }}>engin</span>
-          </div>
+          <SoftRow />
           <p style={{ fontSize: 14, color: 'rgba(165,195,235,0.55)', marginTop: 8 }}>
             Here&apos;s a quick tour of your new space
           </p>

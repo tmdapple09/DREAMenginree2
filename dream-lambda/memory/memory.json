@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 118,
+ "rounds": 119,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -21,7 +21,9 @@
   "fold fc5e003e043d8fb8": "it leans on something that changes later",
   "fold 5b22b92b91ad32e4": "did not compile: engine/engin-runtime/EnginBaseState.ts: Argument of type 'unknown' is not assignable to parameter of type 'object'.",
   "fold 6deca428e7f816b8": "leans on a private type",
-  "fold 0b7d482ead27ec9b": "leans on a private type"
+  "fold 0b7d482ead27ec9b": "leans on a private type",
+  "fold 2b46597059811991": "leans on a private type",
+  "fold c36252f3db99d3e4": "leans on a private type"
  },
  "jobs": {
   "write": {
@@ -41,18 +43,22 @@
    "kept": 10
   },
   "fold jsx": {
-   "tried": 3,
-   "kept": 3
+   "tried": 5,
+   "kept": 5
   },
   "fold sum": {
    "tried": 8,
    "kept": 7
   },
   "fold style": {
-   "tried": 2,
-   "kept": 2
+   "tried": 11,
+   "kept": 11
   },
   "share hook": {
+   "tried": 1,
+   "kept": 1
+  },
+  "fold handler": {
    "tried": 1,
    "kept": 1
   }
@@ -105,6 +111,20 @@
    "grew": [],
    "asked": 57,
    "size": 723928
+  },
+  {
+   "round": 119,
+   "first": 0.47,
+   "ten": 0.8996,
+   "bits": 3.0558,
+   "kept": 12,
+   "grew": [
+    "the words around it → parts those words go with → the words around those → parts named with those words",
+    "the file it is in → files that lean on those → files those lean on → files those lean on → parts used there",
+    "the words around it → parts those words go with → parts that use them"
+   ],
+   "asked": 57,
+   "size": 723112
   }
  ],
  "made": [
@@ -491,6 +511,143 @@
     "engins/engin.LabEngin.tsx",
     "engins/engin.StarMakerEngin.tsx"
    ]
+  },
+  {
+   "round": 119,
+   "how": "fold 65561ef60a2e1975",
+   "what": "Wrote `extentHandler` in `dreamr/components/dreamrfeed.tsx`. The same code was written out in 3 places in one file; they all use it now.",
+   "files": [
+    "dreamr/components/dreamrfeed.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold 1037641bafd5cd76",
+   "what": "Wrote `rowStyle` in `engins/shared.ts`. The same code was written out in 13 places in 2 files; they all use it now.",
+   "files": [
+    "engins/shared.ts",
+    "engins/dream.ForgeEngin.tsx",
+    "engins/engin.CodeEngin.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold cf8e8511f8083a20",
+   "what": "Wrote `dimButtonStyle` in `utils/shared.ts`. The same code was written out in 5 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "components/daydream/dream.CodeDreamIDE.tsx",
+    "components/daydream/dream.LabDreamIDE.tsx",
+    "engins/engin.LabEngin.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold 5ee9752d8b17f384",
+   "what": "Wrote `glassCardStyle` in `app/about/page.tsx`. The same code was written out in 7 places in one file; they all use it now.",
+   "files": [
+    "app/about/page.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold 6dd08468a2a82172",
+   "what": "Wrote `headerStyle` in `components/panels/shared.ts`. The same code was written out in 8 places in 8 files; they all use it now.",
+   "files": [
+    "components/panels/shared.ts",
+    "components/panels/dream.panel.AlgorithmPanel.tsx",
+    "components/panels/dream.panel.AppearancePanel.tsx",
+    "components/panels/dream.panel.ControlsPanel.tsx",
+    "components/panels/dream.panel.DataPanel.tsx",
+    "components/panels/dream.panel.HelpPanel.tsx",
+    "components/panels/dream.panel.PrivacyPanel.tsx",
+    "components/panels/dream.panel.SafetyPanel.tsx",
+    "components/panels/dream.panel.WidgetsPanel.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold dca4ae80d93f6069",
+   "what": "Wrote `dollarSignStyle` in `utils/shared.ts`. The same code was written out in 7 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/ads/create/page.tsx",
+    "app/marketplace/sell/page.tsx",
+    "app/shop/sell/page.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold 8e571e90a568d653",
+   "what": "Wrote `barStyle` in `engins/engin.StarMakerEngin.tsx`. The same code was written out in 11 places in one file; they all use it now.",
+   "files": [
+    "engins/engin.StarMakerEngin.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold 721d8a10c89f3dde",
+   "what": "Wrote `SoftRow` in `components/ui/dream.SoftRow.tsx`. The same code was written out in 3 places in 3 files; they all use it now.",
+   "files": [
+    "components/ui/dream.SoftRow.tsx",
+    "app/auth/reset-password/page.tsx",
+    "app/join/page.tsx",
+    "app/onboarding/page.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold d8256a9bfb876d13",
+   "what": "Wrote `boldCardStyle` in `utils/shared.ts`. The same code was written out in 7 places in 7 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/daydream/code/page.tsx",
+    "app/daydream/lab/page.tsx",
+    "components/daydream/dreamsurface.daydream.BrandDaydream.tsx",
+    "daydreams/code/page.tsx",
+    "daydreams/create/page.tsx",
+    "daydreams/lab/page.tsx",
+    "engins/engin.LabEngin.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold be8bbb9fe47ec769",
+   "what": "Wrote `inputStyle` in `utils/shared.ts`. The same code was written out in 5 places in 2 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/ads/create/page.tsx",
+    "app/shop/sell/page.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold 6d8ea60eddc44279",
+   "what": "Wrote `dimTextStyle` in `utils/shared.ts`. The same code was written out in 12 places in 7 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/daydream/code/page.tsx",
+    "app/daydream/games/page.tsx",
+    "app/daydream/lab/page.tsx",
+    "daydreams/code/page.tsx",
+    "daydreams/games/page.tsx",
+    "daydreams/lab/page.tsx",
+    "engins/engin.GameEngin.tsx"
+   ]
+  },
+  {
+   "round": 119,
+   "how": "fold a817cddd41bae3cc",
+   "what": "Wrote `ArrowLink` in `components/ui/dream.ArrowLink.tsx`. The same code was written out in 6 places in 6 files; they all use it now.",
+   "files": [
+    "components/ui/dream.ArrowLink.tsx",
+    "app/(internal)/idari-console/page.tsx",
+    "app/connectors/page.tsx",
+    "app/feed-settings/dream.FeedSettingsClient.tsx",
+    "app/settings/controls/dream.ControlsClient.tsx",
+    "app/settings/data/dream.DataClient.tsx",
+    "app/settings/privacy/dream.PrivacyClient.tsx"
+   ]
   }
  ],
  "grown": [
@@ -524,6 +681,24 @@
   [
    "file",
    "file holds part"
+  ],
+  [
+   "near",
+   "word goes with part",
+   "part goes with word",
+   "word names part"
+  ],
+  [
+   "file",
+   "file leaned on by file",
+   "file leans on file",
+   "file leans on file",
+   "file uses part"
+  ],
+  [
+   "near",
+   "word goes with part",
+   "part used by part"
   ]
  ],
  "neurons_refused": {
@@ -531,7 +706,7 @@
   "who > word names part > part is in file > file uses part": 1
  },
  "known": {
-  "print": "cbc743e4d2210de7",
+  "print": "b41ac60b11934ff0",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -550,16 +725,16 @@
   ]
  },
  "built": {
-  "print": "cbc743e4d2210de7",
+  "print": "b41ac60b11934ff0",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 320,
+ "tick": 360,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 320
+ "tick16": 360
 }

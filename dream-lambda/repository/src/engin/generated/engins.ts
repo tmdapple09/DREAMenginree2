@@ -268,6 +268,7 @@ export const engins = {
   "engins/rulesets/music/useStarMakerEnginRuntime": () => import("@/engins/rulesets/music/useStarMakerEnginRuntime"),
   "engins/rulesets/useEnginWorkflow": () => import("@/engins/rulesets/useEnginWorkflow"),
   "engins/rulesets/workflowEngine": () => import("@/engins/rulesets/workflowEngine"),
+  "engins/shared": () => import("@/engins/shared"),
   "engins/starmakerengin/audio-fingerprint/fingerprint": () => import("@/engins/starmakerengin/audio-fingerprint/fingerprint"),
   "engins/starmakerengin/audio-fingerprint/index": () => import("@/engins/starmakerengin/audio-fingerprint/index"),
   "engins/starmakerengin/audio-fingerprint/peak-map": () => import("@/engins/starmakerengin/audio-fingerprint/peak-map"),
