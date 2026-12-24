@@ -1,36 +1,50 @@
 {
-  "generatedAt": "2026-12-24T01:03:47.246Z",
-  "totalFiles": 2289,
-  "totalNodes": 8293,
-  "totalEdges": 8605,
-  "totalFunctionAndClassNodes": 4915,
-  "orphanCount": 4201,
+  "generatedAt": "2026-12-24T09:36:12.769Z",
+  "totalFiles": 4615,
+  "totalNodes": 16659,
+  "totalEdges": 16527,
+  "totalFunctionAndClassNodes": 9858,
+  "orphanCount": 11115,
   "countsByType": {
-    "folder": 636,
-    "file": 82,
-    "doc": 236,
-    "config": 282,
-    "function": 4643,
-    "python": 18,
-    "class": 272,
-    "js": 9,
-    "mjs": 30,
+    "folder": 1280,
+    "file": 167,
+    "doc": 487,
+    "config": 581,
+    "function": 9314,
+    "python": 38,
+    "class": 544,
+    "js": 18,
+    "mjs": 60,
     "route": 249,
-    "ts": 963,
-    "tsx": 344,
-    "css": 8,
-    "cjs": 5,
-    "sql-table": 152,
-    "sql-policy": 301,
-    "sql": 63
+    "ts": 2052,
+    "tsx": 811,
+    "css": 16,
+    "cjs": 10,
+    "sql-table": 304,
+    "sql-policy": 602,
+    "sql": 126
   },
   "topConnected": [
+    {
+      "id": "file:dream-lambda/repository/src/engin/generated/surfaces.ts",
+      "degree": 588,
+      "label": "surfaces.ts",
+      "type": "ts",
+      "path": "dream-lambda/repository/src/engin/generated/surfaces.ts"
+    },
     {
       "id": "file:src/engin/generated/surfaces.ts",
       "degree": 588,
       "label": "surfaces.ts",
       "type": "ts",
       "path": "src/engin/generated/surfaces.ts"
+    },
+    {
+      "id": "file:dream-lambda/repository/engine/generated/surfaces.ts",
+      "degree": 573,
+      "label": "surfaces.ts",
+      "type": "ts",
+      "path": "dream-lambda/repository/engine/generated/surfaces.ts"
     },
     {
       "id": "file:engine/generated/surfaces.ts",
@@ -41,59 +55,45 @@
     },
     {
       "id": "file:supabase/client/safeGetUser.ts",
-      "degree": 354,
+      "degree": 546,
       "label": "safeGetUser.ts",
       "type": "ts",
       "path": "supabase/client/safeGetUser.ts"
     },
     {
       "id": "file:supabase/server/serverClient.ts",
-      "degree": 351,
+      "degree": 539,
       "label": "serverClient.ts",
       "type": "ts",
       "path": "supabase/server/serverClient.ts"
     },
     {
-      "id": "file:src/engin/generated/engins.ts",
-      "degree": 277,
-      "label": "engins.ts",
-      "type": "ts",
-      "path": "src/engin/generated/engins.ts"
-    },
-    {
-      "id": "file:engine/generated/engins.ts",
-      "degree": 218,
-      "label": "engins.ts",
-      "type": "ts",
-      "path": "engine/generated/engins.ts"
-    },
-    {
       "id": "function:supabase/client/safeGetUser.ts#safeGetUser",
-      "degree": 192,
+      "degree": 384,
       "label": "safeGetUser",
       "type": "function",
       "path": "supabase/client/safeGetUser.ts"
     },
     {
       "id": "function:supabase/server/serverClient.ts#createServerClient",
-      "degree": 182,
+      "degree": 364,
       "label": "createServerClient",
       "type": "function",
       "path": "supabase/server/serverClient.ts"
     },
     {
       "id": "file:utils/index.ts",
-      "degree": 178,
+      "degree": 298,
       "label": "index.ts",
       "type": "ts",
       "path": "utils/index.ts"
     },
     {
-      "id": "function:utils/index.ts#toErrorMessage",
-      "degree": 109,
-      "label": "toErrorMessage",
-      "type": "function",
-      "path": "utils/index.ts"
+      "id": "file:dream-lambda/repository/src/engin/generated/engins.ts",
+      "degree": 277,
+      "label": "engins.ts",
+      "type": "ts",
+      "path": "dream-lambda/repository/src/engin/generated/engins.ts"
     }
   ]
 }
