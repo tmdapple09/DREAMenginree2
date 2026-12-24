@@ -15,6 +15,7 @@ import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import { cardStyle } from '@/utils/shared';
 import { labCardStyle } from '@/utils/shared';
+import { dimSmallTextStyle } from '@/utils/shared';
 
 
 
@@ -411,12 +412,7 @@ export default async function LabDaydreamPage() {
             </div>
             <div className="de-widget-body">
               <p
-                style={{
-                  fontSize: 12,
-                  color: "var(--de-text-dim)",
-                  textAlign: "center",
-                  padding: "12px 0",
-                }}
+                style={dimSmallTextStyle}
               >
                 No active experiments. Start one via{" "}
                 <strong>New Experiment</strong> above.
@@ -902,12 +898,7 @@ export default async function LabDaydreamPage() {
             </div>
             <div className="de-widget-body">
               <p
-                style={{
-                  fontSize: 12,
-                  color: "var(--de-text-dim)",
-                  textAlign: "center",
-                  padding: "12px 0",
-                }}
+                style={dimSmallTextStyle}
               >
                 No results published yet. Publish from LabEngin after running
                 simulations.

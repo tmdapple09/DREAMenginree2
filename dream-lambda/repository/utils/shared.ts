@@ -199,3 +199,20 @@ export function labCardStyle(s: { name: string; emoji: string; color: string; } 
     textAlign: "center",
   };
 }
+
+export const spreadCardStyle: CSSProperties = {
+  display: "flex",
+  justifyContent: "space-between",
+  padding: "6px 10px",
+  marginBottom: 4,
+  borderRadius: 8,
+  background: "rgba(255,255,255,0.5)",
+  border: "1px solid rgba(99,102,241,0.1)",
+};
+
+export const dimSmallTextStyle: CSSProperties = {
+  fontSize: 12,
+  color: "var(--de-text-dim)",
+  textAlign: "center",
+  padding: "12px 0",
+};

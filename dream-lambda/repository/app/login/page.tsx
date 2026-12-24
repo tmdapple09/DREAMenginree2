@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { glassRaisedCardStyle } from '@/utils/shared';
+import { PageRow } from '@/components/ui/dream.PageRow';
 
 
 
@@ -290,11 +291,7 @@ function LoginPageInner( ){
           </form>
 
           
-          <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "18px 0" }}>
-            <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
-            <span style={{ fontSize: 11, color: "rgba(140,170,220,0.45)" }}>or continue with</span>
-            <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
-          </div>
+          <PageRow />
 
           <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingBottom: 20 }}>
             <button

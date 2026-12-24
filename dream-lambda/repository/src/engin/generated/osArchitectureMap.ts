@@ -23,7 +23,7 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 327,
+  "surface": 331,
   "route-surface": 277,
   "dreamsurface": 15,
   "engin": 281,
@@ -391,7 +391,7 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 327,
+    "surface": 331,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 281,
@@ -3831,6 +3831,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.ChannelBox",
+      "slot": "surface",
+      "path": "components/ui/dream.ChannelBox.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.DceBox",
       "slot": "surface",
       "path": "components/ui/dream.DceBox.tsx",
@@ -3873,6 +3879,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.PageRow",
+      "slot": "surface",
+      "path": "components/ui/dream.PageRow.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.PencilBox",
       "slot": "surface",
       "path": "components/ui/dream.PencilBox.tsx",
@@ -3888,6 +3900,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.PlatformBadge",
       "slot": "surface",
       "path": "components/ui/dream.PlatformBadge.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.publishingButtonFor",
+      "slot": "surface",
+      "path": "components/ui/dream.publishingButtonFor.tsx",
       "engine": "Universal"
     },
     {
@@ -3942,6 +3960,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.Toggle",
       "slot": "surface",
       "path": "components/ui/dream.Toggle.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.ToggleBox",
+      "slot": "surface",
+      "path": "components/ui/dream.ToggleBox.tsx",
       "engine": "Universal"
     },
     {
@@ -6695,7 +6719,7 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 327 |
+| surface | 331 |
 | route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 281 |

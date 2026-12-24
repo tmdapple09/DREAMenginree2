@@ -5420,5 +5420,12 @@
   "D5419": "performanceNow",
   "D5420": "boldTinyCardStyle",
   "D5421": "boldSmallCardStyle",
-  "D5422": "glassRaisedCardStyle"
+  "D5422": "glassRaisedCardStyle",
+  "D5423": "PageRow",
+  "D5424": "ToggleBox",
+  "D5425": "ChannelBox",
+  "D5426": "headingRowStyle",
+  "D5427": "spreadCardStyle",
+  "D5428": "dimSmallTextStyle",
+  "D5429": "publishingButtonFor"
 }

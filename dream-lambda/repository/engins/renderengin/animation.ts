@@ -1,5 +1,6 @@
 import { mat4Mul, mat4Translation, mat4Scale, mat4FromQuat, type Mat4, type Quat, type Vec3 } from './core';
 import { normalizeQuat } from '@/engins/renderengin/shared';
+import { lerp } from '@/engins/contentengin/composite/rotoscope';
 
 export type RenderAnimationPath = 'translation' | 'rotation' | 'scale';
 
@@ -35,7 +36,6 @@ export interface RenderAnimationPose {
   matrix: Mat4;
 }
 
-function lerp(a: number, b: number, t: number): number { return a + (b - a) * t; }
 function lerpVec3(a: Vec3, b: Vec3, t: number): Vec3 { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
 function lerpQuat(a: Quat, b: Quat, t: number): Quat { return normalizeQuat([lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t)]); }
 

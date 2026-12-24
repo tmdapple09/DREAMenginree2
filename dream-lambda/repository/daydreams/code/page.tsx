@@ -12,6 +12,8 @@ import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import { cardStyle } from '@/utils/shared';
 import { boldTinyCardStyle } from '@/utils/shared';
+import { spreadCardStyle } from '@/utils/shared';
+import { dimSmallTextStyle } from '@/utils/shared';
 
 export const metadata = { title: 'Code Daydream – Dreamengin', description: 'Code projects, snippets, files, and deployments.' };
 
@@ -255,7 +257,7 @@ export default async function CodeDaydreamPage( ){
                 { pkg: '@babylonjs/core', version: '7.32.0', upToDate: false, latest: '8.1.0' },
                 { pkg: '@tensorflow/tfjs',version: '4.22.0', upToDate: true  },
               ].map((p) => (
-                <div key={p.pkg} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', marginBottom: 4, borderRadius: 8, background: 'rgba(255,255,255,0.5)', border: '1px solid rgba(99,102,241,0.1)' }}>
+                <div key={p.pkg} style={spreadCardStyle}>
                   <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#6366f1' }}>{p.pkg}</span>
                   <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                     <span style={{ fontSize: 10, color: 'var(--de-text-dim)' }}>{p.version}</span>
@@ -354,7 +356,7 @@ export default async function CodeDaydreamPage( ){
                 { title: 'ECS entity factory',   lang: 'TypeScript' },
                 { title: 'Tailwind dark mode',   lang: 'CSS' },
               ].map((s) => (
-                <div key={s.title} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', marginBottom: 4, borderRadius: 8, background: 'rgba(255,255,255,0.5)', border: '1px solid rgba(99,102,241,0.1)' }}>
+                <div key={s.title} style={spreadCardStyle}>
                   <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--de-heading)' }}>{s.title}</span>
                   <span style={{ fontSize: 10, color: 'var(--de-text-dim)' }}>{s.lang}</span>
                 </div>
@@ -494,7 +496,7 @@ export default async function CodeDaydreamPage( ){
               <Link href="/engines/code/projects" className="text-xs font-semibold ml-auto" style={{ color: '#6366f1' }}>+ New</Link>
             </div>
             <div className="de-widget-body">
-              <p style={{ fontSize: 12, color: 'var(--de-text-dim)', textAlign: 'center', padding: '12px 0' }}>
+              <p style={dimSmallTextStyle}>
                 No projects yet. Create one from CodeEngin or the Codespace.
               </p>
             </div>

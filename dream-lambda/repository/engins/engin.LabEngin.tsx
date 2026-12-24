@@ -38,6 +38,7 @@ import { toErrorMessage } from '@/utils/index';
 import { newId } from '@/utils/shared';
 import { dimButtonStyle } from '@/utils/shared';
 import { boldCardStyle } from '@/utils/shared';
+import type { CSSProperties } from 'react';
 
 
 
@@ -214,6 +215,12 @@ const LAB_DREAM_WINDOWS = [
   { label: 'Parameter Dream Window', href: '/engines/lab' },
   { label: 'Simulation Viewer Dream Window', href: '/engines/lab/quantum' },
 ] as const;
+
+const enginCardStyle: CSSProperties = {
+  width: 28, height: 28, borderRadius: 8, flexShrink: 0,
+  background: 'rgba(42,138,184,0.12)', border: '1px solid rgba(42,138,184,0.25)',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+};
 
 export default function LabEngin({ onBack, instanceId: instanceIdProp }: Props) {
   const labBridge = useLabEnginBridge();
@@ -1198,11 +1205,7 @@ export default function LabEngin({ onBack, instanceId: instanceIdProp }: Props) 
                 }}
               >
                 <div
-                  style={{
-                    width: 28, height: 28, borderRadius: 8, flexShrink: 0,
-                    background: 'rgba(42,138,184,0.12)', border: '1px solid rgba(42,138,184,0.25)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}
+                  style={enginCardStyle}
                 >
                   <Code2 className="w-3.5 h-3.5" style={{ color: '#2a8ab8' }} />
                 </div>
@@ -1225,11 +1228,7 @@ export default function LabEngin({ onBack, instanceId: instanceIdProp }: Props) 
                 }}
               >
                 <div
-                  style={{
-                    width: 28, height: 28, borderRadius: 8, flexShrink: 0,
-                    background: 'rgba(42,138,184,0.12)', border: '1px solid rgba(42,138,184,0.25)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}
+                  style={enginCardStyle}
                 >
                   <Gamepad2 className="w-3.5 h-3.5" style={{ color: '#2a8ab8' }} />
                 </div>
@@ -1252,11 +1251,7 @@ export default function LabEngin({ onBack, instanceId: instanceIdProp }: Props) 
                 }}
               >
                 <div
-                  style={{
-                    width: 28, height: 28, borderRadius: 8, flexShrink: 0,
-                    background: 'rgba(42,138,184,0.12)', border: '1px solid rgba(42,138,184,0.25)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}
+                  style={enginCardStyle}
                 >
                   <Music className="w-3.5 h-3.5" style={{ color: '#2a8ab8' }} />
                 </div>

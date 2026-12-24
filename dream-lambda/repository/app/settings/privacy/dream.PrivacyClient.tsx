@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import { Toggle } from '@/components/ui/dream.Toggle';
 import { ArrowLink } from '@/components/ui/dream.ArrowLink';
+import { ToggleBox } from '@/components/ui/dream.ToggleBox';
 
 
 
@@ -189,10 +190,7 @@ export default function PrivacyClient( ){
           <div className="de-widget-body">
             {profileToggles.map(({ key, label, desc }) => (
               <div key={key} className="de-row">
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--de-heading)' }}>{label}</div>
-                  <div style={{ fontSize: 11, color: 'var(--de-text-dim)' }}>{desc}</div>
-                </div>
+                <ToggleBox label={label} desc={desc} />
                 <Toggle value={settings[key]} onToggle={() => toggle(key)} label={label} />
               </div>
             ))}
@@ -207,10 +205,7 @@ export default function PrivacyClient( ){
           <div className="de-widget-body">
             {contentToggles.map(({ key, label, desc }) => (
               <div key={key} className="de-row">
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--de-heading)' }}>{label}</div>
-                  <div style={{ fontSize: 11, color: 'var(--de-text-dim)' }}>{desc}</div>
-                </div>
+                <ToggleBox label={label} desc={desc} />
                 <Toggle value={settings[key]} onToggle={() => toggle(key)} label={label} />
               </div>
             ))}

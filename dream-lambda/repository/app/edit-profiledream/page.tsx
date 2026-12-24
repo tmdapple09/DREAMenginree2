@@ -15,6 +15,7 @@ import { BackButton } from '@/components/ui/dream.BackButton';
 import { settledOf } from '@/utils/shared';
 import { loadedOf } from '@/utils/shared';
 import { boldSmallCardStyle } from '@/utils/shared';
+import { publishingButtonFor } from '@/components/ui/dream.publishingButtonFor';
 
 const PROFILE_EDIT_DRAFT_KEY = 'profile:edit-draft';
 
@@ -383,23 +384,7 @@ export default function EditProfileDreamPage( ){
 
         
         <div style={{ display: 'flex', gap: 0, paddingBottom: 2 }}>
-          {(['widgets', 'info'] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              style={{
-                flex: 1, padding: '8px 0',
-                background: 'none', border: 'none', cursor: isSaving || isPublishing ? 'default' : 'pointer',
-                fontSize: 13, fontWeight: activeTab === tab ? 700 : 500,
-                color: activeTab === tab ? '#c8981a' : 'rgba(140,170,220,0.60)',
-                borderBottom: activeTab === tab ? '2.5px solid #c8981a' : '2.5px solid transparent',
-                transition: 'all 0.15s',
-                textTransform: 'capitalize',
-              }}
-            >
-              {tab === 'widgets' ? '⊞ Dreams' : '✎ Info'}
-            </button>
-          ))}
+          {(['widgets', 'info'] as const).map(publishingButtonFor(setActiveTab, isSaving, isPublishing, activeTab))}
         </div>
       </header>
 

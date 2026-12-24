@@ -232,6 +232,8 @@ export default function GameEngin(props: Props ){
 
 const capsBoldTextStyle: CSSProperties = { fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 };
 
+const textStyle: CSSProperties = { background: `${ACCENT}18`, color: ACCENT, border: `1px solid ${ACCENT}35` };
+
 function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
   const gameBridge = useGameEnginBridge();
   const { record: forgeRecord } = useForgeActivity({ enginId: 'games' });
@@ -1182,7 +1184,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
           </div>
           <span
             className="ml-auto text-xs font-semibold px-2 py-1 rounded-full"
-            style={{ background: `${ACCENT}18`, color: ACCENT, border: `1px solid ${ACCENT}35` }}
+            style={textStyle}
           >
             Console Side
           </span>
@@ -1480,7 +1482,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
             <span className="de-widget-title ml-2">Console Home</span>
             <span
               className="ml-auto text-xs font-semibold px-2 py-1 rounded-full"
-              style={{ background: `${ACCENT}18`, color: ACCENT, border: `1px solid ${ACCENT}35` }}
+              style={textStyle}
             >
               Premium game deck
             </span>
@@ -1957,7 +1959,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
             <span className="de-widget-title ml-2">Achievements</span>
             <span
               className="ml-auto text-xs font-semibold px-2 py-1 rounded-full"
-              style={{ background: `${ACCENT}18`, color: ACCENT, border: `1px solid ${ACCENT}35` }}
+              style={textStyle}
             >
               {achievements.filter((a) => a.unlocked).length} / {achievements.length}
             </span>
@@ -2150,7 +2152,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
             
             <span
               className="ml-auto text-xs font-semibold px-2 py-1 rounded-full"
-              style={{ background: `${ACCENT}18`, color: ACCENT, border: `1px solid ${ACCENT}35` }}
+              style={textStyle}
             >
               ● Live CI · Ready
             </span>
@@ -2233,7 +2235,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
             <span className="de-widget-title ml-2">Cross-Engin Sync</span>
             <span
               className="ml-auto text-xs font-semibold px-2 py-1 rounded-full"
-              style={{ background: `${ACCENT}18`, color: ACCENT, border: `1px solid ${ACCENT}35` }}
+              style={textStyle}
             >
               5 Connected
             </span>

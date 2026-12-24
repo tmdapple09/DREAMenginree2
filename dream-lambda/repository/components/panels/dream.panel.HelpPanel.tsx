@@ -5,6 +5,7 @@ import { BookOpen, HelpCircle, MessageCircle, Wand2 } from 'lucide-react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { headerStyle } from '@/components/panels/shared';
 import { DescBox } from '@/components/ui/dream.DescBox';
+import { headingRowStyle } from '@/components/panels/shared';
 
 
 
@@ -22,7 +23,7 @@ export default function HelpPanel( ){
   return (
     <div style={{ paddingBottom: 100 }}>
       <header style={headerStyle}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
+        <div style={headingRowStyle}>
           <ArrowButton openInSurface={openInSurface} />
           <HelpCircle size={18} style={{ color: 'var(--de-accent)' }} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Help & Onboarding</span>

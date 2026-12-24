@@ -10,6 +10,7 @@ import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { boldCardStyle } from '@/utils/shared';
 import { WIDGETS } from '@/utils/shared';
+import { dimSmallTextStyle } from '@/utils/shared';
 
 
 export const metadata = { title: 'Create – Dreamengin', description: 'Ideas, tasks, calendar, projects, and media.' };
@@ -158,7 +159,7 @@ export default async function CreateDaydreamPage( ){
             <span style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--de-text-dim)', background: 'rgba(0,0,0,0.06)', padding: '2px 7px', borderRadius: 5 }}>0 queued</span>
           </div>
           <div className="de-widget-body">
-            <p style={{ fontSize: 12, color: 'var(--de-text-dim)', textAlign: 'center', padding: '12px 0' }}>
+            <p style={dimSmallTextStyle}>
               No posts queued. Draft and schedule from <strong>ContentEngin</strong> (Side B).
             </p>
           </div>

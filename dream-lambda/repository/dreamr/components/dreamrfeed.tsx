@@ -41,6 +41,7 @@ import {
 import type { RefObject } from 'react';
 import type { TouchEventHandler } from 'react';
 import { relTime } from '@/utils/shared';
+import { ChannelBox } from '@/components/ui/dream.ChannelBox';
 
 
 
@@ -321,10 +322,7 @@ function VideoPostCard({ post, isActive, onSwipeLeft, onSwipeRight, onLike, like
       {isExpanded && embedSrc && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.97)', display: 'flex', flexDirection: 'column' }} role="dialog" aria-modal="true" aria-label="Fullscreen video">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', borderBottom: '1px solid rgba(255,255,255,0.08)', flexShrink: 0 }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ fontSize: 13, color: '#fff', fontWeight: 700, margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{channelName}</p>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{post.content?.slice(0, 80)}</p>
-            </div>
+            <ChannelBox channelName={channelName} post={post} />
             <button type="button" onClick={() => setIsExpanded(false)} aria-label="Close fullscreen"
               style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(255,255,255,0.12)', border: 'none', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <X size={18} />

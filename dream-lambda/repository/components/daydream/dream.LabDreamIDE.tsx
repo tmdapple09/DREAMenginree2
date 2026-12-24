@@ -166,6 +166,26 @@ const dimRowStyle: CSSProperties = {
   gap: 6,
 };
 
+function smallCodeStyle(line: string): CSSProperties {
+  return {
+    margin: 0,
+    fontSize: 11,
+    fontFamily: '"Fira Code",ui-monospace,monospace',
+    color: line.startsWith("[")
+      ? OUT_OK
+      : line.startsWith("$") || line.startsWith(">>>")
+        ? "#93c5fd"
+        : line.startsWith("⛔")
+          ? OUT_ERR
+          : line.startsWith("✅")
+            ? OUT_OK
+            : CODE_FG,
+    whiteSpace: "pre-wrap",
+    wordBreak: "break-word",
+    lineHeight: 1.55,
+  };
+}
+
 export default function LabDreamIDE() {
   const [language, setLanguage] = useState<Language>("python");
   const [code, setCode] = useState(DEMO_CODE.python);
@@ -488,23 +508,7 @@ export default function LabDreamIDE() {
                 {lines.map((line, i: number) => (
                   <pre
                     key={i}
-                    style={{
-                      margin: 0,
-                      fontSize: 11,
-                      fontFamily: '"Fira Code",ui-monospace,monospace',
-                      color: line.startsWith("[")
-                        ? OUT_OK
-                        : line.startsWith("$") || line.startsWith(">>>")
-                          ? "#93c5fd"
-                          : line.startsWith("⛔")
-                            ? OUT_ERR
-                            : line.startsWith("✅")
-                              ? OUT_OK
-                              : CODE_FG,
-                      whiteSpace: "pre-wrap",
-                      wordBreak: "break-word",
-                      lineHeight: 1.55,
-                    }}
+                    style={smallCodeStyle(line)}
                   >
                     {line}
                   </pre>
@@ -723,23 +727,7 @@ export default function LabDreamIDE() {
                 {lines.map((line, i: number) => (
                   <pre
                     key={i}
-                    style={{
-                      margin: 0,
-                      fontSize: 11,
-                      fontFamily: '"Fira Code",ui-monospace,monospace',
-                      color: line.startsWith("[")
-                        ? OUT_OK
-                        : line.startsWith("$") || line.startsWith(">>>")
-                          ? "#93c5fd"
-                          : line.startsWith("⛔")
-                            ? OUT_ERR
-                            : line.startsWith("✅")
-                              ? OUT_OK
-                              : CODE_FG,
-                      whiteSpace: "pre-wrap",
-                      wordBreak: "break-word",
-                      lineHeight: 1.55,
-                    }}
+                    style={smallCodeStyle(line)}
                   >
                     {line}
                   </pre>

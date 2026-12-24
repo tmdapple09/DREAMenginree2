@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T23:08:02.765Z",
+  "generatedAt": "2026-12-24T23:12:22.785Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 327,
+    "surface": 331,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 281,
@@ -5030,7 +5030,8 @@
       "engine": "Universal",
       "exports": [
         "buttonStyle",
-        "headerStyle"
+        "headerStyle",
+        "headingRowStyle"
       ]
     },
     {
@@ -5433,6 +5434,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.ChannelBox",
+      "slot": "surface",
+      "path": "components/ui/dream.ChannelBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ChannelBox"
+      ]
+    },
+    {
       "id": "components/ui/dream.DceBox",
       "slot": "surface",
       "path": "components/ui/dream.DceBox.tsx",
@@ -5500,6 +5510,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.PageRow",
+      "slot": "surface",
+      "path": "components/ui/dream.PageRow.tsx",
+      "engine": "Universal",
+      "exports": [
+        "PageRow"
+      ]
+    },
+    {
       "id": "components/ui/dream.PencilBox",
       "slot": "surface",
       "path": "components/ui/dream.PencilBox.tsx",
@@ -5524,6 +5543,15 @@
       "engine": "Universal",
       "exports": [
         "default"
+      ]
+    },
+    {
+      "id": "components/ui/dream.publishingButtonFor",
+      "slot": "surface",
+      "path": "components/ui/dream.publishingButtonFor.tsx",
+      "engine": "Universal",
+      "exports": [
+        "publishingButtonFor"
       ]
     },
     {
@@ -5605,6 +5633,15 @@
       "engine": "Universal",
       "exports": [
         "Toggle"
+      ]
+    },
+    {
+      "id": "components/ui/dream.ToggleBox",
+      "slot": "surface",
+      "path": "components/ui/dream.ToggleBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ToggleBox"
       ]
     },
     {
@@ -7186,6 +7223,7 @@
         "InterpolatedShape",
         "interpolateShape",
         "keyframeList",
+        "lerp",
         "removeKeyframe",
         "RotoLayer",
         "RotoProject",

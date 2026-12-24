@@ -5,6 +5,7 @@ import { useDreamSystem } from '@/dreamdmbar/runtime/DreamSystemContext';
 import { Cpu } from 'lucide-react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { headerStyle } from '@/components/panels/shared';
+import { headingRowStyle } from '@/components/panels/shared';
 
 
 
@@ -14,7 +15,7 @@ export default function AlgorithmPanel( ){
   return (
     <div style={{ paddingBottom: 100 }}>
       <header style={headerStyle}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
+        <div style={headingRowStyle}>
           <ArrowButton openInSurface={openInSurface} />
           <Cpu size={18} style={{ color: 'var(--de-accent)' }} />
           <div>

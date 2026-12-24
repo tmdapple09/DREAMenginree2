@@ -12,6 +12,8 @@ import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import { cardStyle } from '@/utils/shared';
 import { labCardStyle } from '@/utils/shared';
+import { spreadCardStyle } from '@/utils/shared';
+import { dimSmallTextStyle } from '@/utils/shared';
 
 export const metadata = { title: 'Lab Daydream – Dreamengin', description: 'Experiments, prototypes, simulations, and models.' };
 
@@ -155,7 +157,7 @@ export default async function LabDaydreamPage( ){
               <Link href="/engines/lab/experiments" className="de-btn de-btn-ghost text-xs ml-auto">+ New</Link>
             </div>
             <div className="de-widget-body">
-              <p style={{ fontSize: 12, color: 'var(--de-text-dim)', textAlign: 'center', padding: '12px 0' }}>
+              <p style={dimSmallTextStyle}>
                 No active experiments. Start one via <strong>New Experiment</strong> above.
               </p>
             </div>
@@ -404,7 +406,7 @@ export default async function LabDaydreamPage( ){
                 { name: 'benchmark-suite.yml', status: 'passing' },
                 { name: 'neural-train.yml',    status: 'running' },
               ].map((w) => (
-                <div key={w.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', marginBottom: 4, borderRadius: 8, background: 'rgba(255,255,255,0.5)', border: '1px solid rgba(99,102,241,0.1)' }}>
+                <div key={w.name} style={spreadCardStyle}>
                   <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#6366f1' }}>{w.name}</span>
                   <span style={{ fontSize: 9, fontWeight: 700, color: w.status === 'passing' ? '#22c55e' : '#f59e0b', background: w.status === 'passing' ? 'rgba(34,197,94,0.1)' : 'rgba(245,158,11,0.1)', padding: '2px 6px', borderRadius: 4 }}>{w.status}</span>
                 </div>
@@ -434,7 +436,7 @@ export default async function LabDaydreamPage( ){
               <Link href="/daydream/create" style={{ marginLeft: 'auto', fontSize: 11, fontWeight: 600, color: '#22c55e', textDecoration: 'none' }}>Share →</Link>
             </div>
             <div className="de-widget-body">
-              <p style={{ fontSize: 12, color: 'var(--de-text-dim)', textAlign: 'center', padding: '12px 0' }}>
+              <p style={dimSmallTextStyle}>
                 No results published yet. Publish from LabEngin after running simulations.
               </p>
             </div>

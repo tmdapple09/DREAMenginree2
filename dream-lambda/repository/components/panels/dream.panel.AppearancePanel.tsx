@@ -9,6 +9,7 @@ import { Check, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { headerStyle } from '@/components/panels/shared';
+import { headingRowStyle } from '@/components/panels/shared';
 
 
 
@@ -96,7 +97,7 @@ export default function AppearancePanel( ){
     <div style={{ paddingBottom: 100 }}>
       
       <header style={headerStyle}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
+        <div style={headingRowStyle}>
           <ArrowButton openInSurface={openInSurface} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Theme & Appearance</span>
         </div>

@@ -4,6 +4,7 @@ import { n as MOND_N } from '@/dreamr/torridity/constants';
 import { useEffect, useRef } from 'react';
 import { lengthOf } from '@/utils/shared';
 import { clamp } from '@/engins/starmakerengin/music/starmaker';
+import { lerp } from '@/engins/contentengin/composite/rotoscope';
 
 const MIN_PARTICLES = 10001;
 const MAX_PARTICLES = 20001;
@@ -118,9 +119,6 @@ function smoothstep(edge0: number, edge1: number, value: number): number {
   return x * x * (3 - 2 * x);
 }
 
-function lerp(from: number, to: number, amount: number): number {
-  return from + (to - from) * amount;
-}
 
 function hash(index: number ){
   const x = Math.sin(index * 12.9898 + 78.233) * 43758.5453;

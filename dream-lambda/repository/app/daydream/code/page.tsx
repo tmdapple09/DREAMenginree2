@@ -14,6 +14,8 @@ import { connection } from "next/server";
 import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import { cardStyle } from '@/utils/shared';
+import { spreadCardStyle } from '@/utils/shared';
+import { dimSmallTextStyle } from '@/utils/shared';
 
 
 
@@ -614,15 +616,7 @@ export default async function CodeDaydreamPage() {
               ].map((s) => (
                 <div
                   key={s.title}
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    padding: "6px 10px",
-                    marginBottom: 4,
-                    borderRadius: 8,
-                    background: "rgba(255,255,255,0.5)",
-                    border: "1px solid rgba(99,102,241,0.1)",
-                  }}
+                  style={spreadCardStyle}
                 >
                   <span
                     style={{
@@ -889,12 +883,7 @@ export default async function CodeDaydreamPage() {
             </div>
             <div className="de-widget-body">
               <p
-                style={{
-                  fontSize: 12,
-                  color: "var(--de-text-dim)",
-                  textAlign: "center",
-                  padding: "12px 0",
-                }}
+                style={dimSmallTextStyle}
               >
                 No projects yet. Create one from CodeEngin or the Codespace.
               </p>

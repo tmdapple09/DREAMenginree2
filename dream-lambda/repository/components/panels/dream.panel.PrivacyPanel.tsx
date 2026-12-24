@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { Toggle } from '@/components/ui/dream.Toggle';
 import { headerStyle } from '@/components/panels/shared';
+import { headingRowStyle } from '@/components/panels/shared';
 
 
 
@@ -68,7 +69,7 @@ export default function PrivacyPanel( ){
   return (
     <div style={{ paddingBottom: 100 }}>
       <header style={headerStyle}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
+        <div style={headingRowStyle}>
           <ArrowButton openInSurface={openInSurface} />
           <Shield size={18} style={{ color: '#22c55e' }} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Privacy</span>

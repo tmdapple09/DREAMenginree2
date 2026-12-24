@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { Toggle } from '@/components/ui/dream.Toggle';
 import { headerStyle } from '@/components/panels/shared';
+import { headingRowStyle } from '@/components/panels/shared';
 
 
 
@@ -49,7 +50,7 @@ export default function ControlsPanel( ){
   return (
     <div style={{ paddingBottom: 100 }}>
       <header style={headerStyle}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
+        <div style={headingRowStyle}>
           <ArrowButton openInSurface={openInSurface} />
           <Sliders size={18} style={{ color: 'var(--de-accent)' }} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Controls</span>

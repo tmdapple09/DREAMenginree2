@@ -372,6 +372,27 @@ const boldTextStyle: CSSProperties = {
   letterSpacing: "0.06em",
 };
 
+function codeStyle(line: string): CSSProperties {
+  return {
+    margin: 0,
+    fontSize: 11,
+    fontFamily: '"Fira Code",ui-monospace,monospace',
+    color: line.startsWith("[")
+      ? OUT_OK
+      : line.startsWith(">>>")
+        ? "#93c5fd"
+        : line.startsWith("$")
+          ? "#fbbf24"
+          : line.startsWith("⛔") ||
+              line.startsWith("Error")
+            ? OUT_ERR
+            : CODE_FG,
+    whiteSpace: "pre-wrap",
+    wordBreak: "break-word",
+    lineHeight: 1.55,
+  };
+}
+
 export default function CodeDreamIDE() {
   const [language, setLanguage] = useState<Language>("python");
   const [code, setCode] = useState(DEMO_CODE.python);
@@ -799,24 +820,7 @@ export default function CodeDreamIDE() {
                     {outputLines.map((line, i: number) => (
                       <pre
                         key={i}
-                        style={{
-                          margin: 0,
-                          fontSize: 11,
-                          fontFamily: '"Fira Code",ui-monospace,monospace',
-                          color: line.startsWith("[")
-                            ? OUT_OK
-                            : line.startsWith(">>>")
-                              ? "#93c5fd"
-                              : line.startsWith("$")
-                                ? "#fbbf24"
-                                : line.startsWith("⛔") ||
-                                    line.startsWith("Error")
-                                  ? OUT_ERR
-                                  : CODE_FG,
-                          whiteSpace: "pre-wrap",
-                          wordBreak: "break-word",
-                          lineHeight: 1.55,
-                        }}
+                        style={codeStyle(line)}
                       >
                         {line}
                       </pre>
@@ -1173,24 +1177,7 @@ export default function CodeDreamIDE() {
                     {outputLines.map((line, i: number) => (
                       <pre
                         key={i}
-                        style={{
-                          margin: 0,
-                          fontSize: 11,
-                          fontFamily: '"Fira Code",ui-monospace,monospace',
-                          color: line.startsWith("[")
-                            ? OUT_OK
-                            : line.startsWith(">>>")
-                              ? "#93c5fd"
-                              : line.startsWith("$")
-                                ? "#fbbf24"
-                                : line.startsWith("⛔") ||
-                                    line.startsWith("Error")
-                                  ? OUT_ERR
-                                  : CODE_FG,
-                          whiteSpace: "pre-wrap",
-                          wordBreak: "break-word",
-                          lineHeight: 1.55,
-                        }}
+                        style={codeStyle(line)}
                       >
                         {line}
                       </pre>

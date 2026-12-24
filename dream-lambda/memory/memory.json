@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 124,
+ "rounds": 125,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -58,7 +58,11 @@
   "fold e4880b969b2cd18b": "too many kinds of input",
   "fold 47fe93d05bce52e0": "each one is kept apart by a key",
   "fold d28c014412dee0a3": "leans on a private type",
-  "fold 8dee3c9d14c434fc": "leans on a private type"
+  "fold 8dee3c9d14c434fc": "leans on a private type",
+  "fold 6fe367bddfc65289": "leans on a private type",
+  "fold 1bcc5dcbc5f8ef58": "leans on a private type",
+  "fold 7816973586335832": "leans on a private type",
+  "fold 23fc4c7b2199ccbd": "did not compile: utils/shared.ts: Argument of type 'string | number' is not assignable to parameter of type 'never'.   Type 'string' is not assignable to type 'never'."
  },
  "jobs": {
   "write": {
@@ -74,28 +78,28 @@
    "kept": 4
   },
   "share function": {
-   "tried": 18,
-   "kept": 18
+   "tried": 19,
+   "kept": 19
   },
   "fold jsx": {
-   "tried": 21,
-   "kept": 21
+   "tried": 24,
+   "kept": 24
   },
   "fold sum": {
-   "tried": 19,
+   "tried": 20,
    "kept": 17
   },
   "fold style": {
-   "tried": 24,
-   "kept": 24
+   "tried": 31,
+   "kept": 31
   },
   "share hook": {
    "tried": 1,
    "kept": 1
   },
   "fold handler": {
-   "tried": 6,
-   "kept": 5
+   "tried": 7,
+   "kept": 6
   },
   "share value": {
    "tried": 3,
@@ -227,6 +231,16 @@
    ],
    "asked": 55,
    "size": 720730
+  },
+  {
+   "round": 125,
+   "first": 0.477,
+   "ten": 0.9069,
+   "bits": 2.9503,
+   "kept": 12,
+   "grew": [],
+   "asked": 55,
+   "size": 720433
   }
  ],
  "made": [
@@ -1362,6 +1376,128 @@
     "app/daydream/lab/page.tsx",
     "daydreams/lab/page.tsx"
    ]
+  },
+  {
+   "round": 125,
+   "how": "fold 6c37389f898a68a2",
+   "what": "Wrote `codeStyle` in `components/daydream/dream.CodeDreamIDE.tsx`. The same code was written out in 2 places in one file; they all use it now.",
+   "files": [
+    "components/daydream/dream.CodeDreamIDE.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold 31dbd3467ef90d8b",
+   "what": "Wrote `smallCodeStyle` in `components/daydream/dream.LabDreamIDE.tsx`. The same code was written out in 2 places in one file; they all use it now.",
+   "files": [
+    "components/daydream/dream.LabDreamIDE.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold 23eb3ce4a4a8ae4a",
+   "what": "Wrote `textStyle` in `engins/engin.GameEngin.tsx`. The same code was written out in 5 places in one file; they all use it now.",
+   "files": [
+    "engins/engin.GameEngin.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold 672a75c6bc324018",
+   "what": "Wrote `PageRow` in `components/ui/dream.PageRow.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.PageRow.tsx",
+    "app/join/page.tsx",
+    "app/login/page.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold 4eae5966387756fe",
+   "what": "Wrote `ToggleBox` in `components/ui/dream.ToggleBox.tsx`. The same code was written out in 3 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.ToggleBox.tsx",
+    "app/feed-settings/dream.FeedSettingsClient.tsx",
+    "app/settings/privacy/dream.PrivacyClient.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold 4a268064bb43ab2d",
+   "what": "Wrote `ChannelBox` in `components/ui/dream.ChannelBox.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.ChannelBox.tsx",
+    "components/dreamr/dream.panel.DreamRChannelPanel.tsx",
+    "dreamr/components/dreamrfeed.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "share lerp ae20f3da48582487",
+   "what": "`lerp` was written out 3 times. Now it is written once, in `engins/contentengin/composite/rotoscope.ts`.",
+   "files": [
+    "engins/contentengin/composite/rotoscope.ts",
+    "components/landing/dream.scene.UniverseField.tsx",
+    "engins/renderengin/animation.ts"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold bc00ea2d0a44bc80",
+   "what": "Wrote `headingRowStyle` in `components/panels/shared.ts`. The same code was written out in 8 places in 8 files; they all use it now.",
+   "files": [
+    "components/panels/shared.ts",
+    "components/panels/dream.panel.AlgorithmPanel.tsx",
+    "components/panels/dream.panel.AppearancePanel.tsx",
+    "components/panels/dream.panel.ControlsPanel.tsx",
+    "components/panels/dream.panel.DataPanel.tsx",
+    "components/panels/dream.panel.HelpPanel.tsx",
+    "components/panels/dream.panel.PrivacyPanel.tsx",
+    "components/panels/dream.panel.SafetyPanel.tsx",
+    "components/panels/dream.panel.WidgetsPanel.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold 06962752d296ef63",
+   "what": "Wrote `spreadCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/daydream/code/page.tsx",
+    "daydreams/code/page.tsx",
+    "daydreams/lab/page.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold 538e583aa2390585",
+   "what": "Wrote `publishingButtonFor` in `components/ui/dream.publishingButtonFor.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.publishingButtonFor.tsx",
+    "app/edit-profiledream/page.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold b1d5b96f4f9569ae",
+   "what": "Wrote `dimSmallTextStyle` in `utils/shared.ts`. The same code was written out in 7 places in 5 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/daydream/code/page.tsx",
+    "app/daydream/lab/page.tsx",
+    "daydreams/code/page.tsx",
+    "daydreams/create/page.tsx",
+    "daydreams/lab/page.tsx"
+   ]
+  },
+  {
+   "round": 125,
+   "how": "fold a92a0e1d0d010992",
+   "what": "Wrote `enginCardStyle` in `engins/engin.LabEngin.tsx`. The same code was written out in 3 places in one file; they all use it now.",
+   "files": [
+    "engins/engin.LabEngin.tsx"
+   ]
   }
  ],
  "grown": [
@@ -1449,10 +1585,11 @@
  "neurons_refused": {
   "file > file leaned on by file > file leans on file > file leans on file > file holds part": 1,
   "who > word names part > part is in file > file uses part": 1,
-  "file > file leans on file > file leaned on by file > file holds part": 1
+  "file > file leans on file > file leaned on by file > file holds part": 1,
+  "file > file is in folder > folder holds file > file leans on file > file holds part": 1
  },
  "known": {
-  "print": "b7d5d287e70429a8",
+  "print": "a4644289cdf4a00c",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -1471,16 +1608,16 @@
   ]
  },
  "built": {
-  "print": "b7d5d287e70429a8",
+  "print": "a4644289cdf4a00c",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 560,
+ "tick": 600,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 560
+ "tick16": 600
 }
