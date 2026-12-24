@@ -1,3 +1,4 @@
+import { magnitudeOf } from '@/utils/shared';
 
 
 
@@ -26,11 +27,7 @@ export function projectCubicToSphere(
   lambda = Math.max(0, Math.min(1, lambda));
 
   
-  const magnitude = Math.sqrt(
-    cubePos.x * cubePos.x +
-    cubePos.y * cubePos.y +
-    cubePos.z * cubePos.z
-  );
+  const magnitude = magnitudeOf(cubePos);
 
   
   if (magnitude < VECTOR_ZERO_THRESHOLD) {
@@ -62,7 +59,7 @@ export function computeLambda(depth: number, maxDepth: number = 5): number {
 
 
 export function cartesianToSpherical(v: Vector3): SphericalCoords {
-  const r = Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+  const r = magnitudeOf(v);
 
   if (r < VECTOR_ZERO_THRESHOLD) {
     return { theta: 0, phi: 0 };
@@ -158,7 +155,7 @@ export function computeWidgetCurvature(
 
 
 export function normalizeVector(v: Vector3): Vector3 {
-  const length = Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+  const length = magnitudeOf(v);
 
   if (length < VECTOR_ZERO_THRESHOLD) {
     return { x: 0, y: 0, z: 0 };
@@ -173,7 +170,7 @@ export function normalizeVector(v: Vector3): Vector3 {
 
 
 export function vectorMagnitude(v: Vector3): number {
-  return Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+  return magnitudeOf(v);
 }
 
 

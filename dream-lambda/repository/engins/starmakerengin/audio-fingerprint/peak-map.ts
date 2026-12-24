@@ -1,3 +1,4 @@
+import { lengthOf } from '@/utils/shared';
 
 
 const DEFAULT_FFT_SIZE       = 2048;
@@ -53,7 +54,7 @@ function computeMagnitudes(
       re += samples[n] * Math.cos(angle * n);
       im -= samples[n] * Math.sin(angle * n);
     }
-    mags[k] = Math.sqrt(re * re + im * im) / N;
+    mags[k] = lengthOf(re, im) / N;
   }
   return mags;
 }

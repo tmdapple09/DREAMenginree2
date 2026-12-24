@@ -1,5 +1,5 @@
 import OpenDaydreamSideBButton from '@/components/daydream/dream.OpenDaydreamSideBButton';
-import DaydreamShell, { type DaydreamWidget } from '@/components/daydream/dream.shell.DaydreamShell';
+import DaydreamShell from '@/components/daydream/dream.shell.DaydreamShell';
 import AuthenticatedPageHeader from '@/components/ui/dream.AuthenticatedPageHeader';
 import ContentEngin from '@/engins/engin.ContentEngin';
 import { createServerClient } from '@/supabase/server/serverClient';
@@ -9,17 +9,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { boldCardStyle } from '@/utils/shared';
+import { WIDGETS } from '@/utils/shared';
 
-const WIDGETS: DaydreamWidget[] = [
-  { id: 'note',      emoji: '📝', label: 'Quick Note',   desc: 'Capture a thought instantly',  color: '#f59e0b', href: '/engines/create/editor' },
-  { id: 'task',      emoji: '✅', label: 'New Task',     desc: 'Add to your to-do list',       color: '#10b981', href: '/engines/create/editor' },
-  { id: 'idea',      emoji: '💡', label: 'New Idea',     desc: 'Drop an idea before it fades', color: '#f59e0b', href: '/engines/create/editor' },
-  { id: 'project',   emoji: '📁', label: 'New Project',  desc: 'Start a project board',        color: '#0ea5e9', href: '/engines/create' },
-  { id: 'post',      emoji: '📢', label: 'Share Post',   desc: 'Post an update to your feed',  color: '#ec4899', href: '/daydream/create' },
-  { id: 'calendar',  emoji: '📅', label: 'Calendar',     desc: 'View your schedule',           color: '#6366f1', href: '/engines/create/calendar' },
-  { id: 'media',     emoji: '🖼️', label: 'Media',        desc: 'Attach photos or videos',      color: '#8b5cf6', href: '/daydream/media-vault' },
-  { id: 'connectors',emoji: '🔌', label: 'Connectors',   desc: 'Link your tools',              color: '#c8981a', href: '/connectors' },
-];
 
 export const metadata = { title: 'Create – Dreamengin', description: 'Ideas, tasks, calendar, projects, and media.' };
 

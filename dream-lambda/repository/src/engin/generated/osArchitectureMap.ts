@@ -23,7 +23,7 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 312,
+  "surface": 314,
   "route-surface": 277,
   "dreamsurface": 15,
   "engin": 279,
@@ -391,7 +391,7 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 312,
+    "surface": 314,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -3825,9 +3825,21 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.PickOverlay",
+      "slot": "surface",
+      "path": "components/ui/dream.PickOverlay.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.PlatformBadge",
       "slot": "surface",
       "path": "components/ui/dream.PlatformBadge.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.RaisedKnob",
+      "slot": "surface",
+      "path": "components/ui/dream.RaisedKnob.tsx",
       "engine": "Universal"
     },
     {
@@ -6593,7 +6605,7 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 312 |
+| surface | 314 |
 | route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 279 |

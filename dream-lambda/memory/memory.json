@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 119,
+ "rounds": 120,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -23,7 +23,11 @@
   "fold 6deca428e7f816b8": "leans on a private type",
   "fold 0b7d482ead27ec9b": "leans on a private type",
   "fold 2b46597059811991": "leans on a private type",
-  "fold c36252f3db99d3e4": "leans on a private type"
+  "fold c36252f3db99d3e4": "leans on a private type",
+  "fold cebae163d3ba0d56": "leans on a private type",
+  "share WIDGETS a21ce94bf09cc312": "leans on something private",
+  "fold 87da523b852cafaa": "leans on a private type",
+  "fold 5943a0c3054a05d3": "too many kinds of input"
  },
  "jobs": {
   "write": {
@@ -31,24 +35,24 @@
    "kept": 1
   },
   "open": {
-   "tried": 22,
-   "kept": 21
+   "tried": 23,
+   "kept": 22
   },
   "share component": {
    "tried": 3,
    "kept": 3
   },
   "share function": {
-   "tried": 10,
-   "kept": 10
+   "tried": 12,
+   "kept": 12
   },
   "fold jsx": {
-   "tried": 5,
-   "kept": 5
+   "tried": 7,
+   "kept": 7
   },
   "fold sum": {
-   "tried": 8,
-   "kept": 7
+   "tried": 11,
+   "kept": 10
   },
   "fold style": {
    "tried": 11,
@@ -59,8 +63,12 @@
    "kept": 1
   },
   "fold handler": {
-   "tried": 1,
-   "kept": 1
+   "tried": 2,
+   "kept": 2
+  },
+  "share value": {
+   "tried": 3,
+   "kept": 3
   }
  },
  "history": [
@@ -125,6 +133,16 @@
    ],
    "asked": 57,
    "size": 723112
+  },
+  {
+   "round": 120,
+   "first": 0.4772,
+   "ten": 0.9024,
+   "bits": 3.0305,
+   "kept": 12,
+   "grew": [],
+   "asked": 56,
+   "size": 722486
   }
  ],
  "made": [
@@ -648,6 +666,140 @@
     "app/settings/data/dream.DataClient.tsx",
     "app/settings/privacy/dream.PrivacyClient.tsx"
    ]
+  },
+  {
+   "round": 120,
+   "how": "open /notifications at /settings/notifications",
+   "what": "`/notifications` led nowhere. 1 file that sent people there now sends them to `/settings/notifications`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "share WIDGETS 0048033598eeb6aa",
+   "what": "`WIDGETS` was written out 2 times. Now it is written once, in `utils/shared.ts`.",
+   "files": [
+    "utils/shared.ts",
+    "app/daydream/create/page.tsx",
+    "daydreams/create/page.tsx"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "fold 934ac8ff69f96da6",
+   "what": "Wrote `targetHandler` in `utils/shared.ts`. The same code was written out in 11 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "components/daydream/dream.shell.DaydreamShell.tsx",
+    "components/daydream/dreamsurface.daydream.BrandDaydream.tsx",
+    "engins/engin.BrandingEngin.tsx"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "fold 122a46c5db6e6c59",
+   "what": "Wrote `lengthOf` in `utils/shared.ts`. The same code was written out in 17 places in 13 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/dreamdmbar/_components/dreamr/algorithms/botDetector.ts",
+    "components/draggable/dream.DraggableModule.tsx",
+    "components/dream.LandingHero.tsx",
+    "components/landing/dream.scene.UniverseField.tsx",
+    "dreamr/bot-detection/swipe-physics.ts",
+    "dreamr/botDetection.ts",
+    "engine/gestures/touchGestures.ts",
+    "engine/navigation/quaternion.ts",
+    "engine/rendering/god-tier/useGodTier.ts",
+    "engine/rendering/warp/warpEngine.ts",
+    "engins/contentengin/composite/matchmover.ts",
+    "engins/starmakerengin/audio-fingerprint/peak-map.ts",
+    "engins/starmakerengin/audioFingerprint.ts"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "fold 4404c95d7412e8dc",
+   "what": "Wrote `RaisedKnob` in `components/ui/dream.RaisedKnob.tsx`. The same code was written out in 4 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.RaisedKnob.tsx",
+    "app/settings/controls/dream.PositionIndicatorToggle.tsx",
+    "components/feed/dream.AlgorithmEngine.tsx"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "share sub fe14091d6d64bd2d",
+   "what": "`sub` was written out 3 times. Now it is written once, in `engins/isosurfaceDualContouring.ts`.",
+   "files": [
+    "engins/isosurfaceDualContouring.ts",
+    "engins/contentengin/scan/gameReadyMeshBuilder.ts",
+    "engins/contentengin/scan/intrinsicAssetScanner.ts"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "fold 2ace23d8c1d06eb7",
+   "what": "Wrote `magnitudeOf` in `utils/shared.ts`. The same code was written out in 5 places in 2 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "engine/navigation/manifold.ts",
+    "engins/isosurfaceDualContouring.ts"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "share LANG_ALIASES 0e7d8e3f4b0ed5ea",
+   "what": "`LANG_ALIASES` was written out 2 times. Now it is written once, in `engins/codeengin-ui/core/parser.ts`.",
+   "files": [
+    "engins/codeengin-ui/core/parser.ts",
+    "engins/CodeEngin/core/parser.ts"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "share NAV_ITEMS 48f5917329bec7d9",
+   "what": "`NAV_ITEMS` was written out 3 times. Now it is written once, in `utils/shared.ts`.",
+   "files": [
+    "utils/shared.ts",
+    "app/engines/games/builder/page.tsx",
+    "app/engines/games/library/page.tsx",
+    "app/engines/games/scores/page.tsx"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "fold c7282e19e201ec0e",
+   "what": "Wrote `errorMessageOf` in `utils/errorMessageOf.ts`. The same code was written out in 13 places in 5 files; they all use it now.",
+   "files": [
+    "utils/errorMessageOf.ts",
+    "components/dream.panel.IDariPanel.tsx",
+    "dr-eams/ai/tool-router.ts",
+    "engine/agents/idariLoop.ts",
+    "engine/dream-window/useDreamWindowActions.ts",
+    "engine/widgets/feed-resolver.ts"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "share relTime 3963c0005d709a6a",
+   "what": "`relTime` was written out 2 times. Now it is written once, in `utils/shared.ts`.",
+   "files": [
+    "utils/shared.ts",
+    "components/dreamr/dream.panel.DreamRCreatorPanel.tsx",
+    "dreamr/components/dreamrfeed.tsx"
+   ]
+  },
+  {
+   "round": 120,
+   "how": "fold cb542de1a2507ffb",
+   "what": "Wrote `PickOverlay` in `components/ui/dream.PickOverlay.tsx`. The same code was written out in 3 places in 3 files; they all use it now.",
+   "files": [
+    "components/ui/dream.PickOverlay.tsx",
+    "app/edit-profiledream/page.tsx",
+    "components/panels/dream.panel.ProfilePanel.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
   }
  ],
  "grown": [
@@ -703,10 +855,11 @@
  ],
  "neurons_refused": {
   "file > file leaned on by file > file leans on file > file leans on file > file holds part": 1,
-  "who > word names part > part is in file > file uses part": 1
+  "who > word names part > part is in file > file uses part": 1,
+  "file > file leans on file > file leaned on by file > file holds part": 1
  },
  "known": {
-  "print": "b41ac60b11934ff0",
+  "print": "81cedeed49eeed6f",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -725,16 +878,16 @@
   ]
  },
  "built": {
-  "print": "b41ac60b11934ff0",
+  "print": "81cedeed49eeed6f",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 360,
+ "tick": 400,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 360
+ "tick16": 400
 }

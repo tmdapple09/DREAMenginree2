@@ -3,6 +3,7 @@ import { computeIndexedGeometryDigest, digestObject } from '@/engins/gameReadyIn
 import type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
 import { sumOf } from '@/utils/shared';
 import { cross } from '@/engins/isosurfaceDualContouring';
+import { sub } from '@/engins/isosurfaceDualContouring';
 export type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
 
 export const CONTENTENGIN_SCAN_VERSION = '2026.07.20-intrinsic-similarity-v2';
@@ -165,7 +166,6 @@ const TESSERACT_FACES = (() => {
 
 const finiteVec = (value: Vec3): boolean => Number.isFinite(value.x) && Number.isFinite(value.y) && Number.isFinite(value.z);
 const add = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
-const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 const mul = (value: Vec3, scalar: number): Vec3 => ({ x: value.x * scalar, y: value.y * scalar, z: value.z * scalar });
 const dot = (a: Vec3, b: Vec3): number => a.x * b.x + a.y * b.y + a.z * b.z;
 const length = (value: Vec3): number => Math.hypot(value.x, value.y, value.z);

@@ -1,3 +1,4 @@
+import { lengthOf } from '@/utils/shared';
 
 
 export interface Vec2 {
@@ -73,7 +74,7 @@ const DEFAULT_CONFIG: Required<GestureConfig> = {
 function distance(a: Vec2, b: Vec2): number {
   const dx = a.x - b.x;
   const dy = a.y - b.y;
-  return Math.sqrt(dx * dx + dy * dy);
+  return lengthOf(dx, dy);
 }
 
 function midpoint(a: Vec2, b: Vec2): Vec2 {

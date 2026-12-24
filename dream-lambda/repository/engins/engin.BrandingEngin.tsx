@@ -20,6 +20,7 @@ import { ArrowLeft, BarChart2, BookOpen, DollarSign, Eye, FlaskConical, Layers, 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { newId } from '@/utils/shared';
+import { targetHandler } from '@/utils/shared';
 
 
 
@@ -441,8 +442,8 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
               <Link href="/settings/appearance" style={{ textDecoration: 'none' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.55)', border: `1px solid ${ACCENT}18`, cursor: 'pointer' }}
                   onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
-                  onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
-                  onPointerLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}>
+                  onPointerUp={targetHandler()}
+                  onPointerLeave={targetHandler()}>
                   <div style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Palette className="w-4 h-4" style={{ color: ACCENT }} />
                   </div>
@@ -456,8 +457,8 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
               <Link href={publicProfileHref} style={{ textDecoration: 'none' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.55)', border: `1px solid ${ACCENT}18`, cursor: 'pointer' }}
                   onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
-                  onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
-                  onPointerLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}>
+                  onPointerUp={targetHandler()}
+                  onPointerLeave={targetHandler()}>
                   <div style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span style={{ fontSize: 16 }}>🌐</span>
                   </div>
@@ -481,8 +482,8 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
             <Link href="/settings/algorithm" style={{ textDecoration: 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.55)', border: `1px solid ${ACCENT}18`, cursor: 'pointer' }}
                 onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
-                onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
-                onPointerLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}>
+                onPointerUp={targetHandler()}
+                onPointerLeave={targetHandler()}>
                 <div style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <BarChart2 className="w-4 h-4" style={{ color: ACCENT }} />
                 </div>
@@ -985,7 +986,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 <div key={c} title={copiedColor === c ? 'Copied!' : c}
                   style={{ flex: 1, height: 36, borderRadius: 8, background: c, cursor: 'pointer', border: copiedColor === c ? '2px solid #22c55e' : '2px solid rgba(255,255,255,0.4)', transition: 'transform 0.1s, border 0.2s', transform: copiedColor === c ? 'scale(0.9)' : 'scale(1)' }}
                   onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.88)'; }}
-                  onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
+                  onPointerUp={targetHandler()}
                   onClick={() => copyColor(c)}
                 />
               ))}

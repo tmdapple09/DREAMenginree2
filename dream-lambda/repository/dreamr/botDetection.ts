@@ -1,5 +1,6 @@
 import { slog, slogEntropy, slogVariance } from '@/engine/slog';
 import { sumOf } from '@/utils/shared';
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -142,7 +143,7 @@ export function analyzeSwipe(points: Point[]): SwipeAnalysis {
     if (dt <= 0) continue;
     const dx = points[i].x - points[i - 1].x;
     const dy = points[i].y - points[i - 1].y;
-    velocities.push(Math.sqrt(dx * dx + dy * dy) / dt);
+    velocities.push(lengthOf(dx, dy) / dt);
   }
   const slogVelVar = slogVariance(velocities);
 

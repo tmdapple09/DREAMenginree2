@@ -7,8 +7,8 @@ import {
 } from '@/engine/observability/immediateAction';
 import { inferRootCause, type RootCauseAnalysis } from '@/engine/observability/rootCauseAnalyzer';
 import { v4 as uuidv4 } from 'uuid';
-import { toErrorMessage } from '@/utils/index';
 import { sumOf } from '@/utils/shared';
+import { errorMessageOf } from '@/utils/errorMessageOf';
 
 
 
@@ -316,7 +316,7 @@ async function _runLoopIterationInternal(
       };
       return { iteration, fingerprint };
     } catch (err: unknown) {
-      const message = err instanceof Error ? toErrorMessage(err) : 'Unknown error';
+      const message = errorMessageOf(err);
       const snapshot = getSnapshot(windowMs);
       const fingerprint = _fingerprintSnapshot(snapshot);
       const correlation = correlate(snapshot);

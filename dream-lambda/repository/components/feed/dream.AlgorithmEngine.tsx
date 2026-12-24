@@ -3,6 +3,7 @@
 import { Check, ChevronRight, Edit3, Plus, Share2, Shield, ShieldCheck, Shuffle, Trash2, User, X, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useId, useState } from 'react';
+import { RaisedKnob } from '@/components/ui/dream.RaisedKnob';
 
 
 export type FeedPreset = {
@@ -204,7 +205,7 @@ function PresetCreator({ onSave, onCancel, editing }: { onSave: (p: FeedPreset) 
         </div>
         <button type="button" onClick={() => setIsPublic((v) => !v)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
           <div style={{ width: 44, height: 26, borderRadius: 13, background: isPublic ? 'var(--de-accent)' : 'rgba(160,195,240,0.3)', position: 'relative', transition: 'background 0.2s' }}>
-            <div style={{ position: 'absolute', top: 3, left: isPublic ? 21 : 3, width: 20, height: 20, borderRadius: '50%', background: '#fff', boxShadow: '0 1px 4px rgba(0,0,0,0.15)', transition: 'left 0.2s' }} />
+            <RaisedKnob mixOn={isPublic} />
           </div>
         </button>
       </div>
@@ -306,7 +307,7 @@ export default function AlgorithmEngine( ){
           <button type="button" onClick={toggleChildSafety} style={{ background: 'none', border: 'none', cursor: 'pointer', marginLeft: 'auto', padding: 0 }}
             aria-label={childSafety ? 'Disable child safety' : 'Enable child safety'}>
             <div style={{ width: 44, height: 26, borderRadius: 13, background: childSafety ? '#16a34a' : 'rgba(160,195,240,0.3)', position: 'relative', transition: 'background 0.2s' }}>
-              <div style={{ position: 'absolute', top: 3, left: childSafety ? 21 : 3, width: 20, height: 20, borderRadius: '50%', background: '#fff', boxShadow: '0 1px 4px rgba(0,0,0,0.15)', transition: 'left 0.2s' }} />
+              <RaisedKnob mixOn={childSafety} />
             </div>
           </button>
         </div>
@@ -441,7 +442,7 @@ export default function AlgorithmEngine( ){
             <span className="de-widget-title">Mix Mode</span>
             <button type="button" onClick={() => setMixOn((v) => !v)} style={{ background: 'none', border: 'none', cursor: 'pointer', marginLeft: 'auto', padding: 0 }}>
               <div style={{ width: 44, height: 26, borderRadius: 13, background: mixOn ? 'var(--de-gold)' : 'rgba(160,195,240,0.3)', position: 'relative', transition: 'background 0.2s' }}>
-                <div style={{ position: 'absolute', top: 3, left: mixOn ? 21 : 3, width: 20, height: 20, borderRadius: '50%', background: '#fff', boxShadow: '0 1px 4px rgba(0,0,0,0.15)', transition: 'left 0.2s' }} />
+                <RaisedKnob mixOn={mixOn} />
               </div>
             </button>
           </div>

@@ -22,6 +22,7 @@ import {
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { boldCardStyle } from '@/utils/shared';
+import { targetHandler } from '@/utils/shared';
 
 
 
@@ -454,8 +455,8 @@ export default function BrandDaydream( ){
             {['#ec4899', '#8b5cf6', '#1e1b4b', '#f9a8d4', '#fbbf24', 'rgba(30,27,75,0.5)'].map((bg, i: number) => (
               <div key={i} style={{ height: 54, borderRadius: 11, background: bg, border: '2px solid rgba(255,255,255,0.25)', transition: 'transform 0.12s' }}
                 onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.95)'; }}
-                onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
-                onPointerLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
+                onPointerUp={targetHandler()}
+                onPointerLeave={targetHandler()}
               />
             ))}
           </div>

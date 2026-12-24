@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { calibrateDevice, type CalibrationSample } from '@/dreamr/runtime/swipeCalibration';
 import LandingProductStatement from '@/components/landing/dream.LandingProductStatement';
+import { lengthOf } from '@/utils/shared';
 
 interface CalibrationState {
   samples: CalibrationSample[];
@@ -51,11 +52,11 @@ export default function LandingHero() {
       const dx = e.clientX - state.activePointer.lastX;
       const dy = e.clientY - state.activePointer.lastY;
 
-      state.activePointer.travelPx += Math.sqrt(dx * dx + dy * dy);
+      state.activePointer.travelPx += lengthOf(dx, dy);
 
       const devX = e.clientX - state.activePointer.startX;
       const devY = e.clientY - state.activePointer.startY;
-      const deviation = Math.sqrt(devX * devX + devY * devY);
+      const deviation = lengthOf(devX, devY);
 
       state.activePointer.maxDeviation = Math.max(
         state.activePointer.maxDeviation,

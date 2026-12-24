@@ -1,4 +1,5 @@
 import { VECTOR_ZERO_THRESHOLD } from './manifold';
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -34,7 +35,7 @@ export function fromAxisAngle(axis: { x: number; y: number; z: number }, angle: 
 
 export function fromGestureSwipe(dx: number, dy: number, sensitivity: number = 0.01): Quaternion {
   
-  const magnitude = Math.sqrt(dx * dx + dy * dy);
+  const magnitude = lengthOf(dx, dy);
 
   if (magnitude < 0.001) {
     return identityQuaternion();

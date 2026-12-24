@@ -1,3 +1,4 @@
+import { magnitudeOf } from '@/utils/shared';
 export interface Vec3 { x: number; y: number; z: number }
 export interface Mesh { vertices: Vec3[]; indices: number[] }
 export interface MeshDiagnostics { vertices: number; triangles: number; degenerateTriangles: number; boundaryEdges: number; nonManifoldEdges: number }
@@ -20,7 +21,7 @@ export const DEFAULT_MOBILE_DUAL_CONTOURING_SETTINGS: DualContouringSettings = {
 };
 
 const add = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
-const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
+export const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 const mul = (a: Vec3, s: number): Vec3 => ({ x: a.x * s, y: a.y * s, z: a.z * s });
 const dot = (a: Vec3, b: Vec3): number => a.x * b.x + a.y * b.y + a.z * b.z;
 export const cross = (a: Vec3, b: Vec3): Vec3 => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
@@ -99,7 +100,7 @@ export function runDualContouring(sdf: SDF, settings: Partial<DualContouringSett
 
 export function validateMesh(mesh: Mesh, areaEpsilon = 1e-18): MeshDiagnostics { const edgeUse = new Map<string, number>(); let degenerateTriangles = 0; for (let i = 0; i + 2 < mesh.indices.length; i += 3) { const [a,b,c] = [mesh.indices[i], mesh.indices[i+1], mesh.indices[i+2]]; if (![a,b,c].every((idx)=>Number.isFinite(idx)&&Number.isInteger(idx)&&idx>=0&&idx<mesh.vertices.length)) throw new Error('Mesh contains an invalid triangle index.'); if (a === b || b === c || c === a || !finite(mesh.vertices[a]) || !finite(mesh.vertices[b]) || !finite(mesh.vertices[c]) || areaSq(mesh.vertices[a], mesh.vertices[b], mesh.vertices[c]) <= areaEpsilon) { degenerateTriangles++; continue; } for (const [u,v] of [[a,b],[b,c],[c,a]]) { const e = u < v ? `${u}:${v}` : `${v}:${u}`; edgeUse.set(e, (edgeUse.get(e) ?? 0) + 1); } } let boundaryEdges = 0; let nonManifoldEdges = 0; for (const use of edgeUse.values()) { if (use === 1) boundaryEdges++; else if (use > 2) nonManifoldEdges++; } return { vertices: mesh.vertices.length, triangles: Math.floor(mesh.indices.length / 3), degenerateTriangles, boundaryEdges, nonManifoldEdges }; }
 
-export function createSphereSDF(radius = 0.72): SDF { return (p) => Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z) - radius; }
+export function createSphereSDF(radius = 0.72): SDF { return (p) => magnitudeOf(p) - radius; }
 export function createTerrainCaveSDF(seed = 1): SDF { return (p) => { const n = Math.sin((p.x + seed) * 5.1) * Math.cos((p.z - seed) * 4.7) * 0.12; const ground = p.y + 0.18 * Math.sin(p.x * 2.3 + seed) + n; const cave = 0.34 - Math.sqrt((p.x * 0.85) ** 2 + (p.y + 0.08) ** 2 + (p.z * 0.85) ** 2); return Math.max(ground, -cave); }; }
 export function meshToSnapshot(mesh: Mesh, diagnostics = validateMesh(mesh)): { vertices: number; triangles: number; diagnostics: MeshDiagnostics; positions: number[]; indices: number[] } { return { vertices: mesh.vertices.length, triangles: Math.floor(mesh.indices.length / 3), diagnostics, positions: mesh.vertices.flatMap((v) => [v.x, v.y, v.z]), indices: mesh.indices }; }
 

@@ -1,5 +1,6 @@
 import { slog, TORRIDITY_LEDGER_CONFIG } from '@/dreamr/runtime/torridityLedger';
 import { sumOf } from '@/utils/shared';
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -40,7 +41,7 @@ function perpendicularDeviations(points: TouchPoint[]): number[] {
   const pn = points[points.length - 1];
   const dx = pn.x - p0.x;
   const dy = pn.y - p0.y;
-  const lineLen = Math.sqrt(dx * dx + dy * dy);
+  const lineLen = lengthOf(dx, dy);
   if (lineLen < 1e-9) return points.slice(1, -1).map(() => 0);
 
   return points.slice(1, -1).map((p) => {
@@ -127,7 +128,7 @@ function velocityFeatures(points: TouchPoint[]): { variance: number; jerk: numbe
     const dt = Math.max(points[i].t - points[i - 1].t, 1);
     const dx = points[i].x - points[i - 1].x;
     const dy = points[i].y - points[i - 1].y;
-    velocities.push(Math.sqrt(dx * dx + dy * dy) / dt);
+    velocities.push(lengthOf(dx, dy) / dt);
   }
 
   const mean = sumOf(velocities) / velocities.length;

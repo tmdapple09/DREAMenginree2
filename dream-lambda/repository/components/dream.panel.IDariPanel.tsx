@@ -11,7 +11,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { toErrorMessage } from '@/utils/index';
+import { errorMessageOf } from '@/utils/errorMessageOf';
 
 
 
@@ -137,7 +137,7 @@ export default function IDariPanel({ userId: _userId, isAdmin }: IDariPanelProps
       await runUpdate();
       addLog('Auto-update cycle completed', 'success');
     } catch (error: unknown) {
-      addLog('Auto-update failed', 'error', error instanceof Error ? toErrorMessage(error) : 'Unknown error');
+      addLog('Auto-update failed', 'error', errorMessageOf(error));
     }
   };
 
@@ -155,7 +155,7 @@ export default function IDariPanel({ userId: _userId, isAdmin }: IDariPanelProps
         responseText.slice(0, 300),
       );
     } catch (error: unknown) {
-      addLog('Diagnostic check failed', 'error', error instanceof Error ? toErrorMessage(error) : 'Unknown error');
+      addLog('Diagnostic check failed', 'error', errorMessageOf(error));
       throw error;
     }
   };
@@ -172,7 +172,7 @@ export default function IDariPanel({ userId: _userId, isAdmin }: IDariPanelProps
       addLog('IDARi responded', 'success', responseText.slice(0, 300));
       setPrompt('');
     } catch (error: unknown) {
-      addLog('Update failed', 'error', error instanceof Error ? toErrorMessage(error) : 'Unknown error');
+      addLog('Update failed', 'error', errorMessageOf(error));
     } finally {
       setIsProcessing(false);
     }

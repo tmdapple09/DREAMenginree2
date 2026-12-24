@@ -12,6 +12,7 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
+import { targetHandler } from '@/utils/shared';
 
 export type DaydreamWidget = {
   id: string;
@@ -414,12 +415,8 @@ function MarbleWidget({ w }: {w: DaydreamWidget}) {
         (e.currentTarget as HTMLElement).style.transform = 'scale(0.94)';
         (e.currentTarget as HTMLElement).style.transition = 'transform 0.12s cubic-bezier(0.34,1.56,0.64,1)';
       }}
-      onPointerUp={e => {
-        (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
-      }}
-      onPointerLeave={e => {
-        (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
-      }}
+      onPointerUp={targetHandler()}
+      onPointerLeave={targetHandler()}
     >
       
       <div style={{

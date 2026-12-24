@@ -49,7 +49,7 @@ export const BUTTON_GROUPS = {
     { label: "Create New",    href: "/daydream/create" },
     { label: "Templates",     href: "/templates" },
     { label: "Integrations",  href: "/integrations" },
-    { label: "Notifications", href: "/notifications" },
+    { label: "Notifications", href: "/settings/notifications" },
     { label: "Changelog",     href: "/updates" },
   ],
 

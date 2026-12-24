@@ -1,3 +1,4 @@
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -76,7 +77,7 @@ export const spiralKernel: WarpKernel = (p: WarpParticle, { width, height, dt })
   const cy = height / 2;
   const dx = cx - p.pos.x;
   const dy = cy - p.pos.y;
-  const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
+  const dist = lengthOf(dx, dy) + 0.001;
   const strength = 60;
   
   p.vel.x += (dx / dist) * strength * dt;
@@ -92,7 +93,7 @@ export const expansionKernel: WarpKernel = (p: WarpParticle, { width, height, dt
   const cy = height / 2;
   const dx = p.pos.x - cx;
   const dy = p.pos.y - cy;
-  const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
+  const dist = lengthOf(dx, dy) + 0.001;
   const strength = 30;
   p.vel.x += (dx / dist) * strength * dt;
   p.vel.y += (dy / dist) * strength * dt;

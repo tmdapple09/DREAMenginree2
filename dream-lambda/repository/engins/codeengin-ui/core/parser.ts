@@ -27,7 +27,7 @@ export interface ParseResult {
   structurallyValid: boolean;
 }
 
-const LANG_ALIASES: Record<string, string> = {
+export const LANG_ALIASES: Record<string, string> = {
   ts: 'typescript', tsx: 'typescript',
   js: 'javascript', jsx: 'javascript', mjs: 'javascript', cjs: 'javascript',
   py: 'python', python3: 'python',

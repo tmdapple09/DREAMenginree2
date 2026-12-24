@@ -1,4 +1,5 @@
 import { TORRIDITY_DP, TORRIDITY_N } from '@/dreamr/torridity';
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -80,7 +81,7 @@ export function buildPeakMap(audioBuffer: AudioBuffer, topK = DEFAULT_TOP_K): Pe
         re += (window[i] ?? 0) * Math.cos(twoPiBinOverN * i);
         im += (window[i] ?? 0) * Math.sin(twoPiBinOverN * i);
       }
-      const mag = Math.sqrt(re * re + im * im) / sliceSamples;
+      const mag = lengthOf(re, im) / sliceSamples;
       if (mag >= energyThreshold) {
         magnitudes.push({ bin, mag });
       }

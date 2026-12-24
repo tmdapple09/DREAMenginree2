@@ -40,6 +40,7 @@ import {
 } from 'react';
 import type { RefObject } from 'react';
 import type { TouchEventHandler } from 'react';
+import { relTime } from '@/utils/shared';
 
 
 
@@ -88,13 +89,6 @@ interface DreamRFeedProps {
   initialPosts: FeedPost[];
 }
 
-function relTime(iso: string): string {
-  const s = (Date.now() - new Date(iso).getTime()) / 1000;
-  if (s < 60)    return `${Math.floor(s)}s`;
-  if (s < 3600)  return `${Math.floor(s/60)}m`;
-  if (s < 86400) return `${Math.floor(s/3600)}h`;
-  return `${Math.floor(s/86400)}d`;
-}
 
 function fmtViews(n: number): string {
   if (n >= 1_000_000) return `${(n/1_000_000).toFixed(1)}M`;

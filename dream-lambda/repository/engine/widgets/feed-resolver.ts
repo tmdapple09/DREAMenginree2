@@ -8,6 +8,7 @@ import {
     type HostResolved,
 } from '@/types/widget-system-v2';
 import { toErrorMessage } from '@/utils/index';
+import { errorMessageOf } from '@/utils/errorMessageOf';
 
 interface AppPostFeedRow {
   id: string;
@@ -119,7 +120,7 @@ export async function resolveFeedHost(
     return {
       kind: HostKind.HOST_FEED_VIEW,
       status: HostResolvedStatus.ERROR,
-      error_message: error instanceof Error ? toErrorMessage(error) : 'Unknown error',
+      error_message: errorMessageOf(error),
     };
   }
 }
@@ -257,7 +258,7 @@ export async function resolvePublicAppPosts(limit: number = 20): Promise<HostRes
     return {
       kind: HostKind.HOST_FEED_VIEW,
       status: HostResolvedStatus.ERROR,
-      error_message: err instanceof Error ? toErrorMessage(err) : 'Unknown error',
+      error_message: errorMessageOf(err),
     };
   }
 }

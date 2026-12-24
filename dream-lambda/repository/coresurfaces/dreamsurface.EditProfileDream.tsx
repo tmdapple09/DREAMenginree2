@@ -8,6 +8,7 @@ import { ArrowLeft, Eye, Loader2, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { PickOverlay } from '@/components/ui/dream.PickOverlay';
 
 type Profile = {
   display_name: string;
@@ -451,13 +452,7 @@ export default function EditProfileDreamPage( ){
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={profile.avatar_url} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 : (profile.display_name || 'D')[0]?.toUpperCase()}
-              <div style={{
-                position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.28)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                borderRadius: '50%',
-              }}>
-                <span style={{ fontSize: 10, fontWeight: 700, color: '#fff', letterSpacing: '0.05em' }}>EDIT</span>
-              </div>
+              <PickOverlay />
             </button>
             <input ref={avatarInputRef} type="file" accept="image/*" style={{ display: 'none' }} />
             <div>

@@ -16,6 +16,7 @@ import {
     type UXSignals,
 } from './godTierEngine';
 import { sumOf } from '@/utils/shared';
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -203,7 +204,7 @@ export function useGodTier(opts: UseGodTierOptions = {}): UseGodTierReturn {
       if (dt > 0 && lastTs > 0) {
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
-        runtimeRef.current.pointerVelocity = Math.sqrt(dx * dx + dy * dy) / dt;
+        runtimeRef.current.pointerVelocity = lengthOf(dx, dy) / dt;
       }
       lastX  = e.clientX;
       lastY  = e.clientY;

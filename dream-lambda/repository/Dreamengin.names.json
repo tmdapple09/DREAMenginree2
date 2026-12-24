@@ -5379,5 +5379,16 @@
   "D5378": "dimTextStyle",
   "D5379": "boldCardStyle",
   "D5380": "dimButtonStyle",
-  "D5381": "dollarSignStyle"
+  "D5381": "dollarSignStyle",
+  "D5382": "sub",
+  "D5383": "WIDGETS",
+  "D5384": "relTime",
+  "D5385": "lengthOf",
+  "D5386": "NAV_ITEMS",
+  "D5387": "RaisedKnob",
+  "D5388": "PickOverlay",
+  "D5389": "magnitudeOf",
+  "D5390": "LANG_ALIASES",
+  "D5391": "targetHandler",
+  "D5392": "errorMessageOf"
 }

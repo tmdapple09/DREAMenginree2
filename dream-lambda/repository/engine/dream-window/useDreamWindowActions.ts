@@ -7,7 +7,7 @@ import type {
 } from '@/types/dream-window';
 import { useCallback, useEffect, useState } from 'react';
 import { DREAM_WINDOW_STATES } from './DreamWindowLifecycle';
-import { toErrorMessage } from '@/utils/index';
+import { errorMessageOf } from '@/utils/errorMessageOf';
 
 
 
@@ -59,7 +59,7 @@ async function fetchDreamWindow<T>(
     return {
       ok: false,
       data: null,
-      error: err instanceof Error ? toErrorMessage(err) : 'Unknown error',
+      error: errorMessageOf(err),
     };
   }
 }
@@ -105,7 +105,7 @@ export function useDreamWindowActions(): UseDreamWindowActionsReturn {
       const json = await res.json() as { dreamWindows: DreamWindowRecord[] };
       setDreamWindows(json.dreamWindows ?? []);
     } catch (err: unknown) {
-      setError(err instanceof Error ? toErrorMessage(err) : 'Unknown error');
+      setError(errorMessageOf(err));
     } finally {
       setIsLoading(false);
     }
@@ -129,7 +129,7 @@ export function useDreamWindowActions(): UseDreamWindowActionsReturn {
       setDreamWindows((prev) => [created, ...prev]);
       return created;
     } catch (err: unknown) {
-      setError(err instanceof Error ? toErrorMessage(err) : 'Unknown error');
+      setError(errorMessageOf(err));
       return null;
     } finally {
       setIsLoading(false);
@@ -149,7 +149,7 @@ export function useDreamWindowActions(): UseDreamWindowActionsReturn {
       setDreamWindows((prev) => prev.filter((w) => w.id !== id));
       return true;
     } catch (err: unknown) {
-      setError(err instanceof Error ? toErrorMessage(err) : 'Unknown error');
+      setError(errorMessageOf(err));
       return false;
     } finally {
       setIsLoading(false);
@@ -179,7 +179,7 @@ export function useDreamWindowActions(): UseDreamWindowActionsReturn {
       );
       return updated;
     } catch (err: unknown) {
-      setError(err instanceof Error ? toErrorMessage(err) : 'Unknown error');
+      setError(errorMessageOf(err));
       return null;
     } finally {
       setIsLoading(false);
@@ -201,7 +201,7 @@ export function useDreamWindowActions(): UseDreamWindowActionsReturn {
       setDreamWindows((prev) => prev.map((window) => (window.id === id ? updated : window)));
       return updated;
     } catch (err: unknown) {
-      setError(err instanceof Error ? toErrorMessage(err) : 'Unknown error');
+      setError(errorMessageOf(err));
       return null;
     } finally {
       setIsLoading(false);

@@ -30,24 +30,24 @@ It shows every file, folder, symbol, and connection, including disconnected/floa
 <!-- VISUAL-SCHEMATIC:AUTO-GENERATED:START -->
 ### Auto-Generated Repository Overview
 
-- **Total files:** 2320
-- **Total function/class nodes:** 4936
-- **Total edges:** 8940
+- **Total files:** 2323
+- **Total function/class nodes:** 4941
+- **Total edges:** 8998
 - **Orphan nodes:** 4174
 
 #### Top-Level Folder Connectivity (overview)
 ```mermaid
 graph LR
   app["app"] -->|707| supabase["supabase"]
-  src["src"] -->|330| components["components"]
+  src["src"] -->|332| components["components"]
   engine["engine"] -->|314| components["components"]
-  app["app"] -->|308| components["components"]
+  app["app"] -->|311| components["components"]
   src["src"] -->|279| engins["engins"]
   src["src"] -->|272| app["app"]
   engine["engine"] -->|268| app["app"]
   app["app"] -->|255| engine["engine"]
   engine["engine"] -->|240| engins["engins"]
-  app["app"] -->|157| utils["utils"]
+  app["app"] -->|165| utils["utils"]
   tests["tests"] -->|131| engine["engine"]
   tests["tests"] -->|130| engins["engins"]
   components["components"] -->|128| engine["engine"]
@@ -58,12 +58,12 @@ graph LR
   engine["engine"] -->|43| types["types"]
   app["app"] -->|42| types["types"]
   app["app"] -->|40| dreamr["dreamr"]
+  components["components"] -->|38| utils["utils"]
   engins["engins"] -->|38| components["components"]
-  components["components"] -->|33| utils["utils"]
+  engine["engine"] -->|32| utils["utils"]
   components["components"] -->|27| dreamdmbar["dreamdmbar"]
-  engine["engine"] -->|27| utils["utils"]
   tests["tests"] -->|27| components["components"]
-  engins["engins"] -->|22| utils["utils"]
+  engins["engins"] -->|26| utils["utils"]
   components["components"] -->|21| supabase["supabase"]
   daydreams["daydreams"] -->|19| components["components"]
   tests["tests"] -->|19| dreamr["dreamr"]
@@ -97,7 +97,7 @@ graph LR
 | `engins/gameengin/power-systems.ts` | ts | 1 | 15 | `engine/generated/engins.ts`, `engins/gameengin/core.ts`, `engins/gameengin/index.ts` | `engins/renderengin/webgpu.ts` |
 | `engins/forgeengin/forge/forgeIntelligence.ts` | ts | 1 | 12 | `components/daydream/dreamsurface.daydream.BrandDaydream.tsx`, `components/dreams/dreamsurface.dreamspace.tsx`, `engine/generated/engins.ts` | `engins/forgeengin/forge/forgeRegistry.ts` |
 | `engins/forgeengin/forge/useForgeActivity.ts` | ts | 1 | 12 | `components/daydream/dream.shell.DaydreamShell.tsx`, `components/daydream/dreamsurface.daydream.BrandDaydream.tsx`, `components/dream.universal_asset_registry.tsx` | `engins/forgeengin/forge/forgeRegistry.ts` |
-| `engins/isosurfaceDualContouring.ts` | ts | 0 | 12 | `engins/contentengin/AssetViewport.tsx`, `engins/contentengin/builders/meshBuilder.ts`, `engins/contentengin/pipeline/exportGlb.ts` | — |
+| `engins/isosurfaceDualContouring.ts` | ts | 1 | 12 | `engins/contentengin/AssetViewport.tsx`, `engins/contentengin/builders/meshBuilder.ts`, `engins/contentengin/pipeline/exportGlb.ts` | `utils/shared.ts` |
 | `engins/contentengin/scan/intrinsicAssetScanner.ts` | ts | 4 | 11 | `components/contentengin/GameReadyScanPanel.tsx`, `engins/contentengin/assetTypes.ts`, `engins/contentengin/pipeline/build.ts` | `engins/isosurfaceDualContouring.ts`, `engins/gameReadyIntegrity.ts`, `types/gameReadyAsset.ts` |
 | `engins/gameengin/cartridges/loaders.ts` | ts | 16 | 11 | `app/daydream/game/dream.shell.ImmersiveGameShell.tsx`, `components/gameengin/dream.cartridge.CartridgeLauncher.tsx`, `engine/generated/engins.ts` | `engins/gameengin/cartridge.ts`, `engins/gameengin/cartridges/manifest.ts`, `engins/gameengin/cartridges/reactCartridge.ts` |
 | `engins/renderengin/webgpu.ts` | ts | 1 | 11 | `components/webgpu/renderer.ts`, `engine/rendering/webgpu.ts`, `engins/contentengin/AssetViewport.tsx` | `engins/renderengin/core.ts` |
@@ -137,7 +137,7 @@ graph LR
 | `engins/gameengin/games/quality-plan.ts` | ts | 0 | 6 | `app/daydream/games/page.tsx`, `daydreams/games/page.tsx`, `engine/generated/engins.ts` | — |
 | `engins/renderengin/serviceRuntime.ts` | ts | 3 | 6 | `engins/renderengin/RenderEnginInlineSurface.tsx`, `engins/renderengin/RenderEnginViewport.tsx`, `engins/renderengin/RenderStage.tsx` | `engine/engin-runtime/EnginBaseState.ts`, `engine/runtime/EnginDispatcher.ts`, `engins/renderengin/core.ts` |
 | `engins/rulesets/useEnginWorkflow.ts` | ts | 3 | 6 | `engine/generated/engins.ts`, `engins/engin.BrandingEngin.tsx`, `engins/engin.CodeEngin.tsx` | `engine/journey/journeyDots.ts`, `engine/runtime/dualRuntimeBridge.ts`, `engins/rulesets/workflowEngine.ts` |
-| `engins/starmakerengin/audioFingerprint.ts` | ts | 1 | 6 | `components/dream.AudioVisualizer3D.tsx`, `engine/generated/engins.ts`, `engine/ledger/ledger.ts` | `dreamr/torridity.ts` |
+| `engins/starmakerengin/audioFingerprint.ts` | ts | 2 | 6 | `components/dream.AudioVisualizer3D.tsx`, `engine/generated/engins.ts`, `engine/ledger/ledger.ts` | `dreamr/torridity.ts`, `utils/shared.ts` |
 | `engins/codeengin/ai/drEamsCodeAssist.ts` | ts | 0 | 5 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/code-dream-preview.test.ts` | — |
 | `engins/contentengin/assets/indexedDBStore.ts` | ts | 0 | 5 | `engine/generated/engins.ts`, `engins/contentengin/assets/assetOptimizer.ts`, `engins/contentengin/assets/localAssetLibrary.ts` | — |
 | `engins/contentengin/photo/imageAnalyzer.ts` | ts | 3 | 5 | `app/api/contentengin/upload/route.ts`, `engine/generated/engins.ts`, `engins/contentengin/cli.ts` | `engins/contentengin/assetTypes.ts`, `engins/contentengin/materials/paletteExtractor.ts`, `engins/contentengin/photo/pngDecoder.ts` |
@@ -224,7 +224,7 @@ graph LR
 | `engins/rulesets/music/starMakerEnginRuleSet.ts` | ts | 4 | 4 | `engine/generated/engins.ts`, `engins/rulesets/music/useStarMakerEnginRuntime.ts`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginBaseState.ts`, `engine/engin-runtime/EnginCapabilities.ts`, `engine/engin-runtime/EnginCapabilityTargets.ts` |
 | `engins/rulesets/workflowEngine.ts` | ts | 0 | 4 | `engine/generated/engins.ts`, `engins/rulesets/useEnginWorkflow.ts`, `src/engin/generated/engins.ts` | — |
 | `engins/starmakerengin/audio-fingerprint/fingerprint.ts` | ts | 1 | 4 | `engine/generated/engins.ts`, `engins/starmakerengin/audio-fingerprint/index.ts`, `engins/starmakerengin/audio-fingerprint/stem-extractor.ts` | `engins/starmakerengin/audio-fingerprint/peak-map.ts` |
-| `engins/starmakerengin/audio-fingerprint/peak-map.ts` | ts | 0 | 4 | `engine/generated/engins.ts`, `engins/starmakerengin/audio-fingerprint/fingerprint.ts`, `engins/starmakerengin/audio-fingerprint/index.ts` | — |
+| `engins/starmakerengin/audio-fingerprint/peak-map.ts` | ts | 1 | 4 | `engine/generated/engins.ts`, `engins/starmakerengin/audio-fingerprint/fingerprint.ts`, `engins/starmakerengin/audio-fingerprint/index.ts` | `utils/shared.ts` |
 | `engins/starmakerengin/music/starmaker.ts` | ts | 0 | 4 | `engine/generated/engins.ts`, `engins/engin.StarMakerEngin.tsx`, `src/engin/generated/engins.ts` | — |
 | `engins/starmakerengin/music/starmakerArrangement.ts` | ts | 0 | 4 | `components/daydream/starmaker/dream.panel.MultitrackArrangementPanel.tsx`, `engine/generated/engins.ts`, `engins/engin.StarMakerEngin.tsx` | — |
 | `engins/codeengin-ui/modules/ai-co-pilot/index.ts` | ts | 2 | 3 | `engine/generated/engins.ts`, `engins/engin.CodeEngin.tsx`, `src/engin/generated/engins.ts` | `engins/codeengin-ui/modules/ai-co-pilot/dream.panel.AgentPanel.tsx`, `engins/codeengin-ui/modules/ai-co-pilot/useAgentSession.ts` |
@@ -241,7 +241,7 @@ graph LR
 | `engins/contentengin/builders/uvGenerator.ts` | ts | 1 | 3 | `engine/generated/engins.ts`, `engins/contentengin/pipeline/build.ts`, `src/engin/generated/engins.ts` | `engins/contentengin/assetTypes.ts` |
 | `engins/contentengin/composite/compositor.ts` | ts | 0 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/compositeengin-features.test.ts` | — |
 | `engins/contentengin/composite/fxSimulation.ts` | ts | 0 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/compositeengin-features.test.ts` | — |
-| `engins/contentengin/composite/matchmover.ts` | ts | 0 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/compositeengin-features.test.ts` | — |
+| `engins/contentengin/composite/matchmover.ts` | ts | 1 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/compositeengin-features.test.ts` | `utils/shared.ts` |
 | `engins/contentengin/composite/motionCapture.ts` | ts | 0 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/compositeengin-features.test.ts` | — |
 | `engins/contentengin/composite/rotoscope.ts` | ts | 0 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/compositeengin-features.test.ts` | — |
 | `engins/contentengin/content/publishIntent.ts` | ts | 0 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/content-publish-intent.test.ts` | — |
@@ -460,13 +460,13 @@ graph LR
 
 </details>
 
-<details><summary>components/ (335 files)</summary>
+<details><summary>components/ (337 files)</summary>
 
 | File | Type | Imports | Imported By | Top Importers | Top Imports |
 |---|---|---|---|---|---|
 | `components/engines/shared/index.ts` | ts | 4 | 27 | `app/engines/brand/campaigns/page.tsx`, `app/engines/brand/identity/page.tsx`, `app/engines/code/ai/page.tsx` | `components/engines/shared/dream.bar.EnginNavBar.tsx`, `components/engines/shared/dream.EnginProvider.tsx`, `components/engines/shared/dream.makeEnginApp.tsx` |
 | `components/ui/dream.AuthenticatedPageHeader.tsx` | tsx | 1 | 24 | `app/daydream/brand/page.tsx`, `app/daydream/code/page.tsx`, `app/daydream/create/page.tsx` | `components/dream.BrandLogo.tsx` |
-| `components/daydream/dream.shell.DaydreamShell.tsx` | tsx | 7 | 16 | `app/daydream/brand/page.tsx`, `app/daydream/code/page.tsx`, `app/daydream/create/page.tsx` | `components/dream.BrandLogo.tsx`, `components/games/dream.remote.GameRemote.tsx`, `daydreams/shared/useDaydreamState.ts` |
+| `components/daydream/dream.shell.DaydreamShell.tsx` | tsx | 8 | 17 | `app/daydream/brand/page.tsx`, `app/daydream/code/page.tsx`, `app/daydream/create/page.tsx` | `components/dream.BrandLogo.tsx`, `components/games/dream.remote.GameRemote.tsx`, `daydreams/shared/useDaydreamState.ts` |
 | `components/ui/dream.DreamWord.tsx` | tsx | 0 | 16 | `app/ads/page.tsx`, `app/edit-profiledream/page.tsx`, `app/marketplace/[id]/page.tsx` | — |
 | `components/ui-system/CustomizeModeContext.tsx` | tsx | 1 | 14 | `app/layout.tsx`, `app/settings/appearance/page.tsx`, `components/customize/dream.bar.CustomizeModeBar.tsx` | `components/ui-system/skin-engine.ts` |
 | `components/daydream/dream.JourneyTrail.tsx` | tsx | 2 | 10 | `app/dreamdmbar/_components/dreamr/dreamsurface.dreamr.tsx`, `components/dreams/dream.window.JourneyDreamWindow.tsx`, `engine/generated/surfaces.ts` | `engine/journey/journeyInsights.ts`, `types/journey.ts` |
@@ -542,7 +542,7 @@ graph LR
 | `components/engines/portfolio/panels/dream.panel.PortfolioQuantumPanel.tsx` | tsx | 0 | 4 | `app/engines/portfolio/quantum/page.tsx`, `components/engines/portfolio/index.ts`, `engine/generated/surfaces.ts` | — |
 | `components/engines/shared/dream.EnginProvider.tsx` | tsx | 0 | 4 | `components/engines/shared/dream.EnginRuleSet.ts`, `components/engines/shared/index.ts`, `engine/generated/surfaces.ts` | — |
 | `components/engines/shared/dream.shell.EnginAppShell.tsx` | tsx | 1 | 4 | `components/engines/shared/dream.makeEnginApp.tsx`, `components/engines/shared/index.ts`, `engine/generated/surfaces.ts` | `components/shared-dream/index.ts` |
-| `components/feed/dream.AlgorithmEngine.tsx` | tsx | 0 | 4 | `app/settings/algorithm/page.tsx`, `components/panels/dream.panel.AlgorithmPanel.tsx`, `engine/generated/surfaces.ts` | — |
+| `components/feed/dream.AlgorithmEngine.tsx` | tsx | 1 | 4 | `app/settings/algorithm/page.tsx`, `components/panels/dream.panel.AlgorithmPanel.tsx`, `engine/generated/surfaces.ts` | `components/ui/dream.RaisedKnob.tsx` |
 | `components/gameengin/dream.cartridge.CartridgeLauncher.tsx` | tsx | 8 | 4 | `app/gameengin/cartridges/[id]/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engins/gameengin/GameRuntime.tsx`, `engins/gameengin/cartridge.ts`, `engins/gameengin/cartridges/loaders.ts` |
 | `components/gameengin/dream.CartridgeRegistryBootstrap.tsx` | tsx | 2 | 4 | `app/layout.tsx`, `engine/generated/surfaces.ts`, `engins/engin.GameEngin.tsx` | `engins/gameengin/registerCartridges.ts`, `engine/runtime/dreamOSBus.ts` |
 | `components/gameengin/input/DualSenseManager.ts` | ts | 0 | 4 | `components/games/dream.EchoArena.tsx`, `components/games/dream.NeonDrift.tsx`, `engine/generated/surfaces.ts` | — |
@@ -575,6 +575,7 @@ graph LR
 | `components/three/dream.scene.tsx` | tsx | 3 | 4 | `app/dream-effects/page.tsx`, `components/three/index.ts`, `engine/generated/surfaces.ts` | `components/shaders/dream.LightningWing.tsx`, `components/shaders/dream.NeonGlow.tsx`, `components/shaders/dream.Refractor.tsx` |
 | `components/ui-system/theme.ts` | ts | 0 | 4 | `components/dream.ThemeToggle.tsx`, `engine/agents/uiActions.ts`, `engine/generated/surfaces.ts` | — |
 | `components/ui/dream.InfinityIcon.tsx` | tsx | 0 | 4 | `app/profile/[handle]/page.tsx`, `components/dreamengin/dream.HomeControls.tsx`, `engine/generated/surfaces.ts` | — |
+| `components/ui/dream.PickOverlay.tsx` | tsx | 0 | 4 | `app/edit-profiledream/page.tsx`, `components/panels/dream.panel.ProfilePanel.tsx`, `coresurfaces/dreamsurface.EditProfileDream.tsx` | — |
 | `components/ui/dream.PlatformBadge.tsx` | tsx | 3 | 4 | `app/about/page.tsx`, `components/profile/dream.ProfileCanvas.tsx`, `engine/generated/surfaces.ts` | `components/ui/dream.SheetIcon.tsx`, `components/icons/sheet.ts`, `engine/social/platforms.ts` |
 | `components/ui/dream.SheetIcon.tsx` | tsx | 1 | 4 | `components/ui/dream.IconList.tsx`, `components/ui/dream.PlatformBadge.tsx`, `engine/generated/surfaces.ts` | `components/icons/sheet.ts` |
 | `components/ui/dream.SocialShareSheet.tsx` | tsx | 1 | 4 | `components/dream.HomeFeed.tsx`, `components/dream.ProfileShareButton.tsx`, `engine/generated/surfaces.ts` | `engine/social/platforms.ts` |
@@ -606,11 +607,11 @@ graph LR
 | `components/dream.HeroSprite.tsx` | tsx | 0 | 3 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts`, `tests/hero-sprite.test.ts` | — |
 | `components/dream.HomeFeed.tsx` | tsx | 14 | 3 | `app/dreamdmbar/_components/HomeDreamRegion.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/ads/dream.AdUnit.tsx`, `components/feed/dream.FeedVideoCard.tsx`, `components/profile/dream.EditableAvatar.tsx` |
 | `components/dream.KonamiDream.tsx` | tsx | 0 | 3 | `components/dream.GlobalOverlays.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
-| `components/dream.LandingHero.tsx` | tsx | 2 | 3 | `app/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamr/runtime/swipeCalibration.ts`, `components/landing/dream.LandingProductStatement.tsx` |
+| `components/dream.LandingHero.tsx` | tsx | 3 | 3 | `app/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamr/runtime/swipeCalibration.ts`, `components/landing/dream.LandingProductStatement.tsx`, `utils/shared.ts` |
 | `components/dream.MessagesClient.tsx` | tsx | 8 | 3 | `app/messages/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamdmbar/hooks/useDreamDMDraft.ts`, `dreamdmbar/hooks/useDreamDMMessages.ts`, `dreamdmbar/hooks/useDreamSearch.ts` |
 | `components/dream.NotificationCenter.tsx` | tsx | 2 | 3 | `app/dreamdmbar/_components/HomeDreamRegion.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamdmbar/notifications/notificationHelpers.ts`, `dreamdmbar/notifications/useNotifications.ts` |
 | `components/dream.panel.ChildSafetyPanel.tsx` | tsx | 1 | 3 | `app/(internal)/idari-console/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `utils/index.ts` |
-| `components/dream.panel.IDariPanel.tsx` | tsx | 2 | 3 | `app/(internal)/idari-console/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/agents/agentBus.ts`, `utils/index.ts` |
+| `components/dream.panel.IDariPanel.tsx` | tsx | 2 | 3 | `app/(internal)/idari-console/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/agents/agentBus.ts`, `utils/errorMessageOf.ts` |
 | `components/dream.ProfileSpace.tsx` | tsx | 2 | 3 | `components/spatial/dream.shell.EnhancedSpatialShell.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/navigation/WidgetInstanceMemory.ts`, `components/dream.DragToAnchorClose.tsx` |
 | `components/dream.universal_asset_registry.tsx` | tsx | 4 | 3 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts`, `tests/universal-asset-registry.test.ts` | `engins/forgeengin/forge/useForgeActivity.ts`, `supabase/client/client.ts`, `supabase/client/safeGetUser.ts` |
 | `components/dreamengin/dream.HomeControls.tsx` | tsx | 1 | 3 | `components/dreamengin/dreamsurface.dreamengin.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/ui/dream.InfinityIcon.tsx` |
@@ -619,7 +620,7 @@ graph LR
 | `components/dreamengin/dream.panel.CrossEnginStatusPanel.tsx` | tsx | 1 | 3 | `engine/generated/surfaces.ts`, `engins/engin.CodeEngin.tsx`, `src/engin/generated/surfaces.ts` | `engine/runtime/dualRuntimeBridge.ts` |
 | `components/dreamengin/engine/math.ts` | ts | 0 | 3 | `components/dreamengin/engine/types.ts`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
 | `components/dreamr/dream.panel.DreamRChannelPanel.tsx` | tsx | 2 | 3 | `dreamr/components/dreamrfeed.tsx`, `engine/generated/dreamr.ts`, `src/engin/generated/dreamr.ts` | `dreamr/feed/useLiveFeed.ts`, `types/connector.ts` |
-| `components/dreamr/dream.panel.DreamRCreatorPanel.tsx` | tsx | 1 | 3 | `dreamr/components/dreamrfeed.tsx`, `engine/generated/dreamr.ts`, `src/engin/generated/dreamr.ts` | `dreamr/feed/useLiveFeed.ts` |
+| `components/dreamr/dream.panel.DreamRCreatorPanel.tsx` | tsx | 2 | 3 | `dreamr/components/dreamrfeed.tsx`, `engine/generated/dreamr.ts`, `src/engin/generated/dreamr.ts` | `dreamr/feed/useLiveFeed.ts`, `utils/shared.ts` |
 | `components/dreams/dream.GlobalDragLayer.tsx` | tsx | 1 | 3 | `components/dream.GlobalOverlays.tsx`, `engine/generated/dreamsurfaces.ts`, `src/engin/generated/dreamsurfaces.ts` | `engine/dreams/drag.ts` |
 | `components/dreams/dream.PlatformErrorReporter.tsx` | tsx | 0 | 3 | `components/dream.GlobalOverlays.tsx`, `engine/generated/dreamsurfaces.ts`, `src/engin/generated/dreamsurfaces.ts` | — |
 | `components/engines/brand/index.ts` | ts | 3 | 3 | `components/engines/index.ts`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/brand/dream.BrandEnginApp.tsx`, `components/engines/brand/panels/dream.panel.CampaignsPanel.tsx`, `components/engines/brand/panels/dream.panel.IdentityPanel.tsx` |
@@ -659,7 +660,7 @@ graph LR
 | `components/idari/dream.PlatformHealth.tsx` | tsx | 1 | 3 | `app/(internal)/idari-console/platform-health/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamr/activity/types.ts` |
 | `components/landing/dream.LandingNav.tsx` | tsx | 0 | 3 | `app/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
 | `components/landing/dream.LandingProductStatement.tsx` | tsx | 0 | 3 | `components/dream.LandingHero.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
-| `components/landing/dream.scene.UniverseField.tsx` | tsx | 1 | 3 | `app/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamr/torridity/constants.ts` |
+| `components/landing/dream.scene.UniverseField.tsx` | tsx | 2 | 3 | `app/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamr/torridity/constants.ts`, `utils/shared.ts` |
 | `components/marketplace/dream.MarketplaceRequestButton.tsx` | tsx | 2 | 3 | `app/marketplace/[id]/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `utils/index.ts`, `engine/offline/offlineCache.ts` |
 | `components/menus/dream.menu.DualBottomMenu.tsx` | tsx | 0 | 3 | `components/home/dream.bar.GlobalDreamBar.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
 | `components/messaging/dream.BoardComposer.tsx` | tsx | 0 | 3 | `app/messages/boards/[id]/page.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
@@ -670,7 +671,7 @@ graph LR
 | `components/panels/dream.panel.DataPanel.tsx` | tsx | 4 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamdmbar/runtime/DreamSystemContext.tsx`, `supabase/client/client.ts`, `components/panels/dream.ArrowButton.tsx` |
 | `components/panels/dream.panel.HelpPanel.tsx` | tsx | 3 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamdmbar/runtime/DreamSystemContext.tsx`, `components/panels/dream.ArrowButton.tsx`, `components/panels/shared.ts` |
 | `components/panels/dream.panel.MarketplacePanel.tsx` | tsx | 4 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/marketplace/dream.MarketplaceListingCard.tsx`, `components/ui/dream.DreamWord.tsx`, `dreamdmbar/runtime/DreamSystemContext.tsx` |
-| `components/panels/dream.panel.ProfilePanel.tsx` | tsx | 4 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/profile/dream.widget.ProfileWidgetGrid.tsx`, `components/ui/dream.DreamWord.tsx`, `supabase/client/client.ts` |
+| `components/panels/dream.panel.ProfilePanel.tsx` | tsx | 5 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/profile/dream.widget.ProfileWidgetGrid.tsx`, `components/ui/dream.DreamWord.tsx`, `supabase/client/client.ts` |
 | `components/panels/dream.panel.SafetyPanel.tsx` | tsx | 6 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dr-eams/ai/boogie-policy.ts`, `dreamdmbar/runtime/DreamSystemContext.tsx`, `supabase/client/client.ts` |
 | `components/panels/dream.panel.SettingsPanel.tsx` | tsx | 4 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `dreamdmbar/runtime/DreamSystemContext.tsx`, `components/panels/panelTypes.ts`, `supabase/client/client.ts` |
 | `components/panels/dream.panel.WidgetsPanel.tsx` | tsx | 4 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/ui/dream.DreamWord.tsx`, `dreamdmbar/runtime/DreamSystemContext.tsx`, `components/panels/dream.ArrowButton.tsx` |
@@ -681,6 +682,7 @@ graph LR
 | `components/spatial/dream.PixiPhysicsLayer.tsx` | tsx | 0 | 3 | `components/spatial/dream.shell.EnhancedSpatialShell.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
 | `components/spatial/dream.ProfileSpace.tsx` | tsx | 3 | 3 | `components/dreams/dreamsurface.dreamspace.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `hooks/use-spatial.ts`, `utils/index.ts`, `types/spatial.ts` |
 | `components/spatial/dream.shell.EnhancedSpatialShell.tsx` | tsx | 5 | 3 | `components/runtime/dream.RuntimeView.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/dream.ProfileSpace.tsx`, `components/spatial/dream.PixiPhysicsLayer.tsx`, `engine/navigation/NavStateBuffer.ts` |
+| `components/ui/dream.RaisedKnob.tsx` | tsx | 0 | 3 | `app/settings/controls/dream.PositionIndicatorToggle.tsx`, `components/feed/dream.AlgorithmEngine.tsx`, `src/engin/generated/surfaces.ts` | — |
 | `components/universal-editor/dream.UniversalEditor.tsx` | tsx | 1 | 3 | `components/universal-editor/index.ts`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/runtime/coercionTable.ts` |
 | `components/universal-editor/dream.UniversalEditorWrapper.tsx` | tsx | 2 | 3 | `components/universal-editor/index.ts`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `types/module-manifest.ts`, `components/universal-editor/useTapHoldMove.ts` |
 | `components/universe/dream.node-cluster.tsx` | tsx | 1 | 3 | `components/universe/index.ts`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `utils/index.ts` |
@@ -709,7 +711,7 @@ graph LR
 | `components/daydream/dream.LabDreamIDE.tsx` | tsx | 3 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/runtime/dualRuntimeBridge.ts`, `engine/runtime/swapManager.ts`, `utils/shared.ts` |
 | `components/daydream/dream.NGNEngin.tsx` | tsx | 4 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/events/event-bus/index.ts`, `engins/forgeengin/forge-ngn/assembly.ts`, `engins/forgeengin/forge-ngn/piece-registry.ts` |
 | `components/daydream/dream.StandaloneEnginSurface.tsx` | tsx | 7 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engins/dream.ForgeEngin.tsx`, `engins/engin.BrandingEngin.tsx`, `engins/engin.CodeEngin.tsx` |
-| `components/draggable/dream.DraggableModule.tsx` | tsx | 2 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/runtime/dualRuntimeBridge.ts`, `types/module-manifest.ts` |
+| `components/draggable/dream.DraggableModule.tsx` | tsx | 3 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/runtime/dualRuntimeBridge.ts`, `types/module-manifest.ts`, `utils/shared.ts` |
 | `components/dream.AIAssistant.tsx` | tsx | 4 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/agents/agentBus.ts`, `engine/agents/drEamsMode.ts`, `engine/agents/teachBus.ts` |
 | `components/dream.BoogieWarningBanner.tsx` | tsx | 1 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/policy/boogiePolicy.ts` |
 | `components/dream.CommandPaletteMount.tsx` | tsx | 1 | 2 | `app/layout.tsx`, `src/engin/generated/surfaces.ts` | `components/dream.CommandPalette.tsx` |
@@ -811,7 +813,7 @@ graph LR
 | `app/connectors/dream.ConnectorsClient.tsx` | tsx | 10 | 4 | `app/connectors/page.tsx`, `components/panels/dream.panel.ConnectorsPanel.tsx`, `engine/generated/surfaces.ts` | `components/connectors/dream.AddSliceSheet.tsx`, `components/connectors/dream.ConnectorRow.tsx`, `components/connectors/dream.NoSlotDialog.tsx` |
 | `app/dreamdmbar/_components/dreamr/api/feedHandler.ts` | ts | 7 | 4 | `app/api/dreamr/feed/route.ts`, `app/dreamdmbar/_components/dreamr/api/route.ts`, `engine/generated/surfaces.ts` | `dreamr/runtime/closeFriendsVisibility.ts`, `dreamr/runtime/feedCursor.ts`, `engins/contentengin/media/postMedia.ts` |
 | `app/dreamdmbar/_components/dreamr/dreamsurface.dreamr.tsx` | tsx | 6 | 4 | `app/dreamdmbar/_components/HomeDreamRegion.tsx`, `app/dreamr/page.tsx`, `engine/generated/surfaces.ts` | `app/dreamdmbar/_components/dreamr/dream.DreamRCore.tsx`, `components/daydream/dream.JourneyTrail.tsx`, `dreamr/components/dreamrfeed.tsx` |
-| `app/settings/controls/dream.PositionIndicatorToggle.tsx` | tsx | 0 | 4 | `app/settings/controls/dream.ControlsClient.tsx`, `components/panels/dream.panel.ControlsPanel.tsx`, `engine/generated/surfaces.ts` | — |
+| `app/settings/controls/dream.PositionIndicatorToggle.tsx` | tsx | 1 | 4 | `app/settings/controls/dream.ControlsClient.tsx`, `components/panels/dream.panel.ControlsPanel.tsx`, `engine/generated/surfaces.ts` | `components/ui/dream.RaisedKnob.tsx` |
 | `app/api/ads/orders/route.ts` | route | 3 | 3 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts`, `tests/platform-utils.test.ts` | `supabase/server/serverClient.ts`, `supabase/client/safeGetUser.ts`, `utils/index.ts` |
 | `app/api/auth/providers/route.ts` | route | 1 | 3 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts`, `tests/auth-providers-route.test.ts` | `supabase/config.ts` |
 | `app/api/content/generative-fill/route.ts` | route | 3 | 3 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts`, `tests/contentengin-features.test.ts` | `supabase/server/serverClient.ts`, `supabase/client/safeGetUser.ts`, `utils/index.ts` |
@@ -968,7 +970,7 @@ graph LR
 | `app/daydream/code/page.tsx` | route | 8 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/daydream/dream.OpenDaydreamSideBButton.tsx`, `components/daydream/dream.shell.DaydreamShell.tsx`, `components/ui/dream.AuthenticatedPageHeader.tsx` |
 | `app/daydream/constellation/page.tsx` | route | 4 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `engine/dev-bypass.ts`, `supabase/server/serverClient.ts`, `supabase/client/safeGetUser.ts` |
 | `app/daydream/create/engin/page.tsx` | route | 0 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
-| `app/daydream/create/page.tsx` | route | 7 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/daydream/dream.OpenDaydreamSideBButton.tsx`, `components/daydream/dream.shell.DaydreamShell.tsx`, `components/ui/dream.AuthenticatedPageHeader.tsx` |
+| `app/daydream/create/page.tsx` | route | 8 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/daydream/dream.OpenDaydreamSideBButton.tsx`, `components/daydream/dream.shell.DaydreamShell.tsx`, `components/ui/dream.AuthenticatedPageHeader.tsx` |
 | `app/daydream/forge/page.tsx` | route | 8 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/daydream/dream.shell.DaydreamShell.tsx`, `components/forge/dream.widget.ForgeMomentumWidget.tsx`, `components/ui/dream.AuthenticatedPageHeader.tsx` |
 | `app/daydream/game/dream.GamePageClient.tsx` | tsx | 1 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/games/dream.BabylonSideScroller.tsx` |
 | `app/daydream/game/dream.shell.ImmersiveGameShell.tsx` | tsx | 7 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/games/dream.remote.GameRemote.tsx`, `engins/gameengin/GameRuntime.tsx`, `engins/gameengin/cartridge.ts` |
@@ -992,7 +994,7 @@ graph LR
 | `app/dreamdmbar/page.tsx` | route | 0 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
 | `app/dreamr/page.tsx` | route | 5 | 2 | `engine/generated/dreamr.ts`, `src/engin/generated/dreamr.ts` | `app/dreamdmbar/_components/dreamr/dreamsurface.dreamr.tsx`, `components/ui/dream.AuthenticatedPageHeader.tsx`, `engine/dev-bypass.ts` |
 | `app/dreamspace/page.tsx` | route | 1 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/dreams/dreamsurface.dreamspace.tsx` |
-| `app/edit-profiledream/page.tsx` | route | 6 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/activity/dream.ActivityProfile.tsx`, `components/profile/dream.widget.ProfileWidgetGrid.tsx`, `components/ui/dream.DreamWord.tsx` |
+| `app/edit-profiledream/page.tsx` | route | 7 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/activity/dream.ActivityProfile.tsx`, `components/profile/dream.widget.ProfileWidgetGrid.tsx`, `components/ui/dream.DreamWord.tsx` |
 | `app/engines/brand/campaigns/page.tsx` | route | 5 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/brand/panels/dream.panel.CampaignsPanel.tsx`, `components/engines/shared/index.ts`, `engine/dev-bypass.ts` |
 | `app/engines/brand/identity/page.tsx` | route | 5 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/brand/panels/dream.panel.IdentityPanel.tsx`, `components/engines/shared/index.ts`, `engine/dev-bypass.ts` |
 | `app/engines/brand/layout.tsx` | route | 0 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
@@ -1007,11 +1009,11 @@ graph LR
 | `app/engines/create/layout.tsx` | route | 0 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
 | `app/engines/create/page.tsx` | route | 4 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/create/dream.CreateEnginApp.tsx`, `engine/dev-bypass.ts`, `supabase/server/serverClient.ts` |
 | `app/engines/create/queue/page.tsx` | route | 4 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/create/dream.CreateEnginApp.tsx`, `engine/dev-bypass.ts`, `supabase/client/safeGetUser.ts` |
-| `app/engines/games/builder/page.tsx` | route | 6 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/games/panels/dream.panel.BuilderPanel.tsx`, `components/engines/shared/index.ts`, `supabase/auth/nextRedirect.ts` |
+| `app/engines/games/builder/page.tsx` | route | 7 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/games/panels/dream.panel.BuilderPanel.tsx`, `components/engines/shared/index.ts`, `supabase/auth/nextRedirect.ts` |
 | `app/engines/games/layout.tsx` | route | 0 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
-| `app/engines/games/library/page.tsx` | route | 6 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/games/panels/dream.panel.LibraryPanel.tsx`, `components/engines/shared/index.ts`, `supabase/auth/nextRedirect.ts` |
+| `app/engines/games/library/page.tsx` | route | 7 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/games/panels/dream.panel.LibraryPanel.tsx`, `components/engines/shared/index.ts`, `supabase/auth/nextRedirect.ts` |
 | `app/engines/games/page.tsx` | route | 5 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/games/dream.GameEnginApp.tsx`, `supabase/auth/nextRedirect.ts`, `engine/dev-bypass.ts` |
-| `app/engines/games/scores/page.tsx` | route | 6 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/games/panels/dream.panel.ScoresPanel.tsx`, `components/engines/shared/index.ts`, `supabase/auth/nextRedirect.ts` |
+| `app/engines/games/scores/page.tsx` | route | 7 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/games/panels/dream.panel.ScoresPanel.tsx`, `components/engines/shared/index.ts`, `supabase/auth/nextRedirect.ts` |
 | `app/engines/lab/data/page.tsx` | route | 5 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/lab/panels/dream.panel.DataVizPanel.tsx`, `components/engines/shared/index.ts`, `engine/dev-bypass.ts` |
 | `app/engines/lab/experiments/page.tsx` | route | 5 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/engines/lab/panels/dream.panel.ExperimentsPanel.tsx`, `components/engines/shared/index.ts`, `engine/dev-bypass.ts` |
 | `app/engines/lab/layout.tsx` | route | 0 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
@@ -1505,7 +1507,7 @@ graph LR
 | `src/engin/generated/osArchitectureMap.ts` | ts | 0 | 1 | `src/engin/generated/index.ts` | — |
 | `src/engin/generated/personas.ts` | ts | 0 | 1 | `src/engin/generated/index.ts` | — |
 | `src/engin/generated/rulesets.ts` | ts | 0 | 1 | `src/engin/generated/index.ts` | — |
-| `src/engin/generated/surfaces.ts` | ts | 594 | 1 | `src/engin/generated/index.ts` | `app/(internal)/idari-console/page.tsx`, `app/(internal)/idari-console/platform-errors/page.tsx`, `app/(internal)/idari-console/platform-health/page.tsx` |
+| `src/engin/generated/surfaces.ts` | ts | 596 | 1 | `src/engin/generated/index.ts` | `app/(internal)/idari-console/page.tsx`, `app/(internal)/idari-console/platform-errors/page.tsx`, `app/(internal)/idari-console/platform-health/page.tsx` |
 | `src/engin/generated/systems.ts` | ts | 0 | 1 | `src/engin/generated/index.ts` | — |
 | `src/engin/generated/index.ts` | ts | 14 | 0 | — | `src/engin/generated/engins.ts`, `src/engin/generated/rulesets.ts`, `src/engin/generated/surfaces.ts` |
 
@@ -1564,27 +1566,28 @@ graph LR
 
 </details>
 
+<details><summary>utils/ (6 files)</summary>
+
+| File | Type | Imports | Imported By | Top Importers | Top Imports |
+|---|---|---|---|---|---|
+| `utils/index.ts` | ts | 0 | 118 | `utils/errorMessageOf.ts`, `app/actions/dream-docs.ts`, `app/ads/create/page.tsx` | — |
+| `utils/shared.ts` | ts | 2 | 63 | `app/ads/create/page.tsx`, `app/api/metrics/platform/route.ts`, `app/daydream/code/page.tsx` | `components/daydream/dream.shell.DaydreamShell.tsx`, `engine/navigation/manifold.ts` |
+| `utils/unauthorizedResponse.ts` | ts | 0 | 9 | `app/api/connectors/[provider]/disconnect/route.ts`, `app/api/dreams/transfer/route.ts`, `app/api/home-layout/route.ts` | — |
+| `utils/errorMessageOf.ts` | ts | 1 | 5 | `components/dream.panel.IDariPanel.tsx`, `dr-eams/ai/tool-router.ts`, `engine/agents/idariLoop.ts` | `utils/index.ts` |
+| `utils/supabase/server.ts` | ts | 1 | 1 | `tests/utils-supabase-server.test.ts` | `supabase/server/serverClient.ts` |
+| `utils/Agents-MUST-READ-ARCHITECTURE.md` | doc | 0 | 0 | — | — |
+
+</details>
+
 <details><summary>coresurfaces/ (5 files)</summary>
 
 | File | Type | Imports | Imported By | Top Importers | Top Imports |
 |---|---|---|---|---|---|
 | `coresurfaces/home/buttons/contextual-home.ts` | ts | 0 | 4 | `components/home/dream.bar.GlobalDreamBar.tsx`, `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
-| `coresurfaces/dreamsurface.EditProfileDream.tsx` | tsx | 4 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/profile/dream.widget.ProfileWidgetGrid.tsx`, `components/ui/dream.DreamWord.tsx`, `supabase/client/client.ts` |
+| `coresurfaces/dreamsurface.EditProfileDream.tsx` | tsx | 5 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/profile/dream.widget.ProfileWidgetGrid.tsx`, `components/ui/dream.DreamWord.tsx`, `supabase/client/client.ts` |
 | `coresurfaces/dreamsurface.ViewProfile.tsx` | tsx | 5 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | `components/dream.ProfileShareButton.tsx`, `components/profile/dream.widget.ProfileWidgetGrid.tsx`, `components/ui/dream.DreamWord.tsx` |
 | `coresurfaces/home/buttons/button-groups.ts` | ts | 0 | 2 | `engine/generated/surfaces.ts`, `src/engin/generated/surfaces.ts` | — |
 | `coresurfaces/Agents-MUST-READ-ARCHITECTURE.md` | doc | 0 | 0 | — | — |
-
-</details>
-
-<details><summary>utils/ (5 files)</summary>
-
-| File | Type | Imports | Imported By | Top Importers | Top Imports |
-|---|---|---|---|---|---|
-| `utils/index.ts` | ts | 0 | 121 | `app/actions/dream-docs.ts`, `app/ads/create/page.tsx`, `app/api/account/delete-data/route.ts` | — |
-| `utils/shared.ts` | ts | 0 | 44 | `app/ads/create/page.tsx`, `app/api/metrics/platform/route.ts`, `app/daydream/code/page.tsx` | — |
-| `utils/unauthorizedResponse.ts` | ts | 0 | 9 | `app/api/connectors/[provider]/disconnect/route.ts`, `app/api/dreams/transfer/route.ts`, `app/api/home-layout/route.ts` | — |
-| `utils/supabase/server.ts` | ts | 1 | 1 | `tests/utils-supabase-server.test.ts` | `supabase/server/serverClient.ts` |
-| `utils/Agents-MUST-READ-ARCHITECTURE.md` | doc | 0 | 0 | — | — |
 
 </details>
 
@@ -1623,6 +1626,7 @@ graph LR
   f_components_ui_dream_DreamWord_tsx["dream.DreamWord.tsx"]
   f_supabase_client_client_ts["client.ts"]
   f_supabase_client_safeGetUser_ts["safeGetUser.ts"]
+  f_components_ui_dream_PickOverlay_tsx["dream.PickOverlay.tsx"]
   f_coresurfaces_dreamsurface_ViewProfile_tsx["dreamsurface.ViewProfile.tsx"]
   f_components_dream_ProfileShareButton_tsx["dream.ProfileShareButton.tsx"]
   f_supabase_server_serverClient_ts["serverClient.ts"]
@@ -1633,6 +1637,7 @@ graph LR
   f_coresurfaces_dreamsurface_EditProfileDream_tsx --> f_components_ui_dream_DreamWord_tsx
   f_coresurfaces_dreamsurface_EditProfileDream_tsx --> f_supabase_client_client_ts
   f_coresurfaces_dreamsurface_EditProfileDream_tsx --> f_supabase_client_safeGetUser_ts
+  f_coresurfaces_dreamsurface_EditProfileDream_tsx --> f_components_ui_dream_PickOverlay_tsx
   f_coresurfaces_dreamsurface_ViewProfile_tsx --> f_components_dream_ProfileShareButton_tsx
   f_coresurfaces_dreamsurface_ViewProfile_tsx --> f_components_profile_dream_widget_ProfileWidgetGrid_tsx
   f_coresurfaces_dreamsurface_ViewProfile_tsx --> f_components_ui_dream_DreamWord_tsx
@@ -1642,16 +1647,22 @@ graph LR
 
 </details>
 
-<details><summary>utils/ — 5 files</summary>
+<details><summary>utils/ — 6 files</summary>
 
 ```mermaid
 graph LR
+  f_utils_errorMessageOf_ts["errorMessageOf.ts"]
+  f_utils_index_ts["index.ts"]
+  f_utils_shared_ts["shared.ts"]
+  f_components_daydream_dream_shell_DaydreamShell_tsx["dream.shell.DaydreamShell.tsx"]
+  f_engine_navigation_manifold_ts["manifold.ts"]
   f_utils_supabase_server_ts["server.ts"]
   f_supabase_server_serverClient_ts["serverClient.ts"]
   f_utils_Agents_MUST_READ_ARCHITECTURE_md["Agents-MUST-READ-ARCHITECTURE.md"]
-  f_utils_index_ts["index.ts"]
-  f_utils_shared_ts["shared.ts"]
   f_utils_unauthorizedResponse_ts["unauthorizedResponse.ts"]
+  f_utils_errorMessageOf_ts --> f_utils_index_ts
+  f_utils_shared_ts --> f_components_daydream_dream_shell_DaydreamShell_tsx
+  f_utils_shared_ts --> f_engine_navigation_manifold_ts
   f_utils_supabase_server_ts --> f_supabase_server_serverClient_ts
 ```
 
@@ -2712,7 +2723,9 @@ graph LR
   f_components_ui_dream_DreamWord_tsx["dream.DreamWord.tsx"]
   f_components_ui_dream_IconList_tsx["dream.IconList.tsx"]
   f_components_ui_dream_InfinityIcon_tsx["dream.InfinityIcon.tsx"]
+  f_components_ui_dream_PickOverlay_tsx["dream.PickOverlay.tsx"]
   f_components_ui_dream_PlatformBadge_tsx["dream.PlatformBadge.tsx"]
+  f_components_ui_dream_RaisedKnob_tsx["dream.RaisedKnob.tsx"]
   f_components_ui_dream_SheetIcon_tsx["dream.SheetIcon.tsx"]
   f_components_ui_dream_SocialShareSheet_tsx["dream.SocialShareSheet.tsx"]
   f_components_ui_dream_SoftRow_tsx["dream.SoftRow.tsx"]
@@ -3649,7 +3662,9 @@ graph LR
   f_src_engin_generated_surfaces_ts --> f_components_ui_dream_DreamWord_tsx
   f_src_engin_generated_surfaces_ts --> f_components_ui_dream_IconList_tsx
   f_src_engin_generated_surfaces_ts --> f_components_ui_dream_InfinityIcon_tsx
+  f_src_engin_generated_surfaces_ts --> f_components_ui_dream_PickOverlay_tsx
   f_src_engin_generated_surfaces_ts --> f_components_ui_dream_PlatformBadge_tsx
+  f_src_engin_generated_surfaces_ts --> f_components_ui_dream_RaisedKnob_tsx
   f_src_engin_generated_surfaces_ts --> f_components_ui_dream_SheetIcon_tsx
   f_src_engin_generated_surfaces_ts --> f_components_ui_dream_SocialShareSheet_tsx
   f_src_engin_generated_surfaces_ts --> f_components_ui_dream_SoftRow_tsx
@@ -3832,7 +3847,7 @@ graph LR
   f_dr_eams_ai_rate_limiter_ts["rate-limiter.ts"]
   f_dr_eams_ai_rateLimit_ts["rateLimit.ts"]
   f_engine_io_ts["io.ts"]
-  f_utils_index_ts["index.ts"]
+  f_utils_errorMessageOf_ts["errorMessageOf.ts"]
   f_dr_eams_ai_groq_ts["groq.ts"]
   f_dr_eams_Agents_MUST_READ_ARCHITECTURE_md["Agents-MUST-READ-ARCHITECTURE.md"]
   f_dr_eams_ai_CIC_ts["CIC.ts"]
@@ -3871,7 +3886,7 @@ graph LR
   f_dr_eams_ai_tool_router_ts --> f_engine_io_ts
   f_dr_eams_ai_tool_router_ts --> f_types_ai_system_ts
   f_dr_eams_ai_tool_router_ts --> f_dr_eams_ai_audit_ts
-  f_dr_eams_ai_tool_router_ts --> f_utils_index_ts
+  f_dr_eams_ai_tool_router_ts --> f_utils_errorMessageOf_ts
   f_dr_eams_ai_triad_ts --> f_dr_eams_ai_groq_ts
   f_dr_eams_ai_triad_ts --> f_dr_eams_ai_schemas_ts
 ```
@@ -3963,9 +3978,9 @@ _File-level graph omitted: 278 files exceeds Mermaid render budget. See table ab
 
 </details>
 
-<details><summary>components/ — 335 files</summary>
+<details><summary>components/ — 337 files</summary>
 
-_File-level graph omitted: 335 files exceeds Mermaid render budget. See table above._
+_File-level graph omitted: 337 files exceeds Mermaid render budget. See table above._
 
 </details>
 

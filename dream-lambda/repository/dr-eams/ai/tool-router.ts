@@ -7,7 +7,7 @@ import {
     UIContext,
 } from '@/types/ai-system';
 import { writeAuditLog } from './audit';
-import { toErrorMessage } from '@/utils/index';
+import { errorMessageOf } from '@/utils/errorMessageOf';
 
 
 
@@ -105,7 +105,7 @@ export async function executeIntent(
       ok: false,
       error: {
         code: 'HANDLER_ERROR',
-        message: error instanceof Error ? toErrorMessage(error) : 'Unknown error',
+        message: errorMessageOf(error),
         detail: error,
       },
     };

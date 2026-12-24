@@ -2,6 +2,7 @@
 
 import { n as MOND_N } from '@/dreamr/torridity/constants';
 import { useEffect, useRef } from 'react';
+import { lengthOf } from '@/utils/shared';
 
 const MIN_PARTICLES = 10001;
 const MAX_PARTICLES = 20001;
@@ -254,7 +255,7 @@ export default function UniverseField(_props: UniverseFieldProps ){
 
         const dx = targetX - x[i];
         const dy = targetY - y[i];
-        const dist = Math.sqrt(dx * dx + dy * dy) + 1;
+        const dist = lengthOf(dx, dy) + 1;
 
         const gN = 0.05;
         const g_actual = torridityAccel(gN);

@@ -1,3 +1,4 @@
+import { lengthOf } from '@/utils/shared';
 
 
 export interface PathPoint {
@@ -18,7 +19,7 @@ function lineDirection(path: Path): { dx: number; dy: number; len: number } {
   const last  = path[path.length - 1];
   const dx    = last.x - first.x;
   const dy    = last.y - first.y;
-  const len   = Math.sqrt(dx * dx + dy * dy);
+  const len   = lengthOf(dx, dy);
   return { dx, dy, len };
 }
 
@@ -159,7 +160,7 @@ export function velocityVarianceJerk(path: Path, timestamps: number[]): Velocity
     const dt = Math.max(timestamps[i] - timestamps[i - 1], 1);
     const dx = path[i].x - path[i - 1].x;
     const dy = path[i].y - path[i - 1].y;
-    speeds.push(Math.sqrt(dx * dx + dy * dy) / dt);
+    speeds.push(lengthOf(dx, dy) / dt);
   }
 
   const mean = speeds.reduce((s, v: number) => s + v, 0) / speeds.length;

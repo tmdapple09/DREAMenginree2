@@ -1,3 +1,4 @@
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -168,7 +169,7 @@ export function estimateCameraMotion(track: CameraTrack): MotionEstimate[] {
         frame: cur.frame,
         velocity: [vx, vy],
         acceleration: [ax, ay],
-        speed: Math.sqrt(vx * vx + vy * vy),
+        speed: lengthOf(vx, vy),
       });
     }
   }

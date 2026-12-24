@@ -3,6 +3,7 @@
 import { bridge } from '@/engine/runtime/dualRuntimeBridge';
 import type { ModuleManifest, RuntimeId } from '@/types/module-manifest';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { lengthOf } from '@/utils/shared';
 
 
 
@@ -160,7 +161,7 @@ export default function DraggableModule({
 
       
       if (!isDragging.current) {
-        if (Math.sqrt(dx * dx + dy * dy) > MOVE_CANCEL_PX) {
+        if (lengthOf(dx, dy) > MOVE_CANCEL_PX) {
           cancelHoldTimer();
         }
         return;

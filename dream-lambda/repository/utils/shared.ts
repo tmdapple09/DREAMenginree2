@@ -1,4 +1,7 @@
 import type { CSSProperties } from 'react';
+import type { DaydreamWidget } from '@/components/daydream/dream.shell.DaydreamShell';
+import type { PointerEventHandler } from 'react';
+import type { Vector3 } from '@/engine/navigation/manifold';
 export function sumOf(values: readonly number[]) {
   return values.reduce((sum, value) => sum + value, 0);
 }
@@ -49,3 +52,48 @@ export const dimTextStyle: CSSProperties = {
   lineHeight: 1.6,
   marginBottom: 12,
 };
+
+export const WIDGETS: DaydreamWidget[] = [
+  { id: 'note',      emoji: '📝', label: 'Quick Note',   desc: 'Capture a thought instantly',  color: '#f59e0b', href: '/engines/create/editor' },
+  { id: 'task',      emoji: '✅', label: 'New Task',     desc: 'Add to your to-do list',       color: '#10b981', href: '/engines/create/editor' },
+  { id: 'idea',      emoji: '💡', label: 'New Idea',     desc: 'Drop an idea before it fades', color: '#f59e0b', href: '/engines/create/editor' },
+  { id: 'project',   emoji: '📁', label: 'New Project',  desc: 'Start a project board',        color: '#0ea5e9', href: '/engines/create' },
+  { id: 'post',      emoji: '📢', label: 'Share Post',   desc: 'Post an update to your feed',  color: '#ec4899', href: '/daydream/create' },
+  { id: 'calendar',  emoji: '📅', label: 'Calendar',     desc: 'View your schedule',           color: '#6366f1', href: '/engines/create/calendar' },
+  { id: 'media',     emoji: '🖼️', label: 'Media',        desc: 'Attach photos or videos',      color: '#8b5cf6', href: '/daydream/media-vault' },
+  { id: 'connectors',emoji: '🔌', label: 'Connectors',   desc: 'Link your tools',              color: '#c8981a', href: '/connectors' },
+];
+
+export function targetHandler(): PointerEventHandler<HTMLDivElement> {
+  return e => {
+    (e.currentTarget as HTMLElement).style.transform = 'scale(1)';
+  };
+}
+
+export function lengthOf(dx: number, dy: number) {
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+export function magnitudeOf(cubePos: Vector3) {
+  return Math.sqrt(
+    cubePos.x * cubePos.x +
+    cubePos.y * cubePos.y +
+    cubePos.z * cubePos.z
+  );
+}
+
+export const NAV_ITEMS = [
+  { href: '/engines/games',         label: 'Hub',     emoji: '🎮' },
+  { href: '/engines/games/library', label: 'Library', emoji: '📚' },
+  { href: '/gameengin/cartridges',  label: 'Cartridges', emoji: '💾' },
+  { href: '/engines/games/scores',  label: 'Scores',  emoji: '🏆' },
+  { href: '/engines/games/builder', label: 'Builder', emoji: '🗺️' },
+];
+
+export function relTime(iso: string): string {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 60) return `${Math.floor(s)}s`;
+  if (s < 3600) return `${Math.floor(s / 60)}m`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h`;
+  return `${Math.floor(s / 86400)}d`;
+}

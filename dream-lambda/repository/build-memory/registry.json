@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T22:46:00.163Z",
+  "generatedAt": "2026-12-24T22:50:47.771Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 312,
+    "surface": 314,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -5428,12 +5428,30 @@
       ]
     },
     {
+      "id": "components/ui/dream.PickOverlay",
+      "slot": "surface",
+      "path": "components/ui/dream.PickOverlay.tsx",
+      "engine": "Universal",
+      "exports": [
+        "PickOverlay"
+      ]
+    },
+    {
       "id": "components/ui/dream.PlatformBadge",
       "slot": "surface",
       "path": "components/ui/dream.PlatformBadge.tsx",
       "engine": "Universal",
       "exports": [
         "default"
+      ]
+    },
+    {
+      "id": "components/ui/dream.RaisedKnob",
+      "slot": "surface",
+      "path": "components/ui/dream.RaisedKnob.tsx",
+      "engine": "Universal",
+      "exports": [
+        "RaisedKnob"
       ]
     },
     {
@@ -6505,6 +6523,7 @@
         "extractPythonSymbols",
         "extractRustSymbols",
         "extractTSSymbols",
+        "LANG_ALIASES",
         "parseCode",
         "ParsedSymbol",
         "ParseError",
@@ -9569,6 +9588,7 @@
         "runDualContouring",
         "runIsoSurfaceJob",
         "SDF",
+        "sub",
         "validateMesh",
         "Vec3"
       ]

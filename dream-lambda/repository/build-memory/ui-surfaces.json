@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:45:59.776Z",
+  "generated_at": "2026-12-24T22:50:47.387Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 124,
   "surfaces": [
@@ -208,6 +208,10 @@
         {
           "name": "OpenDaydreamSideBButton",
           "from": "@/components/daydream/dream.OpenDaydreamSideBButton"
+        },
+        {
+          "name": "DaydreamShell",
+          "from": "@/components/daydream/dream.shell.DaydreamShell"
         },
         {
           "name": "AuthenticatedPageHeader",
@@ -499,6 +503,10 @@
         {
           "name": "DreamWord",
           "from": "@/components/ui/dream.DreamWord"
+        },
+        {
+          "name": "PickOverlay",
+          "from": "@/components/ui/dream.PickOverlay"
         }
       ]
     },

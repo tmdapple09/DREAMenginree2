@@ -17,6 +17,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { relTime } from '@/utils/shared';
 
 
 
@@ -58,13 +59,6 @@ interface Props {
   onClose: () => void;
 }
 
-function relTime(iso: string): string {
-  const s = (Date.now() - new Date(iso).getTime()) / 1000;
-  if (s < 60) return `${Math.floor(s)}s`;
-  if (s < 3600) return `${Math.floor(s / 60)}m`;
-  if (s < 86400) return `${Math.floor(s / 3600)}h`;
-  return `${Math.floor(s / 86400)}d`;
-}
 
 function SocialBadge({ provider }: { provider: string }) {
   const icons: Record<string, React.ReactNode> = {

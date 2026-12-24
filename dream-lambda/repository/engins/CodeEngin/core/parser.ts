@@ -1,3 +1,4 @@
+import { LANG_ALIASES } from '@/engins/codeengin-ui/core/parser';
 export { parseCode } from '@/engins/codeengin-ui/core/parser';
 
 
@@ -28,27 +29,6 @@ export interface ParseResult {
   structurallyValid: boolean;
 }
 
-const LANG_ALIASES: Record<string, string> = {
-  ts: 'typescript', tsx: 'typescript',
-  js: 'javascript', jsx: 'javascript', mjs: 'javascript', cjs: 'javascript',
-  py: 'python', python3: 'python',
-  rs: 'rust',
-  go: 'go', golang: 'go',
-  rb: 'ruby',
-  java: 'java',
-  cs: 'csharp', 'c#': 'csharp',
-  cpp: 'cpp', 'c++': 'cpp', cc: 'cpp',
-  c: 'c',
-  sh: 'bash', bash: 'bash', zsh: 'bash',
-  sql: 'sql',
-  json: 'json',
-  md: 'markdown', markdown: 'markdown',
-  html: 'html',
-  css: 'css',
-  scss: 'scss',
-  yaml: 'yaml', yml: 'yaml',
-  toml: 'toml',
-};
 
 function normaliseLanguage(raw: string): string {
   const lower = raw.toLowerCase().trim();
