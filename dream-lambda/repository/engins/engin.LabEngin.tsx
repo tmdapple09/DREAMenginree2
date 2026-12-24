@@ -35,6 +35,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { toErrorMessage } from '@/utils/index';
+import { newId } from '@/utils/shared';
 
 
 
@@ -300,7 +301,7 @@ export default function LabEngin({ onBack, instanceId: instanceIdProp }: Props) 
   const [collabLabCode, setCollabLabCode] = useState('');
 
   const [instanceId] = useState(
-    () => instanceIdProp ?? (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)),
+    () => instanceIdProp ?? (newId()),
   );
   useEnginCoopSync({
     enginName: 'LabEngin',

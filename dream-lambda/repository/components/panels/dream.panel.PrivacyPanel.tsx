@@ -1,9 +1,10 @@
 'use client';
 
 import { useDreamSystem } from '@/dreamdmbar/runtime/DreamSystemContext';
-import { ArrowLeft, Check, EyeOff, Flag, Loader2, Shield, UserX } from 'lucide-react';
+import { Check, EyeOff, Flag, Loader2, Shield, UserX } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { ToggleButton } from '@/components/ui/dream.ToggleButton';
+import { ArrowButton } from '@/components/panels/dream.ArrowButton';
+import { Toggle } from '@/components/ui/dream.Toggle';
 
 
 
@@ -18,11 +19,6 @@ const DEFAULT: PrivacySettings = {
   showActivityStatus: false, privateByDefault: true, hideConnectorData: true,
 };
 
-function Toggle({ value, onToggle, label }: {value: boolean; onToggle: () => void; label: string}) {
-  return (
-    <ToggleButton value={value} label={label} onToggle={onToggle} />
-  );
-}
 
 export default function PrivacyPanel( ){
   const { openInSurface } = useDreamSystem();
@@ -72,9 +68,7 @@ export default function PrivacyPanel( ){
     <div style={{ paddingBottom: 100 }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 10, background: 'rgba(244,248,253,0.92)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(160,195,240,0.2)', padding: '0 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
-          <button type="button" onClick={() => openInSurface('settings')} style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(160,195,240,0.15)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ArrowLeft size={16} style={{ color: 'var(--de-heading)' }} />
-          </button>
+          <ArrowButton openInSurface={openInSurface} />
           <Shield size={18} style={{ color: '#22c55e' }} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Privacy</span>
           {saved && <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#22c55e' }}><Check size={12} /> Saved</span>}

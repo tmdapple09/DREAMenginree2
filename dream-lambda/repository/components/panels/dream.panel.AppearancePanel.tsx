@@ -5,8 +5,9 @@ import { useTheme } from '@/components/providers/dream.ThemeProvider';
 import { useDreamSystem } from '@/dreamdmbar/runtime/DreamSystemContext';
 import { useCustomizeMode } from '@/components/ui-system/CustomizeModeContext';
 import { DEFAULT_OVERRIDES, THEME_PRESETS } from '@/components/ui-system/theme-engine';
-import { ArrowLeft, Check, RotateCcw } from 'lucide-react';
+import { Check, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 
 
 
@@ -95,9 +96,7 @@ export default function AppearancePanel( ){
       
       <header style={{ position: 'sticky', top: 0, zIndex: 10, background: 'rgba(244,248,253,0.92)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(160,195,240,0.2)', padding: '0 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
-          <button type="button" onClick={() => openInSurface('settings')} style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(160,195,240,0.15)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ArrowLeft size={16} style={{ color: 'var(--de-heading)' }} />
-          </button>
+          <ArrowButton openInSurface={openInSurface} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Theme & Appearance</span>
         </div>
       </header>

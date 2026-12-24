@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import PositionIndicatorToggle from './dream.PositionIndicatorToggle';
-import { ToggleButton } from '@/components/ui/dream.ToggleButton';
+import { Toggle } from '@/components/ui/dream.Toggle';
 
 
 
@@ -27,11 +27,6 @@ const DEFAULT: ControlsSettings = {
   hapticFeedback: false,
 };
 
-function Toggle({ value, onToggle, label }: {value: boolean; onToggle: () => void; label: string}) {
-  return (
-    <ToggleButton value={value} label={label} onToggle={onToggle} />
-  );
-}
 
 export default function ControlsClient( ){
   const [settings, setSettings] = useState<ControlsSettings>(() => {

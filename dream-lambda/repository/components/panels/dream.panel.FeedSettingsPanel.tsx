@@ -8,7 +8,7 @@ import {
 } from '@/dreamr/feed/feedTopics';
 import { Check } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { ToggleButton } from '@/components/ui/dream.ToggleButton';
+import { Toggle } from '@/components/ui/dream.Toggle';
 
 
 
@@ -26,11 +26,6 @@ const DEFAULT_PREFS: FeedPreferences = {
   showEmptyStateGuides: true,
 };
 
-function Toggle({ value, onToggle, label }: {value: boolean; onToggle: () => void; label: string}) {
-  return (
-    <ToggleButton value={value} label={label} onToggle={onToggle} />
-  );
-}
 
 export default function FeedSettingsPanel( ){
   const [prefs, setPrefs] = useState<FeedPreferences>(DEFAULT_PREFS);

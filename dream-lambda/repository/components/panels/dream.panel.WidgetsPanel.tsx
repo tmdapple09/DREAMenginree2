@@ -2,8 +2,9 @@
 
 import DreamWord from '@/components/ui/dream.DreamWord';
 import { useDreamSystem } from '@/dreamdmbar/runtime/DreamSystemContext';
-import { ArrowLeft, Eye, EyeOff, LayoutGrid, Loader2, Pin } from 'lucide-react';
+import { Eye, EyeOff, LayoutGrid, Loader2, Pin } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 
 
 
@@ -50,9 +51,7 @@ export default function WidgetsPanel( ){
     <div style={{ paddingBottom: 100 }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 10, background: 'rgba(244,248,253,0.92)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(160,195,240,0.2)', padding: '0 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
-          <button type="button" onClick={() => openInSurface('settings')} style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(160,195,240,0.15)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ArrowLeft size={16} style={{ color: 'var(--de-heading)' }} />
-          </button>
+          <ArrowButton openInSurface={openInSurface} />
           <LayoutGrid size={18} style={{ color: 'var(--de-accent)' }} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}><DreamWord />s</span>
         </div>

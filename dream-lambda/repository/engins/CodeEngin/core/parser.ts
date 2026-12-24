@@ -56,22 +56,6 @@ function normaliseLanguage(raw: string): string {
 }
 
 
-function extractPythonSymbols(lines: string[]): ParsedSymbol[] {
-  const symbols: ParsedSymbol[] = [];
-  const funcRe   = /^(?:async\s+)?def\s+([A-Za-z_][\w]*)/;
-  const classRe  = /^class\s+([A-Za-z_][\w]*)/;
-  const importRe = /^(?:import|from)\s+(\S+)/;
-
-  lines.forEach((line, i: number) => {
-    const ln = i + 1;
-    const trimmed = line.trimStart();
-    let m: RegExpMatchArray | null;
-    if ((m = trimmed.match(funcRe)))        symbols.push({ kind: 'function', name: m[1], line: ln });
-    else if ((m = trimmed.match(classRe)))  symbols.push({ kind: 'class',    name: m[1], line: ln });
-    else if ((m = trimmed.match(importRe))) symbols.push({ kind: 'import',   name: m[1], line: ln });
-  });
-  return symbols;
-}
 
 
 
@@ -146,26 +130,4 @@ function checkJSON(content: string): ParseError[] {
   }
 }
 
-function checkPythonIndent(lines: string[]): ParseError[] {
-  const warnings: ParseError[] = [];
-  let expectedIndent: number | null = null;
-
-  lines.forEach((line, i: number) => {
-    if (line.trim() === '' || line.trimStart().startsWith('#')) return;
-    const indent = line.length - line.trimStart().length;
-    if (line.trimEnd().endsWith(':')) {
-      expectedIndent = indent + 4;
-    } else if (expectedIndent !== null) {
-      if (indent < expectedIndent && line.trim() !== '') {
-        warnings.push({
-          line: i + 1, col: 1,
-          message: `Possible indentation issue — expected ≥${expectedIndent} spaces`,
-          severity: 'warning',
-        });
-      }
-      expectedIndent = null;
-    }
-  });
-  return warnings;
-}
 

@@ -30,6 +30,7 @@ import React, {
     useRef,
     useState,
 } from 'react';
+import { newId } from '@/utils/shared';
 
 export interface CursorPosition {
   peerId: string;
@@ -87,9 +88,7 @@ export function SharedDreamProvider({
     let activeSession: CollabSession | null = null;
 
     const id = propChannelId ?? (
-      typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : Math.random().toString(36).slice(2)
+      newId()
     );
 
     const urlChannelId =

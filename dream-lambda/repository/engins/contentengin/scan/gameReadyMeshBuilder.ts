@@ -14,6 +14,7 @@ import {
   type IntrinsicAssetScanOptions,
   type IntrinsicAssetScanReport,
 } from './intrinsicAssetScanner';
+import { cross } from '@/engins/isosurfaceDualContouring';
 
 export interface GameReadyCollisionProxy {
   readonly kind: 'box-and-sphere';
@@ -74,7 +75,6 @@ interface BoundsResult {
 }
 
 const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
-const cross = (a: Vec3, b: Vec3): Vec3 => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
 const area2 = (a: Vec3, b: Vec3, c: Vec3): number => Math.hypot(...Object.values(cross(sub(b, a), sub(c, a)))) / 2;
 const edgeKey = (a: number, b: number): string => a < b ? `${a}:${b}` : `${b}:${a}`;
 const faceKey = (a: number, b: number, c: number): string => [a, b, c].sort((left, right) => left - right).join(':');

@@ -3,6 +3,7 @@ import { safeGetUser } from '@/supabase/client/safeGetUser';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { toErrorMessage } from '@/utils/index';
+import { unauthorizedResponse } from '@/utils/unauthorizedResponse';
 
 const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_STACK_LENGTH = 8_000;
@@ -10,7 +11,7 @@ const MAX_METADATA_BYTES = 12_000;
 
 async function assertAdmin(supabase: Awaited<ReturnType<typeof createServerClient>>): Promise<NextResponse | null> {
   const user = await safeGetUser(supabase);
-  if (!user) return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+  if (!user) return unauthorizedResponse();
 
   const { data: isAdmin, error } = await supabase.rpc('is_admin');
   if (error) return NextResponse.json({ ok: false, error: toErrorMessage(error) }, { status: 500 });

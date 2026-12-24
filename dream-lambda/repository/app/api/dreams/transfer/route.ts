@@ -3,6 +3,7 @@ import { safeGetUser } from '@/supabase/client/safeGetUser';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { toErrorMessage } from '@/utils/index';
+import { unauthorizedResponse } from '@/utils/unauthorizedResponse';
 
 const SURFACE = {
   HOME: 0,
@@ -13,7 +14,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const supabase = await createServerClient();
   const user = await safeGetUser(supabase);
   if (!user) {
-    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+    return unauthorizedResponse();
   }
 
   interface TransferBody {

@@ -2,6 +2,7 @@ import { createServerClient } from '@/supabase/server/serverClient';
 import { safeGetUser } from '@/supabase/client/safeGetUser';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
+import { unauthorizedResponse } from '@/utils/unauthorizedResponse';
 
 
 
@@ -19,7 +20,7 @@ export async function DELETE(
   const user = await safeGetUser(supabase);
 
   if (!user) {
-    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+    return unauthorizedResponse();
   }
 
   const db = supabase as SupabaseClient;

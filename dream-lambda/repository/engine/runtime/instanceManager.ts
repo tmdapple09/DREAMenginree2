@@ -2,6 +2,7 @@ import type { RuntimeChannel } from '@/engine/runtime/runtimeChannel';
 import { createLocalChannel, createRuntimeChannel } from '@/engine/runtime/runtimeChannel';
 import type { RuntimeId } from '@/types/module-manifest';
 import { create } from 'zustand';
+import { newId } from '@/utils/shared';
 
 
 
@@ -253,13 +254,9 @@ export function spawnDualInstances(
   regionB: RuntimeId,
 ): [EnginInstance, EnginInstance] {
   const idA =
-    typeof crypto !== 'undefined' && crypto.randomUUID
-      ? crypto.randomUUID()
-      : Math.random().toString(36).slice(2);
+    newId();
   const idB =
-    typeof crypto !== 'undefined' && crypto.randomUUID
-      ? crypto.randomUUID()
-      : Math.random().toString(36).slice(2);
+    newId();
 
   const { spawn } = useInstanceManager.getState();
   const a = spawn(enginName, idA, regionA, 'solo');

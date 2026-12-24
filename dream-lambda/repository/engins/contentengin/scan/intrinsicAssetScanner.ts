@@ -2,6 +2,7 @@ import type { Mesh, Vec3 } from '@/engins/isosurfaceDualContouring';
 import { computeIndexedGeometryDigest, digestObject } from '@/engins/gameReadyIntegrity';
 import type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
 import { sumOf } from '@/utils/shared';
+import { cross } from '@/engins/isosurfaceDualContouring';
 export type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
 
 export const CONTENTENGIN_SCAN_VERSION = '2026.07.20-intrinsic-similarity-v2';
@@ -167,7 +168,6 @@ const add = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + 
 const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 const mul = (value: Vec3, scalar: number): Vec3 => ({ x: value.x * scalar, y: value.y * scalar, z: value.z * scalar });
 const dot = (a: Vec3, b: Vec3): number => a.x * b.x + a.y * b.y + a.z * b.z;
-const cross = (a: Vec3, b: Vec3): Vec3 => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
 const length = (value: Vec3): number => Math.hypot(value.x, value.y, value.z);
 const normalize = (value: Vec3): Vec3 => { const magnitude = length(value); return magnitude <= 1e-12 ? { x: 0, y: 1, z: 0 } : mul(value, 1 / magnitude); };
 

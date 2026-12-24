@@ -8,3 +8,9 @@ export function messageOf(error: unknown) {
 }
 
 export const capsTextStyle: CSSProperties = { fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' };
+
+export function newId() {
+  return typeof crypto !== 'undefined' && crypto.randomUUID
+  ? crypto.randomUUID()
+  : Math.random().toString(36).slice(2);
+}

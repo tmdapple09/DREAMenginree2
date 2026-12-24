@@ -23,10 +23,10 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 307,
+  "surface": 310,
   "route-surface": 277,
   "dreamsurface": 15,
-  "engin": 277,
+  "engin": 278,
   "engine-ruleset": 0,
   "dreamr": 4,
   "dreamdmbar": 16,
@@ -391,10 +391,10 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 307,
+    "surface": 310,
     "route-surface": 277,
     "dreamsurface": 15,
-    "engin": 277,
+    "engin": 278,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -3513,6 +3513,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/panels/dream.ArrowButton",
+      "slot": "surface",
+      "path": "components/panels/dream.ArrowButton.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/panels/dream.panel.AlgorithmPanel",
       "slot": "surface",
       "path": "components/panels/dream.panel.AlgorithmPanel.tsx",
@@ -3600,6 +3606,12 @@ export const osArchitectureStageEntries = {
       "id": "components/panels/panelTypes",
       "slot": "surface",
       "path": "components/panels/panelTypes.ts",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/panels/shared",
+      "slot": "surface",
+      "path": "components/panels/shared.ts",
       "engine": "Universal"
     },
     {
@@ -3822,6 +3834,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.SocialShareSheet",
       "slot": "surface",
       "path": "components/ui/dream.SocialShareSheet.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.Toggle",
+      "slot": "surface",
+      "path": "components/ui/dream.Toggle.tsx",
       "engine": "Universal"
     },
     {
@@ -6032,6 +6050,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "engins/useAgentSession",
+      "slot": "engin",
+      "path": "engins/useAgentSession.ts",
+      "engine": "Universal"
+    },
+    {
       "id": "public/cartridges/mad-maxi/MANIFEST",
       "slot": "cartridge",
       "path": "public/cartridges/mad-maxi/MANIFEST.json",
@@ -6551,10 +6575,10 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 307 |
+| surface | 310 |
 | route-surface | 277 |
 | dreamsurface | 15 |
-| engin | 277 |
+| engin | 278 |
 | engine-ruleset | 0 |
 | dreamr | 4 |
 | dreamdmbar | 16 |

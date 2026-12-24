@@ -278,6 +278,7 @@ export const engins = {
   "engins/starmakerengin/music/starmakerArrangement": () => import("@/engins/starmakerengin/music/starmakerArrangement"),
   "engins/starmakerengin/music/starmakerDaw": () => import("@/engins/starmakerengin/music/starmakerDaw"),
   "engins/starmakerengin/music/wasmAudioBridge": () => import("@/engins/starmakerengin/music/wasmAudioBridge"),
+  "engins/useAgentSession": () => import("@/engins/useAgentSession"),
 };
 
 export type EnginsMap = typeof engins;

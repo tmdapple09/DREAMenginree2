@@ -82,6 +82,7 @@ import {
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
+import { newId } from '@/utils/shared';
 
 
 
@@ -215,9 +216,7 @@ export default function StarMakerEngin({ onBack, instanceId: instanceIdProp }: P
 
   const [instanceId] = useState(
     () => instanceIdProp ?? (
-      typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : Math.random().toString(36).slice(2)
+      newId()
     ),
   );
 

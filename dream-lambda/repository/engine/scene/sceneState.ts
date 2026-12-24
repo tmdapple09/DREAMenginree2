@@ -8,6 +8,7 @@ import {
     type SceneObject,
     type SceneSnapshot,
 } from '@/engine/offline/offlineCache';
+export { createAutoSave } from '@/engine/createAutoSave';
 
 
 
@@ -104,32 +105,5 @@ export function scenesAreDifferent(
 }
 
 
-export function createAutoSave(sceneId: string, intervalMs = 2000 ){
-  let lastSnapshot: SceneSnapshot | null = null;
-  let pending: SceneSnapshot | null = null;
-  let timer: ReturnType<typeof setTimeout> | null = null;
-
-  const flush = () => {
-    if (pending && (!lastSnapshot || scenesAreDifferent(lastSnapshot, pending))) {
-      lastSnapshot = pending;
-      void persistScene(sceneId, pending);
-    }
-    pending = null;
-    if (timer !== null) {
-      clearTimeout(timer);
-      timer = null;
-    }
-  };
-
-  const save = (snapshot: SceneSnapshot) => {
-    pending = snapshot;
-    if (timer === null) {
-      timer = setTimeout(flush, intervalMs);
-    }
-  };
-
-  save.flush = flush;
-  return save;
-}
 
 export type { CachedScene, SceneObject, SceneSnapshot };

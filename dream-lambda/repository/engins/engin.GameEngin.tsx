@@ -80,6 +80,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArtifactSlot } from '@/engins/forgeengin/enginpipe/index';
 import { toErrorMessage } from '@/utils/index';
 import { dispatchRenderHandoff } from '@/engins/renderengin';
+import { newId } from '@/utils/shared';
 
 
 
@@ -298,7 +299,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
   const [avatarDataUrl, setAvatarDataUrl] = useState<string | null>(null);
 
   const [instanceId] = useState(
-    () => instanceIdProp ?? (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)),
+    () => instanceIdProp ?? (newId()),
   );
   const [coopActive, setCoopActive] = useState(false);
   const sharedChannel = useSharedEnginChannel({

@@ -2,9 +2,10 @@
 
 import PositionIndicatorToggle from '@/app/settings/controls/dream.PositionIndicatorToggle';
 import { useDreamSystem } from '@/dreamdmbar/runtime/DreamSystemContext';
-import { ArrowLeft, Check, Sliders } from 'lucide-react';
+import { Check, Sliders } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { ToggleButton } from '@/components/ui/dream.ToggleButton';
+import { ArrowButton } from '@/components/panels/dream.ArrowButton';
+import { Toggle } from '@/components/ui/dream.Toggle';
 
 
 
@@ -18,11 +19,6 @@ const DEFAULT: ControlsSettings = {
   dragToLock: true, showLockHint: true, persistPositions: true, hapticFeedback: false,
 };
 
-function Toggle({ value, onToggle, label }: {value: boolean; onToggle: () => void; label: string}) {
-  return (
-    <ToggleButton value={value} label={label} onToggle={onToggle} />
-  );
-}
 
 export default function ControlsPanel( ){
   const { openInSurface } = useDreamSystem();
@@ -53,9 +49,7 @@ export default function ControlsPanel( ){
     <div style={{ paddingBottom: 100 }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 10, background: 'rgba(244,248,253,0.92)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(160,195,240,0.2)', padding: '0 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 52 }}>
-          <button type="button" onClick={() => openInSurface('settings')} style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(160,195,240,0.15)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ArrowLeft size={16} style={{ color: 'var(--de-heading)' }} />
-          </button>
+          <ArrowButton openInSurface={openInSurface} />
           <Sliders size={18} style={{ color: 'var(--de-accent)' }} />
           <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--de-heading)' }}>Controls</span>
           {saved && <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'var(--de-accent)' }}><Check size={12} /> Saved</span>}

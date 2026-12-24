@@ -5360,5 +5360,15 @@
   "D5359": "capsTextStyle",
   "D5360": "extractGoSymbols",
   "D5361": "extractTSSymbols",
-  "D5362": "extractRustSymbols"
+  "D5362": "extractRustSymbols",
+  "D5363": "cross",
+  "D5364": "newId",
+  "D5365": "Toggle",
+  "D5366": "stableJson",
+  "D5367": "ArrowButton",
+  "D5368": "buttonStyle",
+  "D5369": "runtimeLoadOf",
+  "D5370": "checkPythonIndent",
+  "D5371": "extractPythonSymbols",
+  "D5372": "unauthorizedResponse"
 }

@@ -12,6 +12,7 @@ import {
   type DomainCapability,
 } from '@/engine/engin-runtime/EnginCapabilities';
 import type { RuntimeWorld } from '@/engine/runtime/dualRuntime';
+import { stableJson as stableSerialize } from '@/engine/shared';
 
 export type { DomainObject, DomainVisibility, JsonObject, JsonValue };
 
@@ -335,15 +336,6 @@ function toJsonValue(value: unknown): JsonValue {
   return null;
 }
 
-function stableSerialize(value: JsonValue): string {
-  if (value === null) return 'null';
-  if (typeof value === 'string') return JSON.stringify(value);
-  if (typeof value === 'number') return Number.isFinite(value) ? String(value) : 'null';
-  if (typeof value === 'boolean') return value ? 'true' : 'false';
-  if (Array.isArray(value)) return `[${value.map(stableSerialize).join(',')}]`;
-  const objectValue = value as JsonObject;
-  return `{${Object.keys(objectValue).sort().map((key) => `${JSON.stringify(key)}:${stableSerialize(objectValue[key] ?? null)}`).join(',')}}`;
-}
 
 function stableChecksum(value: JsonValue): string {
   const text = stableSerialize(value);

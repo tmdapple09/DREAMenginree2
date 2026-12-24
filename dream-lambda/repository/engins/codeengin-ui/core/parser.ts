@@ -76,7 +76,7 @@ export function extractTSSymbols(lines: string[]): ParsedSymbol[] {
   return symbols;
 }
 
-function extractPythonSymbols(lines: string[]): ParsedSymbol[] {
+export function extractPythonSymbols(lines: string[]): ParsedSymbol[] {
   const symbols: ParsedSymbol[] = [];
   const funcRe   = /^(?:async\s+)?def\s+([A-Za-z_][\w]*)/;
   const classRe  = /^class\s+([A-Za-z_][\w]*)/;
@@ -209,7 +209,7 @@ function checkJSON(content: string): ParseError[] {
   }
 }
 
-function checkPythonIndent(lines: string[]): ParseError[] {
+export function checkPythonIndent(lines: string[]): ParseError[] {
   const warnings: ParseError[] = [];
   let expectedIndent: number | null = null;
 

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-24T22:37:57.290Z",
+  "generatedAt": "2026-12-24T22:41:43.185Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 307,
+    "surface": 310,
     "route-surface": 277,
     "dreamsurface": 15,
-    "engin": 277,
+    "engin": 278,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -4869,6 +4869,15 @@
       ]
     },
     {
+      "id": "components/panels/dream.ArrowButton",
+      "slot": "surface",
+      "path": "components/panels/dream.ArrowButton.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ArrowButton"
+      ]
+    },
+    {
       "id": "components/panels/dream.panel.AlgorithmPanel",
       "slot": "surface",
       "path": "components/panels/dream.panel.AlgorithmPanel.tsx",
@@ -5003,6 +5012,15 @@
         "PANEL_META",
         "PanelMeta",
         "SystemPanelId"
+      ]
+    },
+    {
+      "id": "components/panels/shared",
+      "slot": "surface",
+      "path": "components/panels/shared.ts",
+      "engine": "Universal",
+      "exports": [
+        "buttonStyle"
       ]
     },
     {
@@ -5424,6 +5442,15 @@
       "engine": "Universal",
       "exports": [
         "default"
+      ]
+    },
+    {
+      "id": "components/ui/dream.Toggle",
+      "slot": "surface",
+      "path": "components/ui/dream.Toggle.tsx",
+      "engine": "Universal",
+      "exports": [
+        "Toggle"
       ]
     },
     {
@@ -6454,7 +6481,9 @@
       "path": "engins/codeengin-ui/core/parser.ts",
       "engine": "CodeEngin",
       "exports": [
+        "checkPythonIndent",
         "extractGoSymbols",
+        "extractPythonSymbols",
         "extractRustSymbols",
         "extractTSSymbols",
         "parseCode",
@@ -9505,6 +9534,7 @@
         "createSphereSDF",
         "createTerrainCaveSDF",
         "createTorusSDF",
+        "cross",
         "DEFAULT_MOBILE_DUAL_CONTOURING_SETTINGS",
         "DualContouringSettings",
         "estimateIsoSurfaceMemoryBytes",
@@ -10573,6 +10603,15 @@
       "engine": "Universal",
       "exports": [
         "WasmAudioBridge"
+      ]
+    },
+    {
+      "id": "engins/useAgentSession",
+      "slot": "engin",
+      "path": "engins/useAgentSession.ts",
+      "engine": "Universal",
+      "exports": [
+        "useAgentSession"
       ]
     },
     {

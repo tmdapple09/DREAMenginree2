@@ -19,6 +19,7 @@ import { safeGetUser } from '@/supabase/client/safeGetUser';
 import { ArrowLeft, BarChart2, BookOpen, DollarSign, Eye, FlaskConical, Layers, Megaphone, Minus, Palette, TrendingDown, TrendingUp, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { newId } from '@/utils/shared';
 
 
 
@@ -76,7 +77,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
   const sharedAnalytics = useSharedDream(sharedAnalyticsActive ? sharedAnalyticsId : '');
 
   const [instanceId] = useState(
-    () => instanceIdProp ?? (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)),
+    () => instanceIdProp ?? (newId()),
   );
   useEnginCoopSync({
     enginName: 'BrandingEngin',
