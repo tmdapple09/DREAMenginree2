@@ -11,12 +11,13 @@ import AuthenticatedPageHeader from '@/components/ui/dream.AuthenticatedPageHead
 import AutoOpenGameEngin from '@/engins/autoopen/dream.AutoOpenGameEngin';
 import { buildLoginRedirectPath } from '@/supabase/auth/nextRedirect';
 import { buildGameLaunchHref } from '@/engins/gameengin/games/navigation';
-import { GAME_QUALITY_PILLARS } from '@/engins/gameengin/games/quality-plan';
 import dynamic from 'next/dynamic';
 import { connection } from 'next/server';
 import { dimTextStyle } from '@/utils/shared';
 import { SparklesBox } from '@/components/ui/dream.SparklesBox';
 import { SparklesCard } from '@/components/ui/dream.SparklesCard';
+import { HeadingBox } from '@/components/ui/dream.HeadingBox';
+import { cardFor } from '@/components/ui/dream.cardFor';
 
 
 
@@ -147,13 +148,7 @@ export default async function GamesDaydreamPage(props?: GamesDaydreamPageProps )
                   <p style={{ fontSize: 13, color: 'var(--de-text-dim)', lineHeight: 1.7, maxWidth: 700, marginTop: 10 }}>
                     This surface is the calm overview of the game system. The library explains what each route does, while GameEngin handles fullscreen, saved sessions, controller handoff, and the universal HUD.
                   </p>
-                  <div className="flex flex-wrap gap-2" style={{ marginTop: 12 }}>
-                    {GAME_QUALITY_PILLARS.slice(0, 4).map((pillar) => (
-                      <span key={pillar.id} style={{ fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 999, background: 'rgba(255,255,255,0.56)', color: 'var(--de-accent)', border: '1px solid rgba(42,138,184,0.18)' }}>
-                        {pillar.title}
-                      </span>
-                    ))}
-                  </div>
+                  <HeadingBox />
                 </div>
 
                 <SparklesCard />
@@ -254,14 +249,7 @@ export default async function GamesDaydreamPage(props?: GamesDaydreamPageProps )
                   <span className="de-widget-title ml-2">System Readout</span>
                 </div>
                 <div className="de-widget-body" style={{ display: 'grid', gap: 10 }}>
-                  {SYSTEM_READOUT.map((item) => (
-                    <div key={item.title} style={{ borderRadius: 14, padding: '12px 14px', background: 'rgba(255,255,255,0.44)', border: `1px solid ${item.tone}26` }}>
-                      <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: item.tone, marginBottom: 6 }}>
-                        {item.title}
-                      </div>
-                      <div style={{ fontSize: 12, lineHeight: 1.65, color: 'var(--de-text-dim)' }}>{item.detail}</div>
-                    </div>
-                  ))}
+                  {SYSTEM_READOUT.map(cardFor())}
                 </div>
               </div>
 

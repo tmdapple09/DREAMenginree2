@@ -3,6 +3,7 @@
 import { cn } from '@/utils/index';
 import { motion } from 'framer-motion';
 import { ReactNode, useRef } from 'react';
+import { onEnter } from '@/utils/shared';
 
 interface DreamWidgetProps {
   type?: string;
@@ -55,7 +56,7 @@ export default function DreamWidget({
         onClick={onOpen}
         role={onOpen ? 'button' : undefined}
         tabIndex={onOpen ? 0 : undefined}
-        onKeyDown={onOpen ? (e) => e.key === 'Enter' && onOpen() : undefined}
+        onKeyDown={onOpen ? onEnter(onOpen) : undefined}
       >
         {icon && (
           <div className="w-10 h-10 flex items-center justify-center text-de-sky/30 mb-2">
@@ -82,7 +83,7 @@ export default function DreamWidget({
       onPointerLeave={cancelLongPress}
       role={onOpen ? 'button' : undefined}
       tabIndex={onOpen ? 0 : undefined}
-      onKeyDown={onOpen ? (e) => e.key === 'Enter' && onOpen() : undefined}
+      onKeyDown={onOpen ? onEnter(onOpen) : undefined}
     >
       
       <div className="absolute inset-0 bg-gradient-to-br from-de-sky/5 via-transparent to-de-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl" />

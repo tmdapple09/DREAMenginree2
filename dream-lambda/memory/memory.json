@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 123,
+ "rounds": 124,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -54,7 +54,11 @@
   "share FEATURES de80bf882c7f64c2": "leans on something private",
   "fold 1e39873f11039fda": "leans on a private type",
   "fold 3a7ee0d3eda68b4e": "too many kinds of input",
-  "fold 306e320575ed7073": "leans on a private type"
+  "fold 306e320575ed7073": "leans on a private type",
+  "fold e4880b969b2cd18b": "too many kinds of input",
+  "fold 47fe93d05bce52e0": "each one is kept apart by a key",
+  "fold d28c014412dee0a3": "leans on a private type",
+  "fold 8dee3c9d14c434fc": "leans on a private type"
  },
  "jobs": {
   "write": {
@@ -66,32 +70,32 @@
    "kept": 23
   },
   "share component": {
-   "tried": 3,
-   "kept": 3
+   "tried": 4,
+   "kept": 4
   },
   "share function": {
-   "tried": 16,
-   "kept": 16
+   "tried": 18,
+   "kept": 18
   },
   "fold jsx": {
-   "tried": 20,
-   "kept": 20
+   "tried": 21,
+   "kept": 21
   },
   "fold sum": {
-   "tried": 18,
-   "kept": 16
+   "tried": 19,
+   "kept": 17
   },
   "fold style": {
-   "tried": 20,
-   "kept": 20
+   "tried": 24,
+   "kept": 24
   },
   "share hook": {
    "tried": 1,
    "kept": 1
   },
   "fold handler": {
-   "tried": 3,
-   "kept": 2
+   "tried": 6,
+   "kept": 5
   },
   "share value": {
    "tried": 3,
@@ -211,6 +215,18 @@
    ],
    "asked": 55,
    "size": 721178
+  },
+  {
+   "round": 124,
+   "first": 0.4893,
+   "ten": 0.9085,
+   "bits": 2.9596,
+   "kept": 12,
+   "grew": [
+    "the file it is in → the folder → files in that folder → the parts in there"
+   ],
+   "asked": 55,
+   "size": 720730
   }
  ],
  "made": [
@@ -1214,6 +1230,138 @@
    "files": [
     "engins/isosurfaceAssetPipeline.ts"
    ]
+  },
+  {
+   "round": 124,
+   "how": "fold c8fb88b4fe260bd0",
+   "what": "Wrote `glassRaisedCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 4 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/auth/reset-password/page.tsx",
+    "app/auth/update-password/page.tsx",
+    "app/join/page.tsx",
+    "app/login/page.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "share normalizeQuat ee19cfedeb039171",
+   "what": "`normalizeQuat` was written out 2 times. Now it is written once, in `engins/renderengin/shared.ts`.",
+   "files": [
+    "engins/renderengin/shared.ts",
+    "engins/renderengin/advancedRendering.ts",
+    "engins/renderengin/animation.ts"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold a3930408e351bc07",
+   "what": "Wrote `boldSmallCardStyle` in `utils/shared.ts`. The same code was written out in 3 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/edit-profiledream/page.tsx",
+    "components/panels/dream.panel.ProfilePanel.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "share runtimeNowMs 42e38bf6acf7faa8",
+   "what": "`performanceNow` was written out 3 times. Now it is written once, in `engine/engin-runtime/HotRuntime.ts`.",
+   "files": [
+    "engine/engin-runtime/HotRuntime.ts",
+    "engine/engin-runtime/EnginDomainCores.ts",
+    "engine/engin-runtime/EnginPerformanceProbe.ts"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold 8be5521e3507cc8d",
+   "what": "Wrote `boldTinyCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 2 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "daydreams/code/page.tsx",
+    "engins/engin.GameEngin.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold ffaa4c3d3140b11b",
+   "what": "Wrote `HeadingBox` in `components/ui/dream.HeadingBox.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.HeadingBox.tsx",
+    "app/daydream/games/page.tsx",
+    "daydreams/games/page.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold fe18a409e379d424",
+   "what": "Wrote `buttonFor` in `dreamdmbar/dreamsurface.dreamdmbar.tsx`. The same code was written out in 2 places in one file; they all use it now.",
+   "files": [
+    "dreamdmbar/dreamsurface.dreamdmbar.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold c3a8e1f5d9f523cd",
+   "what": "Wrote `onEnter` in `utils/shared.ts`. The same code was written out in 13 places in 10 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "components/dream.AIAssistant.tsx",
+    "components/dream.DrEamsVoiceAssistant.tsx",
+    "components/dreams/dream.widget.SuperDreamWidget.tsx",
+    "components/engines/create/panels/dream.panel.CalendarPanel.tsx",
+    "components/engines/create/panels/dream.panel.QueuePanel.tsx",
+    "components/home/dream.widget.DreamWidget.tsx",
+    "engins/CodeEngin/modules/ai-co-pilot/dream.panel.AgentPanel.tsx",
+    "engins/codeengin-ui/modules/ai-co-pilot/dream.panel.AgentPanel.tsx",
+    "engins/dream.ForgeEngin.tsx",
+    "engins/engin.BrandingEngin.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "share AgentPanel 1c36e7626637ed12",
+   "what": "`AgentPanel` was written out 2 times. Now it is written once, in `engins/AgentPanel.tsx`.",
+   "files": [
+    "engins/AgentPanel.tsx",
+    "engins/CodeEngin/modules/ai-co-pilot/dream.panel.AgentPanel.tsx",
+    "engins/codeengin-ui/modules/ai-co-pilot/dream.panel.AgentPanel.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold 763c24d31bf5af19",
+   "what": "Wrote `cardFor` in `components/ui/dream.cardFor.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.cardFor.tsx",
+    "app/daydream/games/page.tsx",
+    "daydreams/games/page.tsx"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold ccf722fb2c6291ec",
+   "what": "Wrote `dotOf` in `utils/shared.ts`. The same code was written out in 5 places in 5 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "engine/navigation/manifold.ts",
+    "engins/contentengin/AssetViewport.tsx",
+    "engins/contentengin/scan/intrinsicAssetScanner.ts",
+    "engins/isosurfaceAssetPipeline.ts",
+    "engins/isosurfaceDualContouring.ts"
+   ]
+  },
+  {
+   "round": 124,
+   "how": "fold b06c9d9c36792f03",
+   "what": "Wrote `labCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 2 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/daydream/lab/page.tsx",
+    "daydreams/lab/page.tsx"
+   ]
   }
  ],
  "grown": [
@@ -1290,6 +1438,12 @@
    "file",
    "file leans on file",
    "file holds part"
+  ],
+  [
+   "file",
+   "file is in folder",
+   "folder holds file",
+   "file holds part"
   ]
  ],
  "neurons_refused": {
@@ -1298,7 +1452,7 @@
   "file > file leans on file > file leaned on by file > file holds part": 1
  },
  "known": {
-  "print": "f4f2e108170919a5",
+  "print": "b7d5d287e70429a8",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -1317,16 +1471,16 @@
   ]
  },
  "built": {
-  "print": "f4f2e108170919a5",
+  "print": "b7d5d287e70429a8",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 520,
+ "tick": 560,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 520
+ "tick16": 560
 }

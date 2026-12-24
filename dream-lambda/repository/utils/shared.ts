@@ -3,6 +3,7 @@ import type { DaydreamWidget } from '@/components/daydream/dream.shell.DaydreamS
 import type { PointerEventHandler } from 'react';
 import type { Vector3 } from '@/engine/navigation/manifold';
 import type { Widget } from '@/components/profile/dream.widget.ProfileWidgetGrid';
+import type { KeyboardEventHandler } from 'react';
 export function sumOf(values: readonly number[]) {
   return values.reduce((sum, value) => sum + value, 0);
 }
@@ -160,5 +161,41 @@ export function crossOf(v1: Vector3, v2: Vector3): Vector3 {
     x: v1.y * v2.z - v1.z * v2.y,
     y: v1.z * v2.x - v1.x * v2.z,
     z: v1.x * v2.y - v1.y * v2.x,
+  };
+}
+
+export const glassRaisedCardStyle: CSSProperties = {
+  background: 'rgba(255,255,255,0.05)',
+  backdropFilter: 'blur(40px) saturate(170%)',
+  WebkitBackdropFilter: 'blur(40px) saturate(170%)',
+  border: '1px solid rgba(255,255,255,0.12)',
+  borderRadius: 24,
+  boxShadow: '0 8px 56px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.10)',
+  overflow: 'hidden',
+  position: 'relative',
+};
+
+export const boldSmallCardStyle: CSSProperties = { margin: '12px 16px 0', padding: '10px 14px', borderRadius: 12,
+background: 'rgba(200,152,26,0.10)', border: '1px solid rgba(200,152,26,0.30)',
+color: '#a07828', fontSize: 13, fontWeight: 600,
+display: 'flex', alignItems: 'center', gap: 8 };
+
+export const boldTinyCardStyle: CSSProperties = { marginLeft: 'auto', fontSize: 10, color: '#22c55e', background: 'rgba(34,197,94,0.1)', padding: '2px 7px', borderRadius: 5, fontWeight: 700 };
+
+export function onEnter(handleSend: () => void): KeyboardEventHandler<HTMLInputElement> {
+  return (e) => e.key === 'Enter' && handleSend();
+}
+
+export function dotOf(v1: Vector3, v2: Vector3) {
+  return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
+}
+
+export function labCardStyle(s: { name: string; emoji: string; color: string; } | { label: string; val: string; color: string; }): CSSProperties {
+  return {
+    padding: "8px 6px",
+    borderRadius: 9,
+    background: `${s.color}0e`,
+    border: `1px solid ${s.color}25`,
+    textAlign: "center",
   };
 }

@@ -4,6 +4,7 @@ import { DREAM_WINDOW_STATES } from '@/engine/dream-window/DreamWindowLifecycle'
 import { useDreamWindowActions } from '@/engine/dream-window/useDreamWindowActions';
 import type { CreateDreamWindowBody, DreamWindowRecord } from '@/types/dream-window';
 import { useCallback, useMemo, useState } from 'react';
+import { onEnter } from '@/utils/shared';
 
 
 
@@ -298,7 +299,7 @@ export default function SuperDreamWidget({
               color: 'var(--de-text)',
               fontSize: 13,
             }}
-            onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
+            onKeyDown={onEnter(handleAdd)}
           />
           <button
             type="button"

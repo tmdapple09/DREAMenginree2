@@ -11,6 +11,7 @@ import { connection } from 'next/server';
 import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import { cardStyle } from '@/utils/shared';
+import { labCardStyle } from '@/utils/shared';
 
 export const metadata = { title: 'Lab Daydream – Dreamengin', description: 'Experiments, prototypes, simulations, and models.' };
 
@@ -135,7 +136,7 @@ export default async function LabDaydreamPage( ){
                   { name: 'Quantum',  emoji: '🔬', color: '#8b5cf6' },
                   { name: 'Neural',   emoji: '🧠', color: '#ec4899' },
                 ].map((s) => (
-                  <div key={s.name} style={{ padding: '8px 6px', borderRadius: 9, background: `${s.color}0e`, border: `1px solid ${s.color}25`, textAlign: 'center' }}>
+                  <div key={s.name} style={labCardStyle(s)}>
                     <div style={{ fontSize: 18 }}>{s.emoji}</div>
                     <div style={{ fontSize: 9, color: 'var(--de-text-dim)', marginTop: 3 }}>{s.name}</div>
                   </div>
@@ -197,7 +198,7 @@ export default async function LabDaydreamPage( ){
                   { label: 'Passes',  val: '4',  color: '#0ea5e9' },
                   { label: 'FPS',     val: '60', color: '#22c55e' },
                 ].map((m) => (
-                  <div key={m.label} style={{ padding: '8px 6px', borderRadius: 9, background: `${m.color}0e`, border: `1px solid ${m.color}25`, textAlign: 'center' }}>
+                  <div key={m.label} style={labCardStyle(m)}>
                     <div style={{ fontSize: 16, fontWeight: 800, color: m.color }}>{m.val}</div>
                     <div style={{ fontSize: 9, color: 'var(--de-text-dim)', marginTop: 2 }}>{m.label}</div>
                   </div>

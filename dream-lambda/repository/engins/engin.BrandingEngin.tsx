@@ -22,6 +22,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { newId } from '@/utils/shared';
 import { targetHandler } from '@/utils/shared';
 import type { CSSProperties } from 'react';
+import { onEnter } from '@/utils/shared';
 
 
 
@@ -731,7 +732,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 placeholder="New segment name…"
                 value={newSegName}
                 onChange={e => setNewSegName(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handleCreateSegment()}
+                onKeyDown={onEnter(handleCreateSegment)}
                 aria-label="New audience segment name"
                 style={{
                   flex: 1, padding: '8px 12px', borderRadius: 9, fontSize: 12,
@@ -766,7 +767,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 placeholder="Enter topic for on-brand copy…"
                 value={voicePrompt}
                 onChange={e => setVoicePrompt(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handleVoiceGenerate()}
+                onKeyDown={onEnter(handleVoiceGenerate)}
                 aria-label="Topic for brand voice generation"
                 style={{
                   flex: 1, padding: '8px 12px', borderRadius: 9, fontSize: 12,
@@ -844,7 +845,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 placeholder="@handle to watch…"
                 value={watchHandle}
                 onChange={e => setWatchHandle(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handleAddCompetitor()}
+                onKeyDown={onEnter(handleAddCompetitor)}
                 aria-label="Competitor handle to watch"
                 style={{
                   flex: 1, padding: '8px 12px', borderRadius: 9, fontSize: 12,

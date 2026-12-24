@@ -5410,5 +5410,15 @@
   "D5409": "settledOf",
   "D5410": "SparklesCard",
   "D5411": "linkCardStyle",
-  "D5412": "messageResponse"
+  "D5412": "messageResponse",
+  "D5413": "dotOf",
+  "D5414": "cardFor",
+  "D5415": "onEnter",
+  "D5416": "HeadingBox",
+  "D5417": "labCardStyle",
+  "D5418": "normalizeQuat",
+  "D5419": "performanceNow",
+  "D5420": "boldTinyCardStyle",
+  "D5421": "boldSmallCardStyle",
+  "D5422": "glassRaisedCardStyle"
 }

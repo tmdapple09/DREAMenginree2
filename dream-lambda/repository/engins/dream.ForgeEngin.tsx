@@ -78,6 +78,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { rowStyle } from '@/engins/shared';
 import { enginRowStyle } from '@/utils/shared';
+import { onEnter } from '@/utils/shared';
 
 
 
@@ -813,7 +814,7 @@ export default function ForgeEngin({ onBack }: Props) {
                 type="text"
                 value={goalInput}
                 onChange={e => setGoalInput(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handleGoalSubmit()}
+                onKeyDown={onEnter(handleGoalSubmit)}
                 placeholder="e.g. Make a game with music and publish it"
                 style={{
                   flex: 1,

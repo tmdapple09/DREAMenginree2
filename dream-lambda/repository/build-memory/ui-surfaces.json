@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:03:19.744Z",
+  "generated_at": "2026-12-24T23:08:02.402Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 124,
   "surfaces": [
@@ -298,16 +298,16 @@
           "from": "@/engins/gameengin/games/navigation"
         },
         {
-          "name": "GAME_QUALITY_PILLARS",
-          "from": "@/engins/gameengin/games/quality-plan"
-        },
-        {
           "name": "SparklesBox",
           "from": "@/components/ui/dream.SparklesBox"
         },
         {
           "name": "SparklesCard",
           "from": "@/components/ui/dream.SparklesCard"
+        },
+        {
+          "name": "HeadingBox",
+          "from": "@/components/ui/dream.HeadingBox"
         }
       ]
     },

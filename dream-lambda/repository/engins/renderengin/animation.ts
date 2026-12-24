@@ -1,4 +1,5 @@
 import { mat4Mul, mat4Translation, mat4Scale, mat4FromQuat, type Mat4, type Quat, type Vec3 } from './core';
+import { normalizeQuat } from '@/engins/renderengin/shared';
 
 export type RenderAnimationPath = 'translation' | 'rotation' | 'scale';
 
@@ -36,7 +37,6 @@ export interface RenderAnimationPose {
 
 function lerp(a: number, b: number, t: number): number { return a + (b - a) * t; }
 function lerpVec3(a: Vec3, b: Vec3, t: number): Vec3 { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
-function normalizeQuat(q: Quat): Quat { const len = Math.hypot(q[0], q[1], q[2], q[3]) || 1; return [q[0] / len, q[1] / len, q[2] / len, q[3] / len]; }
 function lerpQuat(a: Quat, b: Quat, t: number): Quat { return normalizeQuat([lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t)]); }
 
 export function sampleKeyframes<T extends Vec3 | Quat>(keyframes: readonly { time: number; value: T }[], time: number, interpolation: 'step' | 'linear'): T {

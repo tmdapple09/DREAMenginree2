@@ -12,6 +12,7 @@ import { PickOverlay } from '@/components/ui/dream.PickOverlay';
 import { BackButton } from '@/components/ui/dream.BackButton';
 import { settledOf } from '@/utils/shared';
 import { loadedOf } from '@/utils/shared';
+import { boldSmallCardStyle } from '@/utils/shared';
 
 type Profile = {
   display_name: string;
@@ -365,10 +366,7 @@ export default function EditProfileDreamPage( ){
 
       
       {publishSuccess && (
-        <div style={{ margin: '12px 16px 0', padding: '10px 14px', borderRadius: 12,
-          background: 'rgba(200,152,26,0.10)', border: '1px solid rgba(200,152,26,0.30)',
-          color: '#a07828', fontSize: 13, fontWeight: 600,
-          display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={boldSmallCardStyle}>
           <Share2 size={14} />
           Published! Your public Dream Windows are now visible on ViewProfile.
         </div>

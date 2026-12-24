@@ -1,6 +1,7 @@
 import type { CapabilityTargetDimension } from './EnginCapabilityTargets';
 import type { MetricMeasurement } from './EnginCapabilityScorecard';
 import type { EnginHardwareCapabilities } from './EnginHardwareCapabilities';
+import { performanceNow as now } from '@/engine/engin-runtime/HotRuntime';
 
 
 
@@ -80,11 +81,6 @@ export function gpuMeasurementOrHardwareDependent(
   return { dimension, value, source: 'measured' };
 }
 
-function now(): number {
-  return typeof performance !== 'undefined' && typeof performance.now === 'function'
-    ? performance.now()
-    : Date.now();
-}
 
 
 

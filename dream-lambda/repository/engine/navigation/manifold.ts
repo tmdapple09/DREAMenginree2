@@ -1,5 +1,6 @@
 import { magnitudeOf } from '@/utils/shared';
 import { crossOf } from '@/utils/shared';
+import { dotOf } from '@/utils/shared';
 
 
 
@@ -176,7 +177,7 @@ export function vectorMagnitude(v: Vector3): number {
 
 
 export function dotProduct(v1: Vector3, v2: Vector3): number {
-  return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
+  return dotOf(v1, v2);
 }
 
 

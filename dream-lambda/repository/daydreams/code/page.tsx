@@ -11,6 +11,7 @@ import { connection } from 'next/server';
 import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import { cardStyle } from '@/utils/shared';
+import { boldTinyCardStyle } from '@/utils/shared';
 
 export const metadata = { title: 'Code Daydream – Dreamengin', description: 'Code projects, snippets, files, and deployments.' };
 
@@ -180,7 +181,7 @@ export default async function CodeDaydreamPage( ){
           <div className="de-widget">
             <div className="de-widget-header">
               <span className="de-widget-title">CI/CD Pipeline</span>
-              <span style={{ marginLeft: 'auto', fontSize: 10, color: '#22c55e', background: 'rgba(34,197,94,0.1)', padding: '2px 7px', borderRadius: 5, fontWeight: 700 }}>All passing</span>
+              <span style={boldTinyCardStyle}>All passing</span>
             </div>
             <div className="de-widget-body">
               {[
@@ -204,7 +205,7 @@ export default async function CodeDaydreamPage( ){
           <div className="de-widget">
             <div className="de-widget-header">
               <span className="de-widget-title">🔐 Security Scanner</span>
-              <span style={{ marginLeft: 'auto', fontSize: 10, color: '#22c55e', background: 'rgba(34,197,94,0.1)', padding: '2px 7px', borderRadius: 5, fontWeight: 700 }}>Clean</span>
+              <span style={boldTinyCardStyle}>Clean</span>
             </div>
             <div className="de-widget-body">
               {[
@@ -382,7 +383,7 @@ export default async function CodeDaydreamPage( ){
           <div className="de-widget">
             <div className="de-widget-header">
               <span className="de-widget-title">🚀 Deployment Console</span>
-              <span style={{ marginLeft: 'auto', fontSize: 10, color: '#22c55e', background: 'rgba(34,197,94,0.1)', padding: '2px 7px', borderRadius: 5, fontWeight: 700 }}>deployed</span>
+              <span style={boldTinyCardStyle}>deployed</span>
             </div>
             <div className="de-widget-body">
               {[

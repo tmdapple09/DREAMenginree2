@@ -14,6 +14,7 @@ import { connection } from "next/server";
 import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import { cardStyle } from '@/utils/shared';
+import { labCardStyle } from '@/utils/shared';
 
 
 
@@ -376,13 +377,7 @@ export default async function LabDaydreamPage() {
                 ].map((s) => (
                   <div
                     key={s.name}
-                    style={{
-                      padding: "8px 6px",
-                      borderRadius: 9,
-                      background: `${s.color}0e`,
-                      border: `1px solid ${s.color}25`,
-                      textAlign: "center",
-                    }}
+                    style={labCardStyle(s)}
                   >
                     <div style={{ fontSize: 18 }}>{s.emoji}</div>
                     <div
@@ -448,13 +443,7 @@ export default async function LabDaydreamPage() {
                 ].map((m) => (
                   <div
                     key={m.label}
-                    style={{
-                      padding: "8px 6px",
-                      borderRadius: 9,
-                      background: `${m.color}0e`,
-                      border: `1px solid ${m.color}25`,
-                      textAlign: "center",
-                    }}
+                    style={labCardStyle(m)}
                   >
                     <div
                       style={{ fontSize: 16, fontWeight: 800, color: m.color }}

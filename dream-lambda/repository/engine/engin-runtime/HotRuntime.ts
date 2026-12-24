@@ -1150,7 +1150,7 @@ export class HotRuntime<A extends EnginAction = EnginAction> {
   }
 }
 
-function performanceNow(): number {
+export function performanceNow(): number {
   return typeof performance !== 'undefined' && typeof performance.now === 'function'
     ? performance.now()
     : Date.now();

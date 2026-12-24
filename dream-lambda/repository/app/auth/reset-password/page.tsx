@@ -5,6 +5,7 @@ import { buildAuthCallbackUrl } from "@/supabase/config";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SoftRow } from '@/components/ui/dream.SoftRow';
+import { glassRaisedCardStyle } from '@/utils/shared';
 
 
 
@@ -90,16 +91,7 @@ export default function ResetPasswordPage( ){
 
       <div
         className="w-full max-w-md sicc-glass-in"
-        style={{
-          background: 'rgba(255,255,255,0.05)',
-          backdropFilter: 'blur(40px) saturate(170%)',
-          WebkitBackdropFilter: 'blur(40px) saturate(170%)',
-          border: '1px solid rgba(255,255,255,0.12)',
-          borderRadius: 24,
-          boxShadow: '0 8px 56px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.10)',
-          overflow: 'hidden',
-          position: 'relative',
-        }}
+        style={glassRaisedCardStyle}
       >
         
         <div style={{ height: 2, background: 'linear-gradient(90deg, transparent, rgba(200,152,26,0.55) 40%, rgba(56,189,248,0.35) 70%, transparent)' }} aria-hidden="true" />

@@ -4,6 +4,7 @@ import { onIdariEvent } from '@/engine/agents/agentBus';
 import { Bot, Maximize2, Mic, MicOff, Minimize2, Radio, Send, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { onEnter } from '@/utils/shared';
 
 
 type SpeechRecognition = {
@@ -594,7 +595,7 @@ export default function DrEamsVoiceAssistant( ){
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                onKeyPress={onEnter(handleSend)}
                 placeholder={voiceEnabled ? 'Type or say "Hey Doc"...' : 'Ask me anything...'}
                 className="flex-1 px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500 dark:bg-slate-800 dark:text-white"
                 disabled={isLoading}

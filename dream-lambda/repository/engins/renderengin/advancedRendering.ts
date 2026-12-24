@@ -1,24 +1,6 @@
-import {
-  mat4Identity,
-  mat4Mul,
-  mat4MulPrecise,
-  mat4Transform,
-  makeDualQuaternion,
-  quatMul,
-  type DualQuaternion,
-  type Mat4,
-  type MeshBuffers,
-  type Quat,
-  type Vec3,
-  type Vec4,
-  type Vertex,
-  v3add,
-  v3length,
-  v3normalize,
-  v3scale,
-  v3sub,
-} from './core';
+import { mat4Identity, mat4MulPrecise, mat4Transform, makeDualQuaternion, quatMul, type DualQuaternion, type Mat4, type MeshBuffers, type Quat, type Vec3, type Vec4, type Vertex, v3add, v3length, v3normalize, v3scale, v3sub } from './core';
 import type { RenderBounds, RenderFrustumPlane } from './virtualization';
+import { normalizeQuat } from '@/engins/renderengin/shared';
 
 export interface RenderMorphTarget {
   readonly id: string;
@@ -90,7 +72,6 @@ export interface RenderCompressedGeometry {
 
 function addVec4(a: Vec4, b: Vec4): Vec4 { return [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]]; }
 function scaleVec4(a: Vec4, s: number): Vec4 { return [a[0] * s, a[1] * s, a[2] * s, a[3] * s]; }
-function normalizeQuat(q: Quat): Quat { const len = Math.hypot(q[0], q[1], q[2], q[3]) || 1; return [q[0] / len, q[1] / len, q[2] / len, q[3] / len]; }
 function conjugateQuat(q: Quat): Quat { return [-q[0], -q[1], -q[2], q[3]]; }
 function transformByDualQuaternion(dq: DualQuaternion, point: Vec3): Vec3 {
   const real = normalizeQuat(dq.real);

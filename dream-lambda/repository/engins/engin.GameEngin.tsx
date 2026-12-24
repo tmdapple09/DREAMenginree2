@@ -83,6 +83,7 @@ import { dispatchRenderHandoff } from '@/engins/renderengin';
 import { newId } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
 import type { CSSProperties } from 'react';
+import { boldTinyCardStyle } from '@/utils/shared';
 
 
 
@@ -2562,7 +2563,7 @@ function GameEnginInner({ onBack, instanceId: instanceIdProp }: Props) {
           <div className="de-widget-header">
             <span style={{ fontSize: 16 }}>📋</span>
             <span className="de-widget-title ml-2">Daily Quests</span>
-            <span style={{ marginLeft: 'auto', fontSize: 10, color: '#22c55e', background: 'rgba(34,197,94,0.1)', padding: '2px 7px', borderRadius: 5, fontWeight: 700 }}>
+            <span style={boldTinyCardStyle}>
               {quests.filter((q) => q.done).length}/{quests.length} done
             </span>
           </div>

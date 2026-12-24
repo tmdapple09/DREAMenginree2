@@ -23,10 +23,10 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 325,
+  "surface": 327,
   "route-surface": 277,
   "dreamsurface": 15,
-  "engin": 279,
+  "engin": 281,
   "engine-ruleset": 0,
   "dreamr": 4,
   "dreamdmbar": 16,
@@ -391,10 +391,10 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 325,
+    "surface": 327,
     "route-surface": 277,
     "dreamsurface": 15,
-    "engin": 279,
+    "engin": 281,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -3825,6 +3825,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.cardFor",
+      "slot": "surface",
+      "path": "components/ui/dream.cardFor.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.DceBox",
       "slot": "surface",
       "path": "components/ui/dream.DceBox.tsx",
@@ -3846,6 +3852,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.EyeBar",
       "slot": "surface",
       "path": "components/ui/dream.EyeBar.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.HeadingBox",
+      "slot": "surface",
+      "path": "components/ui/dream.HeadingBox.tsx",
       "engine": "Universal"
     },
     {
@@ -4475,6 +4487,12 @@ export const osArchitectureStageEntries = {
       "id": "agents/humanAI/personas/social-explorer",
       "slot": "persona",
       "path": "agents/humanAI/personas/social-explorer.md",
+      "engine": "Universal"
+    },
+    {
+      "id": "engins/AgentPanel",
+      "slot": "engin",
+      "path": "engins/AgentPanel.tsx",
       "engine": "Universal"
     },
     {
@@ -5900,6 +5918,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "engins/renderengin/shared",
+      "slot": "engin",
+      "path": "engins/renderengin/shared.ts",
+      "engine": "Universal"
+    },
+    {
       "id": "engins/renderengin/textures",
       "slot": "engin",
       "path": "engins/renderengin/textures.ts",
@@ -6671,10 +6695,10 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 325 |
+| surface | 327 |
 | route-surface | 277 |
 | dreamsurface | 15 |
-| engin | 279 |
+| engin | 281 |
 | engine-ruleset | 0 |
 | dreamr | 4 |
 | dreamdmbar | 16 |

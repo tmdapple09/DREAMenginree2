@@ -5,6 +5,7 @@ import { createClient } from "@/supabase/client/client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { glassRaisedCardStyle } from '@/utils/shared';
 
 
 
@@ -108,16 +109,7 @@ export default function UpdatePasswordPage( ){
 
       <div
         className="w-full max-w-md sicc-glass-in"
-        style={{
-          background: "rgba(255,255,255,0.05)",
-          backdropFilter: "blur(40px) saturate(170%)",
-          WebkitBackdropFilter: "blur(40px) saturate(170%)",
-          border: "1px solid rgba(255,255,255,0.12)",
-          borderRadius: 24,
-          boxShadow: "0 8px 56px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.10)",
-          overflow: "hidden",
-          position: "relative",
-        }}
+        style={glassRaisedCardStyle}
       >
         <div
           style={{

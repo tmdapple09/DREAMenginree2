@@ -2,6 +2,7 @@
 
 import { AlertCircle, CheckCircle, Clock, Loader2, Plus, Send, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { onEnter } from '@/utils/shared';
 
 
 
@@ -118,7 +119,7 @@ export default function QueuePanel( ){
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Content title"
               className="flex-1 min-w-[120px] px-2.5 py-1.5 bg-black/30 border border-white/10 rounded-lg text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#fb923c]/50"
-              onKeyDown={(e) => e.key === 'Enter' && addItem()}
+              onKeyDown={onEnter(addItem)}
             />
             <button
               onClick={addItem}

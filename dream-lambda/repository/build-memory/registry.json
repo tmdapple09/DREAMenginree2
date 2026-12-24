@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-24T23:03:20.152Z",
+  "generatedAt": "2026-12-24T23:08:02.765Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 325,
+    "surface": 327,
     "route-surface": 277,
     "dreamsurface": 15,
-    "engin": 279,
+    "engin": 281,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -5424,6 +5424,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.cardFor",
+      "slot": "surface",
+      "path": "components/ui/dream.cardFor.tsx",
+      "engine": "Universal",
+      "exports": [
+        "cardFor"
+      ]
+    },
+    {
       "id": "components/ui/dream.DceBox",
       "slot": "surface",
       "path": "components/ui/dream.DceBox.tsx",
@@ -5457,6 +5466,15 @@
       "engine": "Universal",
       "exports": [
         "EyeBar"
+      ]
+    },
+    {
+      "id": "components/ui/dream.HeadingBox",
+      "slot": "surface",
+      "path": "components/ui/dream.HeadingBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "HeadingBox"
       ]
     },
     {
@@ -6588,6 +6606,15 @@
         "RuntimeCallbacks",
         "useDreamSystem",
         "WorldFocusState"
+      ]
+    },
+    {
+      "id": "engins/AgentPanel",
+      "slot": "engin",
+      "path": "engins/AgentPanel.tsx",
+      "engine": "Universal",
+      "exports": [
+        "AgentPanel"
       ]
     },
     {
@@ -10106,6 +10133,15 @@
         "routeForRenderSource",
         "submitRenderServiceIntent",
         "subscribeRenderServiceIntents"
+      ]
+    },
+    {
+      "id": "engins/renderengin/shared",
+      "slot": "engin",
+      "path": "engins/renderengin/shared.ts",
+      "engine": "Universal",
+      "exports": [
+        "normalizeQuat"
       ]
     },
     {

@@ -5,6 +5,7 @@ import { createEnginCapabilityScorecard, type EnginCapabilityScorecard, type Met
 import { ENGIN_CAPABILITY_PROFILES } from './EnginCapabilityTargets';
 import type { EnginHardwareCapabilities } from './EnginHardwareCapabilities';
 import type { JsonObject } from './EnginBaseState';
+import { performanceNow as runtimeNowMs } from '@/engine/engin-runtime/HotRuntime';
 
 
 
@@ -476,11 +477,6 @@ export function createCanonicalScorecards(hardware: EnginHardwareCapabilities): 
   ];
 }
 
-function runtimeNowMs(): number {
-  return typeof performance !== 'undefined' && typeof performance.now === 'function'
-    ? performance.now()
-    : Date.now();
-}
 
 function measuredSamples(work: () => void, sampleCount = 5): { samples: number[]; startedAt: string; completedAt: string } {
   const startedAt = new Date().toISOString();

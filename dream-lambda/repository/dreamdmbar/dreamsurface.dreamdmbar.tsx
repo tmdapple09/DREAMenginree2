@@ -62,6 +62,7 @@ import { useImmersiveGameLayout } from '@/engins/gameengin/games/useImmersiveGam
 import { uploadBlobToLedgerStorage } from '@/engins/contentengin/media/ledger';
 import { getPreferredViewportHeight, isCompactRuntimeViewport } from '@/components/ui-system/runtimeViewport';
 import { formatRelativeTime } from '@/utils/index';
+import type { JSX } from 'react/jsx-runtime';
 
 /**
  * DreamDMBar — Pass 3 (Window Model) — CORRECTED GOLD PARTICLE SPEC
@@ -194,6 +195,14 @@ interface DreamDMBarProps {
   onMinimizedChange?: (isMinimized: boolean) => void;
   /** Double-tap/hold gesture: swap HomeDream and DreamSpace Dream surfaces. */
   onSwapRuntimes?: () => void;
+}
+
+function buttonFor(handleRecipientSelect: (result: SearchResult) => void): (value: SearchResult, index: number, array: SearchResult[]) => JSX.Element {
+  return (result) => (
+    <button key={`${result.type}:${result.id}`} type="button" onPointerDown={(event) => event.preventDefault()} onClick={() => handleRecipientSelect(result)} style={{ width: '100%', padding: '9px 12px', border: 'none', borderBottom: '1px solid rgba(180,185,200,0.14)', background: 'transparent', textAlign: 'left', cursor: 'pointer', color: 'var(--de-text)' }}>
+      <strong>{result.label}</strong>{result.sublabel ? <span style={{ marginLeft: 6, color: 'var(--de-text-dim)' }}>{result.sublabel}</span> : null}
+    </button>
+  );
 }
 
 // Main component
@@ -1836,11 +1845,7 @@ export default function DreamDMBar({ onBothMenus, onRuntimeModeChange, onRuntime
           {barIntent.mode === 'search' && quickDraft.trim() && (
             <div style={{ maxHeight: 168, overflowY: 'auto', marginBottom: 8, borderRadius: 14, background: 'rgba(255,255,255,0.96)', border: '1px solid rgba(180,185,200,0.24)' }}>
               {isSearching && <p style={{ margin: 0, padding: 10, fontSize: 12, color: 'var(--de-text-dim)' }}>Searching…</p>}
-              {searchResults.slice(0, 8).map((result) => (
-                <button key={`${result.type}:${result.id}`} type="button" onPointerDown={(event) => event.preventDefault()} onClick={() => handleSearchResultSelect(result)} style={{ width: '100%', padding: '9px 12px', border: 'none', borderBottom: '1px solid rgba(180,185,200,0.14)', background: 'transparent', textAlign: 'left', cursor: 'pointer', color: 'var(--de-text)' }}>
-                  <strong>{result.label}</strong>{result.sublabel ? <span style={{ marginLeft: 6, color: 'var(--de-text-dim)' }}>{result.sublabel}</span> : null}
-                </button>
-              ))}
+              {searchResults.slice(0, 8).map(buttonFor(handleSearchResultSelect))}
             </div>
           )}
 
@@ -1857,11 +1862,7 @@ export default function DreamDMBar({ onBothMenus, onRuntimeModeChange, onRuntime
               {recipientQuery.trim() && !selectedRecipient && (
                 <div style={{ marginTop: 6, maxHeight: 144, overflowY: 'auto', borderRadius: 14, background: 'rgba(255,255,255,0.96)', border: '1px solid rgba(180,185,200,0.24)' }}>
                   {isSearchingRecipients && <p style={{ margin: 0, padding: 10, fontSize: 12, color: 'var(--de-text-dim)' }}>Searching…</p>}
-                  {!isSearchingRecipients && recipientResults.filter((result) => result.type === 'person' || result.type === 'conversation').slice(0, 6).map((result) => (
-                    <button key={`${result.type}:${result.id}`} type="button" onPointerDown={(event) => event.preventDefault()} onClick={() => handleRecipientSelect(result)} style={{ width: '100%', padding: '9px 12px', border: 'none', borderBottom: '1px solid rgba(180,185,200,0.14)', background: 'transparent', textAlign: 'left', cursor: 'pointer', color: 'var(--de-text)' }}>
-                      <strong>{result.label}</strong>{result.sublabel ? <span style={{ marginLeft: 6, color: 'var(--de-text-dim)' }}>{result.sublabel}</span> : null}
-                    </button>
-                  ))}
+                  {!isSearchingRecipients && recipientResults.filter((result) => result.type === 'person' || result.type === 'conversation').slice(0, 6).map(buttonFor(handleRecipientSelect))}
                 </div>
               )}
             </div>

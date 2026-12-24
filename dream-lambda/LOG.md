@@ -2,19 +2,19 @@
 
 Newest run first.
 
-## Run 4 (2026-12-24 23:05 UTC)
+## Run 4 (2026-12-24 23:09 UTC)
 
-**How well it knows your code: 48%.** That is how often its first guess is right about which part of the app belongs in a place it was never shown. Its never-trained twin gets 18%. The right answer is in its first ten guesses 91% of the time (the twin: 71%).
+**How well it knows your code: 49%.** That is how often its first guess is right about which part of the app belongs in a place it was never shown. Its never-trained twin gets 18%. The right answer is in its first ten guesses 91% of the time (the twin: 71%).
 
 | | Before this run | After |
 | --- | --- | --- |
 | Does the whole app build? | No | Yes |
 | Things the app asks for that are not there | 77 | 55 |
 | Compile errors | 10 | 4 |
-| Size of the code (words and symbols) | 725,794 | 721,178 |
-| Rounds in its life | 114 | 123 |
+| Size of the code (words and symbols) | 725,794 | 720,730 |
+| Rounds in its life | 114 | 124 |
 
-### What it wrote (95 changes in 169 files)
+### What it wrote (107 changes in 189 files)
 
 Every change was compiled with everything that leans on it, then run and compared with how things worked before. The whole app was built after every round that changed something.
 
@@ -113,6 +113,18 @@ Every change was compiled with everything that leans on it, then run and compare
 - Wrote `filesOf` in `engins/gameengin/brain-reader.ts`. The same code was written out in 8 places in one file; they all use it now. That is 44 words and symbols less code.
 - Wrote `crossOf` in `utils/shared.ts`. The same code was written out in 3 places in 3 files; they all use it now. That is 50 words and symbols less code.
 - Wrote `binaryOf` in `engins/isosurfaceAssetPipeline.ts`. The same code was written out in 7 places in one file; they all use it now. That is 46 words and symbols less code.
+- Wrote `glassRaisedCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 4 files; they all use it now. That is 34 words and symbols less code.
+- `normalizeQuat` was written out 2 times. Now it is written once, in `engins/renderengin/shared.ts`. That is 27 words and symbols less code.
+- Wrote `boldSmallCardStyle` in `utils/shared.ts`. The same code was written out in 3 places in 3 files; they all use it now. That is 33 words and symbols less code.
+- `performanceNow` was written out 3 times. Now it is written once, in `engine/engin-runtime/HotRuntime.ts`. That is 25 words and symbols less code.
+- Wrote `boldTinyCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 2 files; they all use it now. That is 32 words and symbols less code.
+- Wrote `HeadingBox` in `components/ui/dream.HeadingBox.tsx`. The same code was written out in 2 places in 2 files; they all use it now. That is 32 words and symbols less code.
+- Wrote `buttonFor` in `dreamdmbar/dreamsurface.dreamdmbar.tsx`. The same code was written out in 2 places in one file; they all use it now. That is 42 words and symbols less code.
+- Wrote `onEnter` in `utils/shared.ts`. The same code was written out in 13 places in 10 files; they all use it now. That is 42 words and symbols less code.
+- `AgentPanel` was written out 2 times. Now it is written once, in `engins/AgentPanel.tsx`. That is 147 words and symbols less code.
+- Wrote `cardFor` in `components/ui/dream.cardFor.tsx`. The same code was written out in 2 places in 2 files; they all use it now. That is 25 words and symbols less code.
+- Wrote `dotOf` in `utils/shared.ts`. The same code was written out in 5 places in 5 files; they all use it now. That is 37 words and symbols less code.
+- Wrote `labCardStyle` in `utils/shared.ts`. The same code was written out in 4 places in 2 files; they all use it now. That is 20 words and symbols less code.
 
 Put back, because the whole app did not build with it:
 
@@ -129,7 +141,7 @@ Put back, because the whole app did not build with it:
 - Wrote `messageOf` in `utils/messageOf.ts`. The same code was written out in 35 places in 26 files; they all use it now.
 - Wrote `meanOf` in `utils/shared.ts`. The same code was written out in 19 places in 12 files; they all use it now.
 
-<details><summary>Every file it changed (169)</summary>
+<details><summary>Every file it changed (189)</summary>
 
 - `app/(internal)/idari-console/page.tsx`
 - `app/about/page.tsx`
@@ -147,6 +159,7 @@ Put back, because the whole app did not build with it:
 - `app/api/settings/privacy/route.ts`
 - `app/api/user/layout/route.ts`
 - `app/auth/reset-password/page.tsx`
+- `app/auth/update-password/page.tsx`
 - `app/connectors/page.tsx`
 - `app/daydream/code/page.tsx`
 - `app/daydream/create/page.tsx`
@@ -162,6 +175,7 @@ Put back, because the whole app did not build with it:
 - `app/feed-settings/dream.FeedSettingsClient.tsx`
 - `app/join/page.tsx`
 - `app/lab/new/page.tsx`
+- `app/login/page.tsx`
 - `app/marketplace/sell/page.tsx`
 - `app/onboarding/page.tsx`
 - `app/privacy/page.tsx`
@@ -180,14 +194,20 @@ Put back, because the whole app did not build with it:
 - `components/daydream/dream.shell.DaydreamShell.tsx`
 - `components/daydream/dreamsurface.daydream.BrandDaydream.tsx`
 - `components/draggable/dream.DraggableModule.tsx`
+- `components/dream.AIAssistant.tsx`
 - `components/dream.CreatePostModal.tsx`
+- `components/dream.DrEamsVoiceAssistant.tsx`
 - `components/dream.LandingHero.tsx`
 - `components/dream.panel.IDariPanel.tsx`
 - `components/dreamengin/dream.DREAMenginOS.tsx`
 - `components/dreamengin/dream.bar.DrEamsSearchBar.tsx`
 - `components/dreamengin/dream.scene.DrEamsScene.tsx`
 - `components/dreamr/dream.panel.DreamRCreatorPanel.tsx`
+- `components/dreams/dream.widget.SuperDreamWidget.tsx`
+- `components/engines/create/panels/dream.panel.CalendarPanel.tsx`
+- `components/engines/create/panels/dream.panel.QueuePanel.tsx`
 - `components/feed/dream.AlgorithmEngine.tsx`
+- `components/home/dream.widget.DreamWidget.tsx`
 - `components/landing/dream.scene.UniverseField.tsx`
 - `components/offline/dream.OfflineRuntimeBootstrap.tsx`
 - `components/panels/dream.ArrowButton.tsx`
@@ -212,6 +232,7 @@ Put back, because the whole app did not build with it:
 - `components/ui/dream.DceBox.tsx`
 - `components/ui/dream.DescBox.tsx`
 - `components/ui/dream.EyeBar.tsx`
+- `components/ui/dream.HeadingBox.tsx`
 - `components/ui/dream.PencilBox.tsx`
 - `components/ui/dream.PickOverlay.tsx`
 - `components/ui/dream.RaisedKnob.tsx`
@@ -222,6 +243,7 @@ Put back, because the whole app did not build with it:
 - `components/ui/dream.SparklesCard.tsx`
 - `components/ui/dream.Toggle.tsx`
 - `components/ui/dream.ToggleButton.tsx`
+- `components/ui/dream.cardFor.tsx`
 - `coresurfaces/dreamsurface.EditProfileDream.tsx`
 - `coresurfaces/dreamsurface.ViewProfile.tsx`
 - `coresurfaces/home/buttons/button-groups.ts`
@@ -230,6 +252,7 @@ Put back, because the whole app did not build with it:
 - `daydreams/games/page.tsx`
 - `daydreams/lab/page.tsx`
 - `dr-eams/ai/tool-router.ts`
+- `dreamdmbar/dreamsurface.dreamdmbar.tsx`
 - `dreamr/bot-detection/swipe-physics.ts`
 - `dreamr/botDetection.ts`
 - `dreamr/components/dreamrfeed.tsx`
@@ -237,7 +260,10 @@ Put back, because the whole app did not build with it:
 - `engine/createAutoSave.ts`
 - `engine/dream-window/useDreamWindowActions.ts`
 - `engine/dreams/dreamIntentBus.ts`
+- `engine/engin-runtime/EnginDomainCores.ts`
+- `engine/engin-runtime/EnginPerformanceProbe.ts`
 - `engine/engin-runtime/EnginRuntime.ts`
+- `engine/engin-runtime/HotRuntime.ts`
 - `engine/gestures/touchGestures.ts`
 - `engine/navigation/manifold.ts`
 - `engine/navigation/quaternion.ts`
@@ -257,9 +283,12 @@ Put back, because the whole app did not build with it:
 - `engine/shared.ts`
 - `engine/user-sim/userSimAgent.ts`
 - `engine/widgets/feed-resolver.ts`
+- `engins/AgentPanel.tsx`
 - `engins/CodeEngin/core/parser.ts`
+- `engins/CodeEngin/modules/ai-co-pilot/dream.panel.AgentPanel.tsx`
 - `engins/CodeEngin/modules/ai-co-pilot/useAgentSession.ts`
 - `engins/codeengin-ui/core/parser.ts`
+- `engins/codeengin-ui/modules/ai-co-pilot/dream.panel.AgentPanel.tsx`
 - `engins/codeengin-ui/modules/ai-co-pilot/useAgentSession.ts`
 - `engins/codeengin/diagnostics.ts`
 - `engins/codeengin/diff/aiEditEngine.ts`
@@ -286,9 +315,12 @@ Put back, because the whole app did not build with it:
 - `engins/isosurfaceAssetPipeline.ts`
 - `engins/isosurfaceDualContouring.ts`
 - `engins/renderengin/RenderEnginViewport.tsx`
+- `engins/renderengin/advancedRendering.ts`
+- `engins/renderengin/animation.ts`
 - `engins/renderengin/assets.ts`
 - `engins/renderengin/diagnostics.ts`
 - `engins/renderengin/liveBenchmark.ts`
+- `engins/renderengin/shared.ts`
 - `engins/renderengin/wasmAcceleration.ts`
 - `engins/shared.ts`
 - `engins/starmakerengin/audio-fingerprint/peak-map.ts`
@@ -322,29 +354,29 @@ The app sends people to these addresses, or asks these services for something, a
 
 | Address | Closest thing in the app | How sure |
 | --- | --- | --- |
-| `/forgot-password` | `/auth/reset-password` | 56% |
+| `/forgot-password` | `/auth/reset-password` | 57% |
 | `/api/profiles/search` | `/api/close-friends` | 56% |
-| `/api/analytics` | `/api/connectors/status` | 49% |
+| `/api/analytics` | `/api/connectors/status` | 50% |
 | `/account/data-delete` | `/engines/lab/data` | 43% |
 | `/account/data-export` | `/engines/lab/data` | 42% |
-| `/api/settings/controls` | `/api/settings/feed` | 36% |
-| `/account/profile` | `/edit-profiledream` | 35% |
-| `/account/connections` | `/settings/account` | 30% |
-| `/status` | `CrossEnginStatusPanel` | 29% |
-| `/api/widgets` | `/api/profile` | 28% |
+| `/account/profile` | `/edit-profiledream` | 41% |
+| `/status` | `OfflineStatusPill` | 36% |
+| `/api/settings/controls` | `/api/settings/feed` | 35% |
+| `/account/connections` | `/settings/account` | 31% |
 | `/account/subscriptions` | `/settings/account` | 28% |
-| `/account/2fa` | `/settings/account` | 27% |
-| `/app/daydream/music` | `/daydream/music` | 26% |
-| `/account/payments` | `/settings/account` | 25% |
+| `/account/2fa` | `/settings/account` | 28% |
+| `/api/widgets` | `/api/profile` | 28% |
+| `/app/daydream/music` | `/daydream/music` | 27% |
+| `/account/payments` | `/settings/account` | 26% |
 | `/account/billing` | `/settings/account` | 24% |
-| `/lab/*/edit` | `/lab` | 21% |
-| `/engines/game` | `GameRemote` | 16% |
+| `/lab/*/edit` | `/lab` | 23% |
+| `/engines/game` | `GameRemote` | 17% |
 | `/daydream/analytics` | `/daydream/games` | 15% |
 | `/api/account/delete` | nothing fits | 14% |
-| `/signup` | nothing fits | 11% |
-| `/developer/diagnostics` | nothing fits | 10% |
-| `/acceptable-use` | nothing fits | 5% |
-| `/developer/webhooks` | nothing fits | 5% |
+| `/developer/diagnostics` | nothing fits | 11% |
+| `/signup` | nothing fits | 9% |
+| `/acceptable-use` | nothing fits | 4% |
+| `/developer/webhooks` | nothing fits | 4% |
 | `/affiliates` | nothing fits | 4% |
 | `/blog` | nothing fits | 4% |
 | `/careers` | nothing fits | 4% |
@@ -354,28 +386,28 @@ The app sends people to these addresses, or asks these services for something, a
 | `/licensing` | nothing fits | 4% |
 | `/newsletter` | nothing fits | 4% |
 | `/partners` | nothing fits | 4% |
-| `/developer/logs` | nothing fits | 4% |
 | `/disclaimer` | nothing fits | 4% |
 | `/integrations` | nothing fits | 4% |
+| `/developer/logs` | nothing fits | 4% |
 | `/accessibility` | nothing fits | 4% |
 | `/templates` | nothing fits | 4% |
-| `/support/feature` | nothing fits | 4% |
-| `/developer` | nothing fits | 4% |
+| `/developer/api-keys` | nothing fits | 4% |
 | `/updates` | nothing fits | 4% |
 | `/legal` | nothing fits | 4% |
-| `/community` | nothing fits | 4% |
-| `/developer/api-keys` | nothing fits | 4% |
-| `/social` | nothing fits | 4% |
-| `/developer/sandbox` | nothing fits | 4% |
+| `/developer` | nothing fits | 3% |
+| `/support/feature` | nothing fits | 3% |
+| `/community` | nothing fits | 3% |
+| `/social` | nothing fits | 3% |
+| `/developer/sandbox` | nothing fits | 3% |
+| `/signin` | nothing fits | 3% |
+| `/cookies` | nothing fits | 3% |
 | `/support/bug` | nothing fits | 3% |
 | `/support/ticket` | nothing fits | 3% |
-| `/signin` | nothing fits | 3% |
-| `/verify-email` | nothing fits | 3% |
 | `/press` | nothing fits | 3% |
 | `/support/contact` | nothing fits | 3% |
-| `/cookies` | nothing fits | 3% |
-| `/terms` | nothing fits | 3% |
+| `/verify-email` | nothing fits | 3% |
 | `/developer/usage` | nothing fits | 3% |
+| `/terms` | nothing fits | 3% |
 | `/search` | nothing fits | 2% |
 
 ### How it built itself
@@ -393,18 +425,19 @@ Each round it writes code, practises on what the app is now, and looks for new n
 | 121 | 12 | 20 | yes | 48% | 90% | “the words around it → parts named with those words → the words around those → parts named with those words”; “the words around it → parts those words go with → files that use them → the parts in there” |
 | 122 | 12 | 18 | yes | 48% | 91% | “the file it is in → files that lean on those → files those lean on → files those lean on → the parts in there → parts they use” |
 | 123 | 11 | 24 | yes | 48% | 91% | “the file it is in → files those lean on → the parts in there” |
+| 124 | 12 | 16 | yes | 49% | 91% | “the file it is in → the folder → files in that folder → the parts in there” |
 
-It now has 9 ring neurons and 27 evidence neurons (12 of them it grew itself), 1,017 weights, and reads 9,633 parts of the app and 17,717 places where they lean on each other. It has taken 520 steps of `DREAM16Joint` in its life.
+It now has 9 ring neurons and 28 evidence neurons (13 of them it grew itself), 1,044 weights, and reads 9,638 parts of the app and 17,746 places where they lean on each other. It has taken 560 steps of `DREAM16Joint` in its life.
 
 How often each kind of change has worked, in its whole life (this decides what it tries first):
 
+- write repeated code once (style): kept 24 of 24
 - fix an address that led nowhere: kept 23 of 24
-- write repeated code once (jsx): kept 20 of 20
-- write repeated code once (style): kept 20 of 20
-- write repeated code once (sum): kept 16 of 18
-- share one copy (function): kept 16 of 16
-- write repeated code once (handler): kept 2 of 3
-- share one copy (component): kept 3 of 3
+- write repeated code once (jsx): kept 21 of 21
+- write repeated code once (sum): kept 17 of 19
+- share one copy (function): kept 18 of 18
+- write repeated code once (handler): kept 5 of 6
+- share one copy (component): kept 4 of 4
 - share one copy (value): kept 3 of 3
 - write repeated code once (data): kept 2 of 2
 - share one copy (hook): kept 1 of 1
@@ -412,12 +445,12 @@ How often each kind of change has worked, in its whole life (this decides what i
 
 Why it threw ideas away this run (it remembers them, so it does not try them again):
 
-- 17 times: leans on a private type
+- 19 times: leans on a private type
 - 5 times: leans on something private
+- 4 times: too many kinds of input
 - 4 times: that file is taken
+- 4 times: each one is kept apart by a key
 - 3 times: did not compile
-- 3 times: too many kinds of input
-- 3 times: each one is kept apart by a key
 - 2 times: it leans on something that changes later
 - 1 time: the closest service does not take the same questions or give the same answers
 

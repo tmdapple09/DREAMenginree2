@@ -7,6 +7,7 @@ import { onIdariEvent } from '@/engine/agents/agentBus';
 import { getDrEamsMode, onDrEamsModeChange } from '@/engine/agents/drEamsMode';
 import { hasTaught, markTaught, onTeach } from '@/engine/agents/teachBus';
 import { executeUiAction, getUiCapabilities } from '@/engine/agents/uiActions';
+import { onEnter } from '@/utils/shared';
 
 interface Message {
   id: string;
@@ -285,7 +286,7 @@ export default function AIAssistant( ){
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+                onKeyDown={onEnter(handleSend)}
                 placeholder="Ask me anything"
                 className="flex-1 px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500 dark:bg-slate-800 dark:text-white"
                 disabled={isLoading}
