@@ -77,6 +77,7 @@ import {
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { rowStyle } from '@/engins/shared';
+import { enginRowStyle } from '@/utils/shared';
 
 
 
@@ -113,6 +114,25 @@ interface BridgeEvent {
 }
 
 type Props = { onBack: () => void };
+
+function WorkflowRow({ workflow }: { workflow: ForgeWorkflow }) {
+  return (
+    <div style={{ display: 'flex', gap: 3 }}>
+      {workflow.engines.map((eid) => {
+        const eng = ENGIN_REGISTRY.find((e) => e.id === eid);
+        return eng ? (
+          <span key={eid} style={{
+            width: 22, height: 22, borderRadius: 6,
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            background: `${eng.accent}18`, fontSize: 11,
+          }} title={eng.name}>
+            {eng.emoji}
+          </span>
+        ) : null;
+      })}
+    </div>
+  );
+}
 
 export default function ForgeEngin({ onBack }: Props) {
   const [showAIBuilder, setShowAIBuilder] = useState(false);
@@ -841,7 +861,7 @@ export default function ForgeEngin({ onBack }: Props) {
                     background: `${generatedWorkflow.accent}08`,
                     border: `1px solid ${generatedWorkflow.accent}25`,
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                    <div style={enginRowStyle}>
                       <span style={{ fontSize: 18 }}>{generatedWorkflow.emoji}</span>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: 13, fontWeight: 800, color: generatedWorkflow.accent }}>
@@ -849,20 +869,7 @@ export default function ForgeEngin({ onBack }: Props) {
                         </div>
                         <div style={{ fontSize: 11, color: FORGE.dim }}>AI-generated workflow</div>
                       </div>
-                      <div style={{ display: 'flex', gap: 3 }}>
-                        {generatedWorkflow.engines.map((eid) => {
-                          const eng = ENGIN_REGISTRY.find((e) => e.id === eid);
-                          return eng ? (
-                            <span key={eid} style={{
-                              width: 22, height: 22, borderRadius: 6,
-                              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                              background: `${eng.accent}18`, fontSize: 11,
-                            }} title={eng.name}>
-                              {eng.emoji}
-                            </span>
-                          ) : null;
-                        })}
-                      </div>
+                      <WorkflowRow workflow={generatedWorkflow} />
                     </div>
                     <div style={{ display: 'grid', gap: 6 }}>
                       {generatedWorkflow.steps.map((step, i: number) => (
@@ -1805,20 +1812,7 @@ function WorkflowCard({ workflow, onStart, onDelete, isCustom }: { workflow: For
           <div style={{ fontSize: 13, fontWeight: 800, color: workflow.accent }}>{workflow.title}</div>
           <div style={{ fontSize: 11, color: FORGE.dim }}>{workflow.desc}</div>
         </div>
-        <div style={{ display: 'flex', gap: 3 }}>
-          {workflow.engines.map((eid) => {
-            const eng = ENGIN_REGISTRY.find((e) => e.id === eid);
-            return eng ? (
-              <span key={eid} style={{
-                width: 22, height: 22, borderRadius: 6,
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                background: `${eng.accent}18`, fontSize: 11,
-              }} title={eng.name}>
-                {eng.emoji}
-              </span>
-            ) : null;
-          })}
-        </div>
+        <WorkflowRow workflow={workflow} />
         <ChevronRight
           className="w-4 h-4"
           style={{

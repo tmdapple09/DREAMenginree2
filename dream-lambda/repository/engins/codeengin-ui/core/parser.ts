@@ -195,7 +195,7 @@ function checkBracketBalance(content: string, lang: string): ParseError[] {
   return errors;
 }
 
-function checkJSON(content: string): ParseError[] {
+export function checkJSON(content: string): ParseError[] {
   try {
     JSON.parse(content);
     return [];

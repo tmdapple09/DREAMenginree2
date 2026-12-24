@@ -23,6 +23,7 @@ import {
 } from "@/engine/runtime/EnginDispatcher";
 import type { AbstractEngine, Scene as BabylonScene } from "@babylonjs/core";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { enginRowStyle } from '@/utils/shared';
 
 export interface DREAMenginOSProps {
   audioSource?: AnalyserNode;
@@ -649,12 +650,7 @@ export default function DREAMenginOS({
           }}
         >
           <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 10,
-            }}
+            style={enginRowStyle}
           >
             <div
               style={{

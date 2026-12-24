@@ -32,6 +32,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { enginRowStyle } from '@/utils/shared';
 
 
 
@@ -1356,12 +1357,7 @@ function SignalTab() {
       <div>
         
         <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            marginBottom: 10,
-          }}
+          style={enginRowStyle}
         >
           <div
             style={{

@@ -23,7 +23,7 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 314,
+  "surface": 316,
   "route-surface": 277,
   "dreamsurface": 15,
   "engin": 279,
@@ -391,7 +391,7 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 314,
+    "surface": 316,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -3813,6 +3813,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.EyeBar",
+      "slot": "surface",
+      "path": "components/ui/dream.EyeBar.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.IconList",
       "slot": "surface",
       "path": "components/ui/dream.IconList.tsx",
@@ -3858,6 +3864,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.SoftRow",
       "slot": "surface",
       "path": "components/ui/dream.SoftRow.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.SparklesBox",
+      "slot": "surface",
+      "path": "components/ui/dream.SparklesBox.tsx",
       "engine": "Universal"
     },
     {
@@ -6605,7 +6617,7 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 314 |
+| surface | 316 |
 | route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 279 |

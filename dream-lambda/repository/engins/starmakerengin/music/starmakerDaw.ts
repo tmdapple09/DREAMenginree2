@@ -1,3 +1,4 @@
+import { clamp as clampAudio } from '@/engins/starmakerengin/music/starmaker';
 
 
 
@@ -511,9 +512,6 @@ const STARMAKER_STEPS_PER_BEAT = 2;
 const STARMAKER_LOOP_STEPS = 8;
 const STARMAKER_WORKLET_NAME = "starmaker-sequencer-dsp";
 
-function clampAudio(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}
 
 function normalizeMixerValue(value: number | undefined): number {
   return clampAudio((value ?? 75) / 100, 0, 1.25);

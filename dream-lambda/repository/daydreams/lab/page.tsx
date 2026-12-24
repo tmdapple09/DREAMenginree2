@@ -10,6 +10,7 @@ import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
+import { cardStyle } from '@/utils/shared';
 
 export const metadata = { title: 'Lab Daydream – Dreamengin', description: 'Experiments, prototypes, simulations, and models.' };
 
@@ -111,7 +112,7 @@ export default async function LabDaydreamPage( ){
               { emoji: '💡', label: 'Quantum Circuit', href: '/engines/lab/quantum',    color: '#8b5cf6' },
             ].map((item) => (
               <Link key={item.href} href={item.href} style={{ textDecoration: 'none' }}>
-                <div style={{ background: 'rgba(255,255,255,0.82)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', borderRadius: 16, padding: '18px 16px', border: `1px solid ${item.color}20`, display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}>
+                <div style={cardStyle(item)}>
                   <span style={{ fontSize: 24 }}>{item.emoji}</span>
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--de-heading)' }}>{item.label}</span>
                 </div>

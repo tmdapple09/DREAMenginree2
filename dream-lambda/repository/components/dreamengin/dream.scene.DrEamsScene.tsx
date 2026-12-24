@@ -27,6 +27,7 @@ import {
 } from '@babylonjs/core';
 import '@babylonjs/loaders/glTF';
 import { useEffect, useRef } from 'react';
+import { clamp } from '@/engins/gameengin/games/madmaxi-wildfall-world';
 
 type RuntimeState = {
   idleTime: number;
@@ -37,9 +38,6 @@ type RuntimeState = {
 
 const DR_EAMS_HEIGHT = 0.9144; 
 
-function clamp(value: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, value));
-}
 
 function getBounds(meshes: Mesh[] ){
   let min = new Vector3(Infinity, Infinity, Infinity);

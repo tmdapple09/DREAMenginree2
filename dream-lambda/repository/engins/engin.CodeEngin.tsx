@@ -35,6 +35,7 @@ import { AgentPanel } from './codeengin-ui/modules/ai-co-pilot';
 import { parseCode, type ParseError, type ParsedSymbol } from './codeengin-ui/core/parser';
 import { messageOf } from '@/utils/shared';
 import { rowStyle } from '@/engins/shared';
+import { enginRowStyle } from '@/utils/shared';
 
 interface Props {
   onBack: () => void;
@@ -1079,7 +1080,7 @@ export default function CodeEngin({ onBack }: Props) {
           <section style={{ display: 'grid', gridTemplateColumns: '280px minmax(0, 1fr) 320px', gap: 14, alignItems: 'stretch' }}>
             <aside style={{ ...PANEL, overflow: 'hidden', minHeight: 680 }}>
               <div style={{ padding: 14, borderBottom: '1px solid rgba(82,113,157,0.16)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                <div style={enginRowStyle}>
                   <Clipboard size={15} />
                   <strong style={{ fontSize: 13 }}>Explorer</strong>
                   <span style={{ marginLeft: 'auto', fontSize: 11, color: 'rgba(30,41,59,0.60)', fontWeight: 800 }}>{workspace.files.length}</span>
@@ -1207,7 +1208,7 @@ export default function CodeEngin({ onBack }: Props) {
               </section>
 
               <section style={{ ...PANEL, padding: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}><Code2 size={15} /><strong style={{ fontSize: 13 }}>Active File</strong></div>
+                <div style={enginRowStyle}><Code2 size={15} /><strong style={{ fontSize: 13 }}>Active File</strong></div>
                 <div style={{ fontSize: 12, color: '#334155', display: 'grid', gap: 7 }}>
                   <div><strong>Path:</strong> {activeFile.path}</div>
                   <div><strong>Language:</strong> {activeFile.language}</div>
@@ -1220,7 +1221,7 @@ export default function CodeEngin({ onBack }: Props) {
               </section>
 
               <section style={{ ...PANEL, padding: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}><Copy size={15} /><strong style={{ fontSize: 13 }}>Snapshots</strong></div>
+                <div style={enginRowStyle}><Copy size={15} /><strong style={{ fontSize: 13 }}>Snapshots</strong></div>
                 {workspace.snapshots.length === 0 ? (
                   <div style={{ fontSize: 12, color: 'rgba(30,41,59,0.62)' }}>No snapshots yet.</div>
                 ) : workspace.snapshots.map((snapshot) => (
@@ -1232,12 +1233,12 @@ export default function CodeEngin({ onBack }: Props) {
               </section>
 
               <section style={{ ...PANEL, padding: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}><Bot size={15} /><strong style={{ fontSize: 13 }}>Agent</strong></div>
+                <div style={enginRowStyle}><Bot size={15} /><strong style={{ fontSize: 13 }}>Agent</strong></div>
                 <AgentPanel />
               </section>
 
               <section style={{ ...PANEL, padding: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}><Shield size={15} /><strong style={{ fontSize: 13 }}>Runtime Channels</strong></div>
+                <div style={enginRowStyle}><Shield size={15} /><strong style={{ fontSize: 13 }}>Runtime Channels</strong></div>
                 <CrossEnginStatusPanel excludeChannel="code" />
                 <div style={{ marginTop: 10, fontSize: 11, color: 'rgba(30,41,59,0.58)' }}>
                   Rule-set lifecycle: {enginState.lifecycle ?? 'unknown'} · Runtime: {enginReady ? 'ready' : 'starting'}

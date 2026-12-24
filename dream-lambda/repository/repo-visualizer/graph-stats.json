@@ -1,15 +1,14 @@
 {
-  "generatedAt": "2026-12-24T22:50:48.647Z",
-  "totalFiles": 2323,
+  "generatedAt": "2026-12-24T22:54:56.652Z",
+  "totalFiles": 2325,
   "totalNodes": 8357,
-  "totalEdges": 8998,
-  "totalFunctionAndClassNodes": 4941,
-  "orphanCount": 4174,
+  "totalEdges": 9026,
+  "totalFunctionAndClassNodes": 4939,
+  "orphanCount": 4169,
   "countsByType": {
     "folder": 640,
-    "function": 4669,
-    "tsx": 351,
-    "ts": 973,
+    "function": 4667,
+    "tsx": 353,
     "file": 82,
     "doc": 243,
     "config": 290,
@@ -18,6 +17,7 @@
     "js": 9,
     "mjs": 30,
     "route": 250,
+    "ts": 973,
     "css": 8,
     "cjs": 5,
     "sql-table": 152,
@@ -27,7 +27,7 @@
   "topConnected": [
     {
       "id": "file:src/engin/generated/surfaces.ts",
-      "degree": 597,
+      "degree": 599,
       "label": "surfaces.ts",
       "type": "ts",
       "path": "src/engin/generated/surfaces.ts"

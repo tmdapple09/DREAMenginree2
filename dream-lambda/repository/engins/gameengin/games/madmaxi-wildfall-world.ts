@@ -308,7 +308,7 @@ function hazardRate(zone: WildfallZone, player: WildfallVec2): number {
 }
 
 function distance(a: WildfallVec2, b: WildfallVec2): number { return Math.hypot(a.x - b.x, a.y - b.y); }
-function clamp(value: number, min: number, max: number): number { return Math.max(min, Math.min(max, value)); }
+export function clamp(value: number, min: number, max: number): number { return Math.max(min, Math.min(max, value)); }
 function appendLog(state: Pick<WildfallState, 'log'>, message: string): string[] { return [message, ...state.log].slice(0, MAX_LOG); }
 
 export function wildfallHeroWeapon(heroId: WildfallHeroId): Pick<WildfallHero, 'weaponName' | 'weaponKind' | 'palette'> {

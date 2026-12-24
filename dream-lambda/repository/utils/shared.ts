@@ -97,3 +97,25 @@ export function relTime(iso: string): string {
   if (s < 86400) return `${Math.floor(s / 3600)}h`;
   return `${Math.floor(s / 86400)}d`;
 }
+
+export function cardStyle(item: { emoji: string; label: string; href: string; color: string; }): CSSProperties {
+  return {
+    background: "rgba(255,255,255,0.82)",
+    backdropFilter: "blur(20px)",
+    WebkitBackdropFilter: "blur(20px)",
+    borderRadius: 16,
+    padding: "18px 16px",
+    border: `1px solid ${item.color}20`,
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
+    cursor: "pointer",
+  };
+}
+
+export const enginRowStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: 8,
+  marginBottom: 10,
+};

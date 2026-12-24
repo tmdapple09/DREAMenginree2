@@ -26,7 +26,7 @@ export const BUTTON_GROUPS = {
     { label: "Terms of Service",         href: "/terms" },
     { label: "Cookie Preferences",       href: "/cookies" },
     { label: "Two-Factor Authentication",href: "/account/2fa" },
-    { label: "Active Sessions",          href: "/account/sessions" },
+    { label: "Active Sessions",          href: "/settings/account" },
     { label: "Download My Data",         href: "/account/data-export" },
     { label: "Data Deletion Request",    href: "/account/data-delete" },
   ],

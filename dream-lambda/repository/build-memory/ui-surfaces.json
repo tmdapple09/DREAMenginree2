@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:50:47.387Z",
+  "generated_at": "2026-12-24T22:54:55.378Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 124,
   "surfaces": [
@@ -290,6 +290,10 @@
         {
           "name": "GAME_QUALITY_PILLARS",
           "from": "@/engins/gameengin/games/quality-plan"
+        },
+        {
+          "name": "SparklesBox",
+          "from": "@/components/ui/dream.SparklesBox"
         }
       ]
     },
@@ -1472,6 +1476,10 @@
         {
           "name": "DreamWord",
           "from": "@/components/ui/dream.DreamWord"
+        },
+        {
+          "name": "EyeBar",
+          "from": "@/components/ui/dream.EyeBar"
         }
       ]
     },

@@ -363,6 +363,10 @@ interface CardProps {
   onComment: (id: string) => void;
 }
 
+function lightGradient() {
+  return `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`;
+}
+
 function PostCard({ post, isActive, onSwipeLeft, onSwipeRight, onLike, liked, saved, onSave, onShare, onComment }: CardProps) {
   const touchStart = useRef<{ x: number; y: number; at: number } | null>(null);
   const hasDark = isImage(post.media_url);
@@ -412,7 +416,7 @@ function PostCard({ post, isActive, onSwipeLeft, onSwipeRight, onLike, liked, sa
       {!hasDark && (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '28px 20px 150px', position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 18 }}>
-            <div style={{ width: 28, height: 28, borderRadius: 9, background: `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: nmR(3) }}>
+            <div style={{ width: 28, height: 28, borderRadius: 9, background: lightGradient(), display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: nmR(3) }}>
               <span style={{ fontSize: 14, color: '#fff', fontWeight: 900 }}>D</span>
             </div>
             <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.10em', color: DR.sky, textTransform: 'uppercase' }}>DreamR</span>
@@ -511,7 +515,7 @@ function SuggestedContentCard({ post, onSwipeLeft, onSwipeRight }: {post: FeedPo
     >
       
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 24 }}>
-        <div style={{ width: 30, height: 30, borderRadius: 9, background: `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: nmR(3) }}>
+        <div style={{ width: 30, height: 30, borderRadius: 9, background: lightGradient(), display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: nmR(3) }}>
           <Sparkles size={14} color="#fff" />
         </div>
         <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: DR.sky }}>You might love this</span>
@@ -566,7 +570,7 @@ function SuggestedCreatorCard({ creator }: {creator: SuggestedCreator}) {
 
       
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 24 }}>
-        <div style={{ width: 30, height: 30, borderRadius: 9, background: `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: nmR(3) }}>
+        <div style={{ width: 30, height: 30, borderRadius: 9, background: lightGradient(), display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: nmR(3) }}>
           <UserPlus size={14} color="#fff" />
         </div>
         <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: DR.sky }}>Connect with</span>
@@ -577,7 +581,7 @@ function SuggestedCreatorCard({ creator }: {creator: SuggestedCreator}) {
         {creator.avatar_url ? (
           <Image src={creator.avatar_url} alt="" width={72} height={72} style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', margin: '0 auto 12px', display: 'block', boxShadow: nmR(5) }} />
         ) : (
-          <div style={{ width: 72, height: 72, borderRadius: '50%', background: `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 800, color: '#fff', margin: '0 auto 12px', boxShadow: nmR(5) }}>
+          <div style={{ width: 72, height: 72, borderRadius: '50%', background: lightGradient(), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 800, color: '#fff', margin: '0 auto 12px', boxShadow: nmR(5) }}>
             {(creator.display_name ?? creator.handle ?? '?')[0]?.toUpperCase()}
           </div>
         )}
@@ -597,7 +601,7 @@ function SuggestedCreatorCard({ creator }: {creator: SuggestedCreator}) {
           type="button"
           onClick={handleFollow}
           disabled={following}
-          style={{ padding: '12px 32px', borderRadius: 99, border: 'none', cursor: following ? 'default' : 'pointer', fontFamily: DR.font, fontWeight: 800, fontSize: 13, background: following ? DR.bg : `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`, color: following ? DR.sky : '#fff', boxShadow: following ? nmI(3) : '0 6px 20px rgba(91,168,212,0.35)', display: 'inline-flex', alignItems: 'center', gap: 7, transition: 'all 200ms' }}>
+          style={{ padding: '12px 32px', borderRadius: 99, border: 'none', cursor: following ? 'default' : 'pointer', fontFamily: DR.font, fontWeight: 800, fontSize: 13, background: following ? DR.bg : lightGradient(), color: following ? DR.sky : '#fff', boxShadow: following ? nmI(3) : '0 6px 20px rgba(91,168,212,0.35)', display: 'inline-flex', alignItems: 'center', gap: 7, transition: 'all 200ms' }}>
           {following ? <><UserCheck size={15} /> Following</> : <><UserPlus size={15} /> Follow</>}
         </button>
       </div>
@@ -948,7 +952,7 @@ export default function DreamRFeed({ userId, initialPosts }: DreamRFeedProps) {
                   {c.avatar_url ? (
                     <Image src={c.avatar_url} alt="" width={45} height={45} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
                   ) : (
-                    <div style={{ width: 45, height: 45, borderRadius: '50%', background: `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, color: '#fff', flexShrink: 0 }}>
+                    <div style={{ width: 45, height: 45, borderRadius: '50%', background: lightGradient(), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, color: '#fff', flexShrink: 0 }}>
                       {(c.display_name ?? c.handle ?? '?')[0]?.toUpperCase()}
                     </div>
                   )}
@@ -1006,7 +1010,7 @@ export default function DreamRFeed({ userId, initialPosts }: DreamRFeedProps) {
                   padding: '7px 14px', borderRadius: 99, border: 'none', cursor: 'pointer',
                   fontFamily: DR.font, fontSize: 11, fontWeight: 700,
                   background: active
-                    ? `linear-gradient(135deg,${DR.skyLight},${DR.sky} 55%,${DR.gold})`
+                    ? lightGradient()
                     : DR.bg,
                   color: active ? '#fff' : DR.textDim,
                   boxShadow: active ? '0 3px 14px rgba(91,168,212,0.35)' : nmR(3),

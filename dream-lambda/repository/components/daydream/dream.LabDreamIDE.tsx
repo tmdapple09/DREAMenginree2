@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { dimButtonStyle } from '@/utils/shared';
+import type { CSSProperties } from 'react';
 
 const VIZ_TYPES: Array<{ id: VizType; label: string; desc: string }> = [
   {
@@ -151,6 +152,18 @@ function getMockOutput(language: Language, simId: SimId): string[] {
       ];
   }
 }
+
+const dimRowStyle: CSSProperties = {
+  padding: "7px 12px",
+  borderBottom: "1px solid rgba(160,195,240,0.1)",
+  fontSize: 10,
+  fontWeight: 700,
+  color: "var(--de-text-dim)",
+  letterSpacing: "0.06em",
+  display: "flex",
+  alignItems: "center",
+  gap: 6,
+};
 
 export default function LabDreamIDE() {
   const [language, setLanguage] = useState<Language>("python");
@@ -434,17 +447,7 @@ export default function LabDreamIDE() {
               }}
             >
               <div
-                style={{
-                  padding: "7px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimRowStyle}
               >
                 OUTPUT
                 <span style={{ marginLeft: "auto" }}>
@@ -548,17 +551,7 @@ export default function LabDreamIDE() {
               }}
             >
               <div
-                style={{
-                  padding: "7px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimRowStyle}
               >
                 INPUT
                 <span
@@ -699,17 +692,7 @@ export default function LabDreamIDE() {
           {!swapped && (
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div
-                style={{
-                  padding: "7px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimRowStyle}
               >
                 OUTPUT
                 <span style={{ marginLeft: "auto" }}>
@@ -807,17 +790,7 @@ export default function LabDreamIDE() {
           {swapped && (
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div
-                style={{
-                  padding: "7px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimRowStyle}
               >
                 INPUT
                 <span

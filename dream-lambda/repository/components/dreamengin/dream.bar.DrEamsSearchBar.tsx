@@ -11,6 +11,7 @@ import {
 import { ArrowRight, MessageCircle, Search, Sparkles, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { enginRowStyle } from '@/utils/shared';
 
 
 
@@ -371,12 +372,7 @@ export default function DrEamsSearchBar({ onOpenDrEams }: DrEamsSearchBarProps) 
           `}</style>
 
           
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            marginBottom: 10,
-          }}>
+          <div style={enginRowStyle}>
             <DrEamsBadge size={28} />
             <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--de-heading)' }}>
               Dr. Eams

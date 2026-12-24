@@ -3,6 +3,7 @@
 import { n as MOND_N } from '@/dreamr/torridity/constants';
 import { useEffect, useRef } from 'react';
 import { lengthOf } from '@/utils/shared';
+import { clamp } from '@/engins/starmakerengin/music/starmaker';
 
 const MIN_PARTICLES = 10001;
 const MAX_PARTICLES = 20001;
@@ -111,9 +112,6 @@ interface Galaxy {
   tiltY: number;
 }
 
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}
 
 function smoothstep(edge0: number, edge1: number, value: number): number {
   const x = clamp((value - edge0) / (edge1 - edge0), 0, 1);

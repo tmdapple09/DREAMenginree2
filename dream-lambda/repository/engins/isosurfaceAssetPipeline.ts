@@ -1,4 +1,5 @@
 import { createSphereSDF, meshToSnapshot, runDualContouring, type Mesh, type MeshDiagnostics, type Vec3 } from '@/engins/isosurfaceDualContouring';
+import { clamp } from '@/engins/gameengin/games/madmaxi-wildfall-world';
 export { meshToSnapshot, validateMesh } from '@/engins/isosurfaceDualContouring';
 import type { DomainObject } from '@/engins/contentengin/assetTypes';
 import { scanMeshForGameReadiness, type IntrinsicAssetScanReport } from '@/engins/contentengin/scan/intrinsicAssetScanner';
@@ -93,7 +94,6 @@ export function createImplicitAssetWorkspaceObject(ownerId = 'local-user', runti
   };
 }
 
-function clamp(n: number, min: number, max: number): number { return Math.max(min, Math.min(max, n)); }
 function clamp01(n: number): number { return clamp(Number.isFinite(n) ? n : 0, 0, 1); }
 function addVec(a: Vec3, b: Vec3): Vec3 { return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z }; }
 function subVec(a: Vec3, b: Vec3): Vec3 { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }

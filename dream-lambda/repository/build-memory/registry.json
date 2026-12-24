@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T22:50:47.771Z",
+  "generatedAt": "2026-12-24T22:54:55.765Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 314,
+    "surface": 316,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 279,
@@ -5406,6 +5406,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.EyeBar",
+      "slot": "surface",
+      "path": "components/ui/dream.EyeBar.tsx",
+      "engine": "Universal",
+      "exports": [
+        "EyeBar"
+      ]
+    },
+    {
       "id": "components/ui/dream.IconList",
       "slot": "surface",
       "path": "components/ui/dream.IconList.tsx",
@@ -5479,6 +5488,15 @@
       "engine": "Universal",
       "exports": [
         "SoftRow"
+      ]
+    },
+    {
+      "id": "components/ui/dream.SparklesBox",
+      "slot": "surface",
+      "path": "components/ui/dream.SparklesBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "SparklesBox"
       ]
     },
     {
@@ -6518,6 +6536,7 @@
       "path": "engins/codeengin-ui/core/parser.ts",
       "engine": "CodeEngin",
       "exports": [
+        "checkJSON",
         "checkPythonIndent",
         "extractGoSymbols",
         "extractPythonSymbols",
@@ -8721,6 +8740,7 @@
       "exports": [
         "activateWildfallHeroAbility",
         "castWildfallRay",
+        "clamp",
         "createWildfallRng",
         "createWildfallState",
         "currentWildfallZone",
@@ -10562,6 +10582,7 @@
       "engine": "Universal",
       "exports": [
         "buildReleaseStrategy",
+        "clamp",
         "createMelodySuggestions",
         "MelodySuggestion",
         "MelodySuggestionInput",

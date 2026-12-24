@@ -18,6 +18,7 @@ import {
   type RenderEnginSceneObject,
   type RenderGpuCullBounds,
 } from '@/engins/renderengin/webgpu';
+import { clamp } from '@/engins/gameengin/games/madmaxi-wildfall-world';
 
 type ColorRGB = { r: number; g: number; b: number };
 type ColoredMesh = Mesh & { vertexColors?: ColorRGB[]; palette?: ColorRGB[] };
@@ -739,7 +740,6 @@ function line(ctx: CanvasRenderingContext2D, a: { x: number; y: number; visible?
 }
 function pointDistance(a: PointerPoint, b: PointerPoint): number { return Math.hypot(a.x - b.x, a.y - b.y); }
 function pointCenter(a: PointerPoint, b: PointerPoint): PointerPoint { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
-function clamp(n: number, min: number, max: number): number { return Math.max(min, Math.min(max, n)); }
 function sub(a: Vec3, b: Vec3): Vec3 { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
 function cross(a: Vec3, b: Vec3): Vec3 { return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x }; }
 function dot(a: Vec3, b: Vec3): number { return a.x * b.x + a.y * b.y + a.z * b.z; }

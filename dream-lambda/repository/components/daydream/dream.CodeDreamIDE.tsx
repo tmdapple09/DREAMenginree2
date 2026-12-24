@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { dimButtonStyle } from '@/utils/shared';
+import type { CSSProperties } from 'react';
 
 
 type Language = "python" | "javascript" | "typescript" | "bash";
@@ -349,6 +350,18 @@ function AsciiBarChart({
     </div>
   );
 }
+
+const dimBoldRowStyle: CSSProperties = {
+  padding: "8px 12px",
+  borderBottom: "1px solid rgba(160,195,240,0.1)",
+  fontSize: 10,
+  fontWeight: 700,
+  color: "var(--de-text-dim)",
+  letterSpacing: "0.06em",
+  display: "flex",
+  alignItems: "center",
+  gap: 6,
+};
 
 export default function CodeDreamIDE() {
   const [language, setLanguage] = useState<Language>("python");
@@ -715,17 +728,7 @@ export default function CodeDreamIDE() {
               }}
             >
               <div
-                style={{
-                  padding: "8px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimBoldRowStyle}
               >
                 PREVIEW
                 <span style={{ marginLeft: "auto" }}>
@@ -972,17 +975,7 @@ export default function CodeDreamIDE() {
               }}
             >
               <div
-                style={{
-                  padding: "8px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimBoldRowStyle}
               >
                 EDITOR
                 <span
@@ -1135,17 +1128,7 @@ export default function CodeDreamIDE() {
           {!swapped && (
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div
-                style={{
-                  padding: "8px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimBoldRowStyle}
               >
                 PREVIEW
                 <span style={{ marginLeft: "auto" }}>
@@ -1398,17 +1381,7 @@ export default function CodeDreamIDE() {
           {swapped && (
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div
-                style={{
-                  padding: "8px 12px",
-                  borderBottom: "1px solid rgba(160,195,240,0.1)",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: "var(--de-text-dim)",
-                  letterSpacing: "0.06em",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={dimBoldRowStyle}
               >
                 EDITOR
                 <span

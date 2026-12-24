@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import React, { useRef, useState } from "react";
+import { enginRowStyle } from '@/utils/shared';
 
 export type WidgetType =
   | "bio"
@@ -1172,12 +1173,7 @@ function WidgetContent(p: WidgetContentProps) {
       return (
         <div>
           <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 10,
-            }}
+            style={enginRowStyle}
           >
             <div
               style={{

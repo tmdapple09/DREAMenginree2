@@ -80,7 +80,7 @@ const MAJOR_INTERVALS = [0, 2, 4, 5, 7, 9, 11] as const;
 const MINOR_INTERVALS = [0, 2, 3, 5, 7, 8, 10] as const;
 const STEM_EXPORT_COUNT = 4;
 
-function clamp(value: number, min: number, max: number): number {
+export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 

@@ -96,18 +96,5 @@ function checkBracketBalance(content: string, lang: string): ParseError[] {
   return errors;
 }
 
-function checkJSON(content: string): ParseError[] {
-  try {
-    JSON.parse(content);
-    return [];
-  } catch (e: unknown) {
-    const msg: string = e instanceof Error ? e.message : 'Invalid JSON';
-    const posMatch = msg.match(/line (\d+) column (\d+)/);
-    if (posMatch) {
-      return [{ line: Number(posMatch[1]), col: Number(posMatch[2]), message: msg, severity: 'error' }];
-    }
-    return [{ line: 1, col: 1, message: msg, severity: 'error' }];
-  }
-}
 
 

@@ -84,6 +84,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { newId } from '@/utils/shared';
 import type { CSSProperties } from 'react';
+import { clamp } from '@/engins/starmakerengin/music/starmaker';
 
 
 
@@ -184,9 +185,6 @@ function createEmptyBeatGrid(): BeatGrid {
   );
 }
 
-function clamp(v: number, lo: number, hi: number): number {
-  return Math.min(hi, Math.max(lo, v));
-}
 
 function getDefaultChord(musicalKey: MusicalKey, keyMode: 'major' | 'minor'): string {
   return `${musicalKey}${keyMode === 'minor' ? 'min' : 'maj'}`;
