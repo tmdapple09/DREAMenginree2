@@ -2,9 +2,9 @@
 
 Newest run first.
 
-## Run 4 (2026-12-24 22:32 UTC)
+## Run 4 (2026-12-24 22:36 UTC)
 
-**How well it knows your code: 43%.** That is how often its first guess is right about which part of the app belongs in a place it was never shown. Its never-trained twin gets 18%. The right answer is in its first ten guesses 88% of the time (the twin: 71%).
+**How well it knows your code: 44%.** That is how often its first guess is right about which part of the app belongs in a place it was never shown. Its never-trained twin gets 18%. The right answer is in its first ten guesses 89% of the time (the twin: 71%).
 
 | | Before this run | After |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Newest run first.
 | Things the app asks for that are not there | 77 | 61 |
 | Compile errors | 10 | 4 |
 | Size of the code (words and symbols) | 725,794 | 725,872 |
-| Rounds in its life | 114 | 115 |
+| Rounds in its life | 114 | 116 |
 
 ### What it wrote (12 changes in 12 files)
 
@@ -30,6 +30,21 @@ Every change was compiled with everything that leans on it, then run and compare
 - `/app/daydream/games` led nowhere. 1 file that sent people there now sends them to `/daydream/games`. It was 84% sure.
 - `/help` led nowhere. 1 file that sent people there now sends them to `/settings/help`. It was 78% sure.
 - `/create` led nowhere. 4 files that sent people there now send them to `/daydream/create`. It was 69% sure.
+
+Put back, because the whole app did not build with it:
+
+- Wrote the page `/game`. The app sent people there but it did not exist. It shows `GameRemote`, which was finished but no page showed it.
+- `/account/profile` led nowhere. 1 file that sent people there now sends them to `/edit-profiledream`.
+- Wrote the page `/status`. The app sent people there but it did not exist. It shows `BabylonOptimizeroScene`, which was finished but no page showed it.
+- `/forgot-password` led nowhere. 1 file that sent people there now sends them to `/auth/reset-password`.
+- `/account/data-delete` led nowhere. 1 file that sent people there now sends them to `/engines/lab/data`.
+- `/account/data-export` led nowhere. 1 file that sent people there now sends them to `/engines/lab/data`.
+- `Toggle` was written out 6 times. Now it is written once, in `components/ui/dream.Toggle.tsx`.
+- `checkBracketBalance` was written out 2 times. Now it is written once, in `engins/CodeEngin/core/parser.ts`.
+- Wrote `ArrowButton` in `components/panels/dream.ArrowButton.tsx`. The same code was written out in 8 places in 8 files; they all use it now.
+- `AgentPanel` was written out 2 times. Now it is written once, in `engins/AgentPanel.tsx`.
+- Wrote `messageOf` in `utils/messageOf.ts`. The same code was written out in 35 places in 26 files; they all use it now.
+- Wrote `meanOf` in `utils/shared.ts`. The same code was written out in 19 places in 12 files; they all use it now.
 
 <details><summary>Every file it changed (12)</summary>
 
@@ -65,67 +80,67 @@ The app sends people to these addresses, or asks these services for something, a
 
 | Address | Closest thing in the app | How sure |
 | --- | --- | --- |
-| `/game` | `GameRemote` | 67% |
-| `/forgot-password` | `/auth/reset-password` | 67% |
+| `/game` | `GameRemote` | 63% |
+| `/forgot-password` | `/auth/reset-password` | 62% |
 | `/dreams` | `/settings/dreams` | 61% |
 | `/api/profiles/search` | `/api/close-friends` | 59% |
-| `/account/profile` | `/edit-profiledream` | 56% |
-| `/account/security` | `/settings/security` | 55% |
-| `/api/analytics` | `/api/connectors/status` | 51% |
+| `/account/security` | `/settings/security` | 52% |
 | `/privacy` | `PrivacyPanel` | 50% |
-| `/account/data-delete` | `/engines/lab/data` | 40% |
-| `/account/data-export` | `/engines/lab/data` | 38% |
-| `/notifications` | `/settings/notifications` | 37% |
-| `/account/sessions` | `/settings/account` | 36% |
+| `/api/analytics` | `/api/connectors/status` | 50% |
+| `/account/profile` | `/edit-profiledream` | 47% |
+| `/notifications` | `/settings/notifications` | 40% |
+| `/account/sessions` | `/settings/account` | 37% |
+| `/account/data-delete` | `/engines/lab/data` | 37% |
+| `/account/data-export` | `/engines/lab/data` | 36% |
 | `/api/settings/controls` | `/api/settings/feed` | 35% |
-| `/signup` | `/daydream/create` | 30% |
+| `/api/widgets` | `/api/profile` | 31% |
 | `/status` | `CrossEnginStatusPanel` | 30% |
-| `/account/connections` | `/settings/account` | 27% |
-| `/api/widgets` | `/api/profile` | 27% |
+| `/account/connections` | `/settings/account` | 28% |
 | `/account/2fa` | `/settings/account` | 26% |
+| `/signup` | `/daydream/create` | 26% |
 | `/account/subscriptions` | `/settings/account` | 25% |
 | `/account/payments` | `/settings/account` | 24% |
-| `/api/account/delete` | `/api/notifications` | 23% |
-| `/lab/*/edit` | `/edit-profiledream` | 22% |
 | `/account/billing` | `/settings/account` | 22% |
-| `/app/daydream/music` | `/daydream/games` | 18% |
-| `/daydream/analytics` | nothing fits | 15% |
-| `/engines/game` | nothing fits | 12% |
-| `/cookies` | nothing fits | 11% |
-| `/support/feature` | nothing fits | 11% |
-| `/developer/webhooks` | nothing fits | 11% |
-| `/legal` | nothing fits | 11% |
-| `/templates` | nothing fits | 11% |
-| `/accessibility` | nothing fits | 11% |
-| `/developer/api-keys` | nothing fits | 11% |
-| `/affiliates` | nothing fits | 10% |
-| `/blog` | nothing fits | 10% |
-| `/careers` | nothing fits | 10% |
-| `/compliance` | nothing fits | 10% |
-| `/dashboard` | nothing fits | 10% |
-| `/faq` | nothing fits | 10% |
-| `/licensing` | nothing fits | 10% |
-| `/newsletter` | nothing fits | 10% |
-| `/partners` | nothing fits | 10% |
-| `/disclaimer` | nothing fits | 10% |
-| `/support/bug` | nothing fits | 10% |
-| `/integrations` | nothing fits | 10% |
-| `/updates` | nothing fits | 10% |
-| `/press` | nothing fits | 10% |
-| `/developer/sandbox` | nothing fits | 10% |
-| `/support/contact` | nothing fits | 10% |
-| `/developer/logs` | nothing fits | 10% |
-| `/developer/diagnostics` | nothing fits | 10% |
-| `/signin` | nothing fits | 10% |
-| `/verify-email` | nothing fits | 10% |
-| `/support/ticket` | nothing fits | 10% |
-| `/developer/usage` | nothing fits | 10% |
-| `/community` | nothing fits | 10% |
-| `/terms` | nothing fits | 10% |
-| `/developer` | nothing fits | 9% |
-| `/social` | nothing fits | 9% |
-| `/acceptable-use` | nothing fits | 9% |
-| `/search` | nothing fits | 3% |
+| `/lab/*/edit` | `/lab` | 21% |
+| `/api/account/delete` | `/api/notifications` | 20% |
+| `/app/daydream/music` | `/daydream/games` | 17% |
+| `/daydream/analytics` | nothing fits | 14% |
+| `/engines/game` | nothing fits | 11% |
+| `/cookies` | nothing fits | 10% |
+| `/support/feature` | nothing fits | 9% |
+| `/developer/webhooks` | nothing fits | 9% |
+| `/templates` | nothing fits | 9% |
+| `/legal` | nothing fits | 9% |
+| `/developer/api-keys` | nothing fits | 9% |
+| `/accessibility` | nothing fits | 9% |
+| `/support/bug` | nothing fits | 9% |
+| `/press` | nothing fits | 9% |
+| `/disclaimer` | nothing fits | 9% |
+| `/affiliates` | nothing fits | 9% |
+| `/blog` | nothing fits | 9% |
+| `/careers` | nothing fits | 9% |
+| `/compliance` | nothing fits | 9% |
+| `/dashboard` | nothing fits | 9% |
+| `/faq` | nothing fits | 9% |
+| `/licensing` | nothing fits | 9% |
+| `/newsletter` | nothing fits | 9% |
+| `/partners` | nothing fits | 9% |
+| `/updates` | nothing fits | 9% |
+| `/integrations` | nothing fits | 9% |
+| `/developer/sandbox` | nothing fits | 8% |
+| `/support/contact` | nothing fits | 8% |
+| `/developer/diagnostics` | nothing fits | 8% |
+| `/developer/logs` | nothing fits | 8% |
+| `/verify-email` | nothing fits | 8% |
+| `/signin` | nothing fits | 8% |
+| `/support/ticket` | nothing fits | 8% |
+| `/developer/usage` | nothing fits | 8% |
+| `/terms` | nothing fits | 8% |
+| `/community` | nothing fits | 8% |
+| `/social` | nothing fits | 8% |
+| `/developer` | nothing fits | 8% |
+| `/acceptable-use` | nothing fits | 8% |
+| `/search` | nothing fits | 4% |
 
 ### How it built itself
 
@@ -134,17 +149,23 @@ Each round it writes code, practises on what the app is now, and looks for new n
 | Round | Changes kept | Tried | Whole app builds | First guess right | In its top ten | New neurons |
 | --- | --- | --- | --- | --- | --- | --- |
 | 115 | 12 | 13 | yes | 43% | 88% | “the file it is in → files that lean on those → files those lean on → the parts in there”; “the words around it → parts named with those words → files that use them → files those lean on → the parts in there” |
+| 116 | 0 | 13 | yes | 44% | 89% | “the words around it → parts those words go with → the words in their names → parts named with those words”; “the file it is in → files that lean on those → files those lean on → files those lean on → files those lean on → the parts in there” |
 
-It now has 9 ring neurons and 17 evidence neurons (2 of them it grew itself), 747 weights, and reads 9,605 parts of the app and 17,516 places where they lean on each other. It has taken 200 steps of `DREAM16Joint` in its life.
+It now has 9 ring neurons and 19 evidence neurons (4 of them it grew itself), 801 weights, and reads 9,605 parts of the app and 17,516 places where they lean on each other. It has taken 240 steps of `DREAM16Joint` in its life.
 
 How often each kind of change has worked, in its whole life (this decides what it tries first):
 
-- fix an address that led nowhere: kept 11 of 11
+- fix an address that led nowhere: kept 17 of 18
+- write repeated code once (sum): kept 2 of 2
+- share one copy (component): kept 2 of 2
+- write repeated code once (jsx): kept 1 of 1
+- share one copy (function): kept 1 of 1
 - write something missing: kept 1 of 1
 
 Why it threw ideas away this run (it remembers them, so it does not try them again):
 
 - 1 time: the closest service does not take the same questions or give the same answers
+- 1 time: what it shows did not draw
 
 Good to know:
 

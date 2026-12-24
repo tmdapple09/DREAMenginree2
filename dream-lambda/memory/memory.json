@@ -1,10 +1,23 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 115,
+ "rounds": 116,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
-  "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers"
+  "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
+  "open /forgot-password with components/auth/dream.PasswordField.tsx#PasswordField": "what it shows did not draw: it is empty",
+  "open /game with components/games/dream.remote.GameRemoteSurface.tsx#GameRemote": "the whole app did not build with it",
+  "open /account/profile at /edit-profiledream": "the whole app did not build with it",
+  "open /status with components/overlays/dream.RootStatusScreen.tsx#RootStatusScreen": "the whole app did not build with it",
+  "open /forgot-password at /auth/reset-password": "the whole app did not build with it",
+  "open /account/data-delete at /engines/lab/data": "the whole app did not build with it",
+  "open /account/data-export at /engines/lab/data": "the whole app did not build with it",
+  "share Toggle bec9b1ef95b1e86d": "the whole app did not build with it",
+  "share checkBracketBalance 19689806184634e0": "the whole app did not build with it",
+  "fold a976eba60e3f28fb": "the whole app did not build with it",
+  "share AgentPanel 31d42449d16dbd86": "the whole app did not build with it",
+  "fold 55ef2f8f9bc44721": "the whole app did not build with it",
+  "fold 0ed59083932704f5": "the whole app did not build with it"
  },
  "jobs": {
   "write": {
@@ -12,8 +25,24 @@
    "kept": 1
   },
   "open": {
-   "tried": 11,
-   "kept": 11
+   "tried": 18,
+   "kept": 17
+  },
+  "share component": {
+   "tried": 2,
+   "kept": 2
+  },
+  "share function": {
+   "tried": 1,
+   "kept": 1
+  },
+  "fold jsx": {
+   "tried": 1,
+   "kept": 1
+  },
+  "fold sum": {
+   "tried": 2,
+   "kept": 2
   }
  },
  "history": [
@@ -26,6 +55,19 @@
    "grew": [
     "the file it is in → files that lean on those → files those lean on → the parts in there",
     "the words around it → parts named with those words → files that use them → files those lean on → the parts in there"
+   ],
+   "asked": 61,
+   "size": 725872
+  },
+  {
+   "round": 116,
+   "first": 0.4386,
+   "ten": 0.8935,
+   "bits": 3.1354,
+   "kept": 0,
+   "grew": [
+    "the words around it → parts those words go with → the words in their names → parts named with those words",
+    "the file it is in → files that lean on those → files those lean on → files those lean on → files those lean on → the parts in there"
    ],
    "asked": 61,
    "size": 725872
@@ -151,6 +193,20 @@
    "part used by file",
    "file leans on file",
    "file holds part"
+  ],
+  [
+   "near",
+   "word goes with part",
+   "part is named word",
+   "word names part"
+  ],
+  [
+   "file",
+   "file leaned on by file",
+   "file leans on file",
+   "file leans on file",
+   "file leans on file",
+   "file holds part"
   ]
  ],
  "neurons_refused": {},
@@ -179,11 +235,11 @@
   "why": []
  },
  "units": 9,
- "tick": 200,
+ "tick": 240,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 200
+ "tick16": 240
 }
