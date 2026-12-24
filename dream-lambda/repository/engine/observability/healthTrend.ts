@@ -1,4 +1,5 @@
 import type { LoopIteration, LoopStatus } from '@/engine/agents/idariLoop';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -80,7 +81,7 @@ export function getMTTR(iterations: readonly LoopIteration[]): number | null {
   }
 
   if (recoveryTimes.length === 0) return null;
-  return recoveryTimes.reduce((a, b) => a + b, 0) / recoveryTimes.length;
+  return sumOf(recoveryTimes) / recoveryTimes.length;
 }
 
 export interface HealthReport {

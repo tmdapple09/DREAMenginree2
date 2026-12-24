@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 116,
+ "rounds": 117,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -17,7 +17,9 @@
   "fold a976eba60e3f28fb": "the whole app did not build with it",
   "share AgentPanel 31d42449d16dbd86": "the whole app did not build with it",
   "fold 55ef2f8f9bc44721": "the whole app did not build with it",
-  "fold 0ed59083932704f5": "the whole app did not build with it"
+  "fold 0ed59083932704f5": "the whole app did not build with it",
+  "fold fc5e003e043d8fb8": "it leans on something that changes later",
+  "fold 5b22b92b91ad32e4": "did not compile: engine/engin-runtime/EnginBaseState.ts: Argument of type 'unknown' is not assignable to parameter of type 'object'."
  },
  "jobs": {
   "write": {
@@ -25,24 +27,28 @@
    "kept": 1
   },
   "open": {
-   "tried": 18,
-   "kept": 17
+   "tried": 22,
+   "kept": 21
   },
   "share component": {
    "tried": 2,
    "kept": 2
   },
   "share function": {
-   "tried": 1,
-   "kept": 1
+   "tried": 5,
+   "kept": 5
   },
   "fold jsx": {
-   "tried": 1,
-   "kept": 1
-  },
-  "fold sum": {
    "tried": 2,
    "kept": 2
+  },
+  "fold sum": {
+   "tried": 5,
+   "kept": 4
+  },
+  "fold style": {
+   "tried": 1,
+   "kept": 1
   }
  },
  "history": [
@@ -71,6 +77,18 @@
    ],
    "asked": 61,
    "size": 725872
+  },
+  {
+   "round": 117,
+   "first": 0.4694,
+   "ten": 0.891,
+   "bits": 3.1716,
+   "kept": 12,
+   "grew": [
+    "the file it is in → the parts in there"
+   ],
+   "asked": 57,
+   "size": 724861
   }
  ],
  "made": [
@@ -178,6 +196,139 @@
     "coresurfaces/home/buttons/button-groups.ts",
     "daydreams/create/page.tsx"
    ]
+  },
+  {
+   "round": 117,
+   "how": "open /dreams at /settings/dreams",
+   "what": "`/dreams` led nowhere. 1 file that sent people there now sends them to `/settings/dreams`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "open /account/security at /settings/security",
+   "what": "`/account/security` led nowhere. 1 file that sent people there now sends them to `/settings/security`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "open /privacy with components/panels/dream.panel.PrivacyPanel.tsx#PrivacyPanel",
+   "what": "Wrote the page `/privacy`. The app sent people there but it did not exist. It shows `PrivacyPanel`, which was finished but no page showed it.",
+   "files": [
+    "app/privacy/page.tsx"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "open /game at /gameengin/cartridges",
+   "what": "`/game` led nowhere. 1 file that sent people there now sends them to `/gameengin/cartridges`.",
+   "files": [
+    "components/branding/dream.Nav.tsx"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "fold 5d62e9e1ced0ad91",
+   "what": "Wrote `ToggleButton` in `components/ui/dream.ToggleButton.tsx`. The same code was written out in 6 places in 6 files; they all use it now.",
+   "files": [
+    "components/ui/dream.ToggleButton.tsx",
+    "app/feed-settings/dream.FeedSettingsClient.tsx",
+    "app/settings/controls/dream.ControlsClient.tsx",
+    "app/settings/privacy/dream.PrivacyClient.tsx",
+    "components/panels/dream.panel.ControlsPanel.tsx",
+    "components/panels/dream.panel.FeedSettingsPanel.tsx",
+    "components/panels/dream.panel.PrivacyPanel.tsx"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "fold 1d98eb05982f87f6",
+   "what": "Wrote `sumOf` in `utils/shared.ts`. The same code was written out in 24 places in 14 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/api/metrics/platform/route.ts",
+    "app/dreamdmbar/_components/dreamr/algorithms/botDetector.ts",
+    "dreamr/botDetection.ts",
+    "engine/agents/idariLoop.ts",
+    "engine/observability/correlator.ts",
+    "engine/observability/healthTrend.ts",
+    "engine/rendering/god-tier/useGodTier.ts",
+    "engine/user-sim/userSimAgent.ts",
+    "engins/contentengin/content/transcriptEditor.ts",
+    "engins/contentengin/scan/intrinsicAssetScanner.ts",
+    "engins/forgeengin/forge/forgeRituals.ts",
+    "engins/gameengin/GameRuntime.tsx",
+    "engins/gameengin/games/performance-baseline.ts",
+    "engins/renderengin/liveBenchmark.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "fold 5e9799b8c0cb9d29",
+   "what": "Wrote `messageOf` in `utils/shared.ts`. The same code was written out in 22 places in 9 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "components/dream.CreatePostModal.tsx",
+    "components/offline/dream.OfflineRuntimeBootstrap.tsx",
+    "engine/offline/offlineCache.ts",
+    "engine/rendering/babylon/createEngine.ts",
+    "engine/rendering/webgpu.ts",
+    "engins/codeengin/diagnostics.ts",
+    "engins/engin.CodeEngin.tsx",
+    "engins/renderengin/RenderEnginViewport.tsx",
+    "engins/renderengin/wasmAcceleration.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "share parseCode c59336ed13c92bbd",
+   "what": "`parseCode` was written out 2 times. Now it is written once, in `engins/codeengin-ui/core/parser.ts`.",
+   "files": [
+    "engins/CodeEngin/core/parser.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "share extractTSSymbols 77c07eee24263f64",
+   "what": "`extractTSSymbols` was written out 2 times. Now it is written once, in `engins/codeengin-ui/core/parser.ts`.",
+   "files": [
+    "engins/codeengin-ui/core/parser.ts",
+    "engins/CodeEngin/core/parser.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "share extractRustSymbols 38e25ac062473215",
+   "what": "`extractRustSymbols` was written out 2 times. Now it is written once, in `engins/codeengin-ui/core/parser.ts`.",
+   "files": [
+    "engins/codeengin-ui/core/parser.ts",
+    "engins/CodeEngin/core/parser.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "share extractGoSymbols f2557cd32ac4e417",
+   "what": "`extractGoSymbols` was written out 2 times. Now it is written once, in `engins/codeengin-ui/core/parser.ts`.",
+   "files": [
+    "engins/codeengin-ui/core/parser.ts",
+    "engins/CodeEngin/core/parser.ts"
+   ]
+  },
+  {
+   "round": 117,
+   "how": "fold 9c1574df81adad11",
+   "what": "Wrote `capsTextStyle` in `utils/shared.ts`. The same code was written out in 19 places in 5 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/ads/create/page.tsx",
+    "app/daydream/music/upload/page.tsx",
+    "app/lab/new/page.tsx",
+    "app/marketplace/sell/page.tsx",
+    "app/shop/sell/page.tsx"
+   ]
   }
  ],
  "grown": [
@@ -207,11 +358,15 @@
    "file leans on file",
    "file leans on file",
    "file holds part"
+  ],
+  [
+   "file",
+   "file holds part"
   ]
  ],
  "neurons_refused": {},
  "known": {
-  "print": "8c777f4b67eb6648",
+  "print": "69b2d2889c771243",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -230,16 +385,16 @@
   ]
  },
  "built": {
-  "print": "8c777f4b67eb6648",
+  "print": "69b2d2889c771243",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 240,
+ "tick": 280,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 240
+ "tick16": 280
 }

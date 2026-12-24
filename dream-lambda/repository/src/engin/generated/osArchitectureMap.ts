@@ -23,8 +23,8 @@ export const osArchitectureFlow = `User Action / Agent / CI
 export const osSlotCounts = {
   "core-surface": 4,
   "daydream": 2,
-  "surface": 306,
-  "route-surface": 276,
+  "surface": 307,
+  "route-surface": 277,
   "dreamsurface": 15,
   "engin": 277,
   "engine-ruleset": 0,
@@ -391,8 +391,8 @@ export const osArchitectureGraph = {
   "slotCounts": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 306,
-    "route-surface": 276,
+    "surface": 307,
+    "route-surface": 277,
     "dreamsurface": 15,
     "engin": 277,
     "engine-ruleset": 0,
@@ -1872,6 +1872,12 @@ export const osArchitectureStageEntries = {
       "id": "app/policy/page",
       "slot": "route-surface",
       "path": "app/policy/page.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "app/privacy/page",
+      "slot": "route-surface",
+      "path": "app/privacy/page.tsx",
       "engine": "Universal"
     },
     {
@@ -3816,6 +3822,12 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.SocialShareSheet",
       "slot": "surface",
       "path": "components/ui/dream.SocialShareSheet.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.ToggleButton",
+      "slot": "surface",
+      "path": "components/ui/dream.ToggleButton.tsx",
       "engine": "Universal"
     },
     {
@@ -6539,8 +6551,8 @@ User Action / Agent / CI
 | --- | ---: |
 | core-surface | 4 |
 | daydream | 2 |
-| surface | 306 |
-| route-surface | 276 |
+| surface | 307 |
+| route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 277 |
 | engine-ruleset | 0 |

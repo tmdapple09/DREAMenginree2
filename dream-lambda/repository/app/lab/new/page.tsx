@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
+import { capsTextStyle } from '@/utils/shared';
 
 
 
@@ -121,7 +122,7 @@ export default function NewProjectPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Project Title</span>
+                <span style={capsTextStyle}>Project Title</span>
                 <input
                   type="text"
                   value={title}
@@ -134,7 +135,7 @@ export default function NewProjectPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Description</span>
+                <span style={capsTextStyle}>Description</span>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -146,7 +147,7 @@ export default function NewProjectPage( ){
 
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Visibility</span>
+                <span style={capsTextStyle}>Visibility</span>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                   <button
                     type="button"

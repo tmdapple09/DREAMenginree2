@@ -11,6 +11,7 @@ import type {
     SimStep,
 } from '@/types/user-sim';
 import { v4 as uuidv4 } from 'uuid';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -159,7 +160,7 @@ export function perceive(frame: PerceptionFrame): BehaviorSignals {
     total > 0 ? (smallTargets / total) * 0.3 : 0,
     total > 0 ? (unlabelledInteractive / total) * 0.3 : 0,
   ];
-  const friction = clamp01(frictionFactors.reduce((a, b) => a + b, 0));
+  const friction = clamp01(sumOf(frictionFactors));
 
   
   const competingCtas = Math.max(0, ctaCount - 3);
@@ -502,10 +503,10 @@ export function runJourney(input: JourneyRunnerInput): SimJourneyResult {
   const frictionValues = steps.map((s) => s.signals.friction);
   const confusionValues = steps.map((s) => s.signals.confusion);
   const avgFriction = frictionValues.length
-    ? frictionValues.reduce((a, b) => a + b, 0) / frictionValues.length
+    ? sumOf(frictionValues) / frictionValues.length
     : 0;
   const avgConfusion = confusionValues.length
-    ? confusionValues.reduce((a, b) => a + b, 0) / confusionValues.length
+    ? sumOf(confusionValues) / confusionValues.length
     : 0;
 
   const findingsBySeverity = countBySeverity(allFindings);

@@ -5352,5 +5352,13 @@
   "D5351": "MultitrackArrangementPanel",
   "D5352": "PortfolioOptimizationScene",
   "D5353": "verifyGameReadyCertificate",
-  "D5354": "computeIndexedGeometryDigest"
+  "D5354": "computeIndexedGeometryDigest",
+  "D5355": "sumOf",
+  "D5356": "messageOf",
+  "D5357": "PrivacyPage",
+  "D5358": "ToggleButton",
+  "D5359": "capsTextStyle",
+  "D5360": "extractGoSymbols",
+  "D5361": "extractTSSymbols",
+  "D5362": "extractRustSymbols"
 }

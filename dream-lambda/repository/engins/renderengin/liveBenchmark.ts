@@ -1,5 +1,6 @@
 import type { JsonObject } from '@/engine/engin-runtime/EnginBaseState';
 import type { WebGpuRenderEngin } from './webgpu';
+import { sumOf } from '@/utils/shared';
 
 export interface RenderLiveBenchmarkResult extends JsonObject {
   frameCount: number;
@@ -18,7 +19,7 @@ export function isMobileRenderUserAgent(userAgent: string): boolean {
 
 export function summarizeLiveBenchmark(samples: readonly number[], isMobileClassDevice: boolean): RenderLiveBenchmarkResult {
   const frameCount = samples.length;
-  const averageCpuFrameMs = frameCount ? samples.reduce((sum, sample) => sum + sample, 0) / frameCount : 0;
+  const averageCpuFrameMs = frameCount ? sumOf(samples) / frameCount : 0;
   const targetFrameMs = isMobileClassDevice ? 33.4 : 16.7;
   return {
     frameCount,

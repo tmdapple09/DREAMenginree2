@@ -1,4 +1,5 @@
 import type { AbstractEngine } from '@babylonjs/core';
+import { messageOf } from '@/utils/shared';
 
 
 
@@ -37,7 +38,7 @@ async function probeBrowserWebGPU(): Promise<{ supported: boolean; reason?: stri
       if (adapter) return { supported: true };
     } catch (error) {
       if (powerPreference === 'low-power') {
-        return { supported: false, reason: error instanceof Error ? error.message : String(error) };
+        return { supported: false, reason: messageOf(error) };
       }
     }
   }
@@ -73,7 +74,7 @@ export async function createBabylonEngine(
       if (browserProbe.supported && !webGPUSupported) webgpuReason = 'Babylon WebGPUEngine reported unsupported.';
     } catch (error) {
       webGPUSupported = false;
-      webgpuReason = error instanceof Error ? error.message : String(error);
+      webgpuReason = messageOf(error);
     }
   }
 
@@ -89,7 +90,7 @@ export async function createBabylonEngine(
       });
       return { engine, isWebGPU: true, webgpuInitialized: true };
     } catch (error) {
-      webgpuReason = error instanceof Error ? error.message : String(error);
+      webgpuReason = messageOf(error);
       
     }
   }

@@ -30,6 +30,7 @@ import {
 } from './diagnostics';
 import type { GameReadyAssetCertificate } from '@/types/gameReadyAsset';
 import type { RenderServiceIntentEnvelope } from './serviceRuntime';
+import { messageOf } from '@/utils/shared';
 
 interface RenderViewportProps {
   runtime?: EnginRuntime<RenderIntent>;
@@ -387,7 +388,7 @@ export default function RenderEnginViewport({ runtime, incomingIntent }: RenderV
           onError: (error) => setStatus(error.message),
         });
       } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
+        const message = messageOf(error);
         runtimeRef.current?.dispatch({ type: 'render.asset.preview', payload: { status: 'fallback-2d', reason: message } });
         drawFallbackScene(canvas, '2D fallback renderer active');
         setStatus(`${message} Falling back to safe 2D preview.`);
@@ -507,7 +508,7 @@ export default function RenderEnginViewport({ runtime, incomingIntent }: RenderV
         setAssetInfo(`${incomingIntent.source} handoff received · waiting for mesh payload · ${String(payload.assetId ?? payload.assetKind ?? incomingIntent.intentType)}`);
         setStatus('RenderEngin service intent applied; no direct mesh payload was attached.');
       } catch (error) {
-        if (!cancelled) setStatus(error instanceof Error ? error.message : String(error));
+        if (!cancelled) setStatus(messageOf(error));
       }
     };
 
@@ -580,7 +581,7 @@ export default function RenderEnginViewport({ runtime, incomingIntent }: RenderV
             const file = event.target.files?.[0];
             if (!file) return;
             void importAssetFile(file).catch((error) => {
-              setStatus(error instanceof Error ? error.message : String(error));
+              setStatus(messageOf(error));
             });
             event.currentTarget.value = '';
           }}

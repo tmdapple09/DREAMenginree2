@@ -1,4 +1,5 @@
 import { CREATIVE_ENGINES, ENGIN_REGISTRY, FORGE_HISTORY_KEY } from './forgeRegistry';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -223,7 +224,7 @@ export function detectSessionPatterns(history: HistoryEntry[]): ForgeRitual[] {
 
   
   const enginesPerSession = sessions.map((s) => new Set(s.map((e) => e.enginId)).size);
-  const avgEngines = enginesPerSession.reduce((s, c) => s + c, 0) / enginesPerSession.length;
+  const avgEngines = sumOf(enginesPerSession) / enginesPerSession.length;
 
   if (avgEngines >= 2) {
     rituals.push({
@@ -250,7 +251,7 @@ export function detectSessionPatterns(history: HistoryEntry[]): ForgeRitual[] {
     .filter((d) => d > 0);
 
   if (durations.length >= MIN_OCCURRENCES) {
-    const avgMs = durations.reduce((s, d) => s + d, 0) / durations.length;
+    const avgMs = sumOf(durations) / durations.length;
     const avgMin = Math.round(avgMs / 60_000);
 
     if (avgMin >= 5) {

@@ -1,4 +1,5 @@
 import type { MeshBuffers, Vec3 } from './core';
+import { messageOf } from '@/utils/shared';
 
 export interface RenderMeshBounds {
   readonly min: Vec3;
@@ -215,7 +216,7 @@ export async function loadRenderWasmAcceleration(
       activeAcceleration = active;
       return active;
     } catch (error) {
-      const fallback = makeFallbackAcceleration(error instanceof Error ? error.message : String(error));
+      const fallback = makeFallbackAcceleration(messageOf(error));
       activeAcceleration = fallback;
       return fallback;
     }

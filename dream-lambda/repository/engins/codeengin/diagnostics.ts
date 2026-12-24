@@ -3,6 +3,7 @@ import path from 'path';
 import { parseCode } from '@/engins/codeengin-ui/core/parser';
 import { listEditableFiles, readProjectFile } from './workspaceStore';
 import type { CodeEnginDiagnostic } from './types';
+import { messageOf } from '@/utils/shared';
 
 const MAX_DIAGNOSTIC_FILES = Number(process.env.CODEENGIN_MAX_DIAGNOSTIC_FILES ?? 600);
 const MAX_DIAGNOSTICS = Number(process.env.CODEENGIN_MAX_DIAGNOSTICS ?? 1200);
@@ -44,7 +45,7 @@ export async function diagnoseWorkspace(workspaceId: string, ownerId: string, st
   for (const filePath of files) {
     if (diagnostics.length >= MAX_DIAGNOSTICS) break;
     try { diagnostics.push(...await diagnoseFile(workspaceId, ownerId, filePath)); }
-    catch (error: unknown) { pushDiagnostic(diagnostics, { id: `${filePath}:diagnostic-read-error`, path: filePath, line: 1, col: 1, severity: 'warning', message: error instanceof Error ? error.message : String(error), source: 'codeengin' }); }
+    catch (error: unknown) { pushDiagnostic(diagnostics, { id: `${filePath}:diagnostic-read-error`, path: filePath, line: 1, col: 1, severity: 'warning', message: messageOf(error), source: 'codeengin' }); }
   }
   return diagnostics.sort((a, b) => {
     const rank = { error: 0, warning: 1, info: 2 } as const;

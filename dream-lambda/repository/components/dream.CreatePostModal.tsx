@@ -6,6 +6,7 @@ import { Image as ImageIcon, Loader2, Music, Send, Trash2, Video, X } from 'luci
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
+import { messageOf } from '@/utils/shared';
 
 interface CreatePostModalProps {
   onClose: () => void;
@@ -91,7 +92,7 @@ export default function CreatePostModal({ onClose, userId }: CreatePostModalProp
       return upload.mediaUrl;
     } catch (uploadError: unknown) {
       console.error('Upload error:', uploadError);
-      throw new Error(`Failed to upload ${media.file.name}: ${uploadError instanceof Error ? uploadError.message : String(uploadError)}`);
+      throw new Error(`Failed to upload ${media.file.name}: ${messageOf(uploadError)}`);
     }
   };
 

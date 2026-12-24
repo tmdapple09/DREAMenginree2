@@ -15,6 +15,7 @@ import {
     type UIElementSnapshot,
     type UXSignals,
 } from './godTierEngine';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -106,7 +107,7 @@ export function useGodTier(opts: UseGodTierOptions = {}): UseGodTierReturn {
     const hist = frameHistoryRef.current;
     hist.push(frameMs);
     if (hist.length > MAX_FRAME_HISTORY) hist.shift();
-    const avgFrameMs = hist.reduce((a, b) => a + b, 0) / hist.length;
+    const avgFrameMs = sumOf(hist) / hist.length;
     const dropped = hist.filter((f) => f > 20).length / hist.length;
 
     runtimeRef.current = {

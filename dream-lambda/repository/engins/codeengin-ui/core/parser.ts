@@ -54,7 +54,7 @@ function normaliseLanguage(raw: string): string {
   return LANG_ALIASES[lower] ?? lower;
 }
 
-function extractTSSymbols(lines: string[]): ParsedSymbol[] {
+export function extractTSSymbols(lines: string[]): ParsedSymbol[] {
   const symbols: ParsedSymbol[] = [];
   const funcRe   = /(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/;
   const arrowRe  = /(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(/;
@@ -93,7 +93,7 @@ function extractPythonSymbols(lines: string[]): ParsedSymbol[] {
   return symbols;
 }
 
-function extractGoSymbols(lines: string[]): ParsedSymbol[] {
+export function extractGoSymbols(lines: string[]): ParsedSymbol[] {
   const symbols: ParsedSymbol[] = [];
   const funcRe   = /^func\s+(?:\([^)]+\)\s+)?([A-Za-z_][\w]*)/;
   const typeRe   = /^type\s+([A-Za-z_][\w]*)/;
@@ -117,7 +117,7 @@ function extractGoSymbols(lines: string[]): ParsedSymbol[] {
   return symbols;
 }
 
-function extractRustSymbols(lines: string[]): ParsedSymbol[] {
+export function extractRustSymbols(lines: string[]): ParsedSymbol[] {
   const symbols: ParsedSymbol[] = [];
   const fnRe     = /(?:pub\s+)?(?:async\s+)?fn\s+([a-z_][\w]*)/;
   const structRe = /(?:pub\s+)?struct\s+([A-Za-z_][\w]*)/;

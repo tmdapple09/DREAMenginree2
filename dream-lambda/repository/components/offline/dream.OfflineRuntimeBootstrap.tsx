@@ -11,6 +11,7 @@ import {
   type QueueStatus,
 } from '@/engine/runtime/offlineQueue';
 import { useEffect, useState } from 'react';
+import { messageOf } from '@/utils/shared';
 
 export interface OfflineRuntimeState {
   online: boolean;
@@ -63,7 +64,7 @@ export default function OfflineRuntimeBootstrap(): null {
           update({ serviceWorkerReady: Boolean(registration.active || registration.waiting || registration.installing), lastError: null });
         })
         .catch((error: unknown) => {
-          update({ serviceWorkerReady: false, lastError: error instanceof Error ? error.message : String(error) });
+          update({ serviceWorkerReady: false, lastError: messageOf(error) });
         });
     }
 

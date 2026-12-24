@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
+import { capsTextStyle } from '@/utils/shared';
 
 const ADS_CREATE_DRAFT_KEY = 'de:ads:create-draft';
 
@@ -155,7 +156,7 @@ export default function CreateAdSlotPage( ){
             <div className="de-widget-header"><span className="de-widget-title">Pricing</span></div>
             <div className="de-widget-body" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Daily Rate ($)</span>
+                <span style={capsTextStyle}>Daily Rate ($)</span>
                 <div style={{ position: 'relative' }}>
                   <DollarSign style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
                   <input
@@ -166,7 +167,7 @@ export default function CreateAdSlotPage( ){
                 </div>
               </label>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Weekly Rate ($)</span>
+                <span style={capsTextStyle}>Weekly Rate ($)</span>
                 <div style={{ position: 'relative' }}>
                   <DollarSign style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
                   <input

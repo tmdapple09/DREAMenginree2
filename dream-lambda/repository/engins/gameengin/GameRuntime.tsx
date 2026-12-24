@@ -23,6 +23,7 @@ import {
 } from './cartridges/apiStubs';
 import { createSaveAPI } from './cartridges/saveState';
 import { createGameEnginExecutionKernel, type GameEnginExecutionKernel } from './executionWiring';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -414,7 +415,7 @@ export default function GameRuntime({ cartridge, physicsConfig, onFrame, onCrash
     fpsIntervalRef.current = window.setInterval(() => {
       const times = frameTimesRef.current;
       if (times.length > 0) {
-        const avgMs      = times.reduce((a, b) => a + b, 0) / times.length;
+        const avgMs      = sumOf(times) / times.length;
         const currentFps = avgMs > 0 ? Math.round(Math.min(1000 / avgMs, MAX_DISPLAY_FPS)) : 0;
         onFrameRef.current?.(currentFps);
       }

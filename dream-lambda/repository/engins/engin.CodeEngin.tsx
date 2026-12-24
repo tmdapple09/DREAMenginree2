@@ -33,6 +33,7 @@ import {
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AgentPanel } from './codeengin-ui/modules/ai-co-pilot';
 import { parseCode, type ParseError, type ParsedSymbol } from './codeengin-ui/core/parser';
+import { messageOf } from '@/utils/shared';
 
 interface Props {
   onBack: () => void;
@@ -348,7 +349,7 @@ async function callEamsAssist(prompt: string, codeContext?: string, language?: S
     const data = await res.json() as { response_text?: string };
     return data.response_text || 'No response from AI.';
   } catch (err: unknown) {
-    return `AI assistant error: ${err instanceof Error ? err.message : String(err)}`;
+    return `AI assistant error: ${messageOf(err)}`;
   }
 }
 
@@ -603,7 +604,7 @@ export default function CodeEngin({ onBack }: Props) {
       appendTerminal('success', `Created user workspace ${data.workspace.name}. No DREAMengin source was opened.`);
     } catch (error: unknown) {
       setServerMode('blocked');
-      appendTerminal('error', `Workspace create failed: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('error', `Workspace create failed: ${messageOf(error)}`);
     }
   }, [appendTerminal]);
 
@@ -631,7 +632,7 @@ export default function CodeEngin({ onBack }: Props) {
       appendTerminal('success', `Uploaded ${file.name} into an isolated user workspace with ${data.overview.fileCount} editable file(s).`);
     } catch (error: unknown) {
       setServerMode('blocked');
-      appendTerminal('error', `Workspace upload failed: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('error', `Workspace upload failed: ${messageOf(error)}`);
     } finally {
       if (uploadInputRef.current) uploadInputRef.current.value = '';
     }
@@ -674,7 +675,7 @@ export default function CodeEngin({ onBack }: Props) {
       appendTerminal('success', `Loaded real project tree: ${data.overview.fileCount} editable file(s). Open a file to read its content.`);
     } catch (error: unknown) {
       setServerMode('blocked');
-      appendTerminal('error', `Workspace API unavailable: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('error', `Workspace API unavailable: ${messageOf(error)}`);
     }
   }, [activeWorkspaceId, appendTerminal]);
 
@@ -692,7 +693,7 @@ export default function CodeEngin({ onBack }: Props) {
       setServerMode('connected');
       appendTerminal('info', `Opened ${data.file.path} from project filesystem.`);
     } catch (error: unknown) {
-      appendTerminal('warning', `Opened ${path} from local workspace only: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('warning', `Opened ${path} from local workspace only: ${messageOf(error)}`);
     }
   }, [activeWorkspaceId, appendTerminal, openFile, workspace.files]);
 
@@ -804,7 +805,7 @@ export default function CodeEngin({ onBack }: Props) {
       appendTerminal('success', `Saved ${data.file.path} to the project filesystem.`);
     } catch (error: unknown) {
       setServerMode('blocked');
-      appendTerminal('error', `Save failed: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('error', `Save failed: ${messageOf(error)}`);
     }
   }, [activeFile.content, activeFile.path, activeWorkspaceId, appendTerminal]);
 
@@ -833,7 +834,7 @@ export default function CodeEngin({ onBack }: Props) {
       appendTerminal(errors > 0 ? 'error' : warnings > 0 ? 'warning' : 'success', `Server diagnostics returned ${errors} error(s), ${warnings} warning(s), ${mapped.length - errors - warnings} info item(s).`);
     } catch (error: unknown) {
       setServerMode('blocked');
-      appendTerminal('error', `Server diagnostics failed: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('error', `Server diagnostics failed: ${messageOf(error)}`);
     }
   }, [activeWorkspaceId, appendTerminal, runDiagnostics]);
 
@@ -852,7 +853,7 @@ export default function CodeEngin({ onBack }: Props) {
       setServerMode('connected');
     } catch (error: unknown) {
       setServerMode('blocked');
-      appendTerminal('error', `Runner failed: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('error', `Runner failed: ${messageOf(error)}`);
     }
   }, [activeWorkspaceId, appendTerminal]);
 
@@ -869,7 +870,7 @@ export default function CodeEngin({ onBack }: Props) {
       setServerMode('connected');
     } catch (error: unknown) {
       setServerMode('blocked');
-      appendTerminal('error', `Git status failed: ${error instanceof Error ? error.message : String(error)}`);
+      appendTerminal('error', `Git status failed: ${messageOf(error)}`);
     }
   }, [activeWorkspaceId, appendTerminal]);
 
@@ -905,7 +906,7 @@ export default function CodeEngin({ onBack }: Props) {
       }
       appendTerminal('warning', `${activeFile.language} execution needs a server or WASM sandbox. Diagnostics still run locally.`);
     } catch (err: unknown) {
-      appendTerminal('error', err instanceof Error ? err.message : String(err));
+      appendTerminal('error', messageOf(err));
     }
   }, [activeFile, appendTerminal]);
 

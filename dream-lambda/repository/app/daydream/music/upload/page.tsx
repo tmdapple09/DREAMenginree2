@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
+import { capsTextStyle } from '@/utils/shared';
 
 
 
@@ -86,7 +87,7 @@ export default function UploadMusicPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Track Title</span>
+                <span style={capsTextStyle}>Track Title</span>
                 <input
                   type="text"
                   value={title}
@@ -99,7 +100,7 @@ export default function UploadMusicPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>YouTube or Spotify Link</span>
+                <span style={capsTextStyle}>YouTube or Spotify Link</span>
                 <input
                   type="url"
                   value={embedUrl}
@@ -115,7 +116,7 @@ export default function UploadMusicPage( ){
 
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Visibility</span>
+                <span style={capsTextStyle}>Visibility</span>
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button
                     type="button"
@@ -139,7 +140,7 @@ export default function UploadMusicPage( ){
               
               {embedUrl && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Preview</span>
+                  <span style={capsTextStyle}>Preview</span>
                   <div style={{ borderRadius: 10, overflow: 'hidden', border: '1px solid var(--de-border)' }}>
                     {embedUrl.includes('youtube') || embedUrl.includes('youtu.be') ? (
                       <iframe

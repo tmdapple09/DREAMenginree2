@@ -1,4 +1,5 @@
 import type { LogEntry, MetricPoint, TelemetrySnapshot, TraceSpan } from './collector';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -121,7 +122,7 @@ export function detectMetricAnomalies(metrics: MetricPoint[]): AnomalySignal[] {
   for (const [name, points] of byName) {
     if (points.length < 4) continue;
     const values = points.map((p) => p.value);
-    const mean = values.reduce((a, b) => a + b, 0) / values.length;
+    const mean = sumOf(values) / values.length;
     if (mean === 0) continue;
     const variance = values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length;
     const stddev = Math.sqrt(variance);

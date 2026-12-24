@@ -1,14 +1,16 @@
 {
-  "generatedAt": "2026-12-24T22:30:52.684Z",
-  "totalFiles": 2306,
-  "totalNodes": 8332,
-  "totalEdges": 8746,
-  "totalFunctionAndClassNodes": 4934,
-  "orphanCount": 4179,
+  "generatedAt": "2026-12-24T22:37:58.189Z",
+  "totalFiles": 2309,
+  "totalNodes": 8341,
+  "totalEdges": 8823,
+  "totalFunctionAndClassNodes": 4939,
+  "orphanCount": 4181,
   "countsByType": {
-    "folder": 639,
-    "function": 4662,
-    "ts": 964,
+    "folder": 640,
+    "function": 4667,
+    "route": 250,
+    "tsx": 345,
+    "ts": 965,
     "file": 82,
     "doc": 243,
     "config": 290,
@@ -16,8 +18,6 @@
     "class": 272,
     "js": 9,
     "mjs": 30,
-    "route": 249,
-    "tsx": 344,
     "css": 8,
     "cjs": 5,
     "sql-table": 152,
@@ -27,7 +27,7 @@
   "topConnected": [
     {
       "id": "file:src/engin/generated/surfaces.ts",
-      "degree": 588,
+      "degree": 590,
       "label": "surfaces.ts",
       "type": "ts",
       "path": "src/engin/generated/surfaces.ts"
@@ -41,14 +41,14 @@
     },
     {
       "id": "file:supabase/client/safeGetUser.ts",
-      "degree": 354,
+      "degree": 356,
       "label": "safeGetUser.ts",
       "type": "ts",
       "path": "supabase/client/safeGetUser.ts"
     },
     {
       "id": "file:supabase/server/serverClient.ts",
-      "degree": 351,
+      "degree": 353,
       "label": "serverClient.ts",
       "type": "ts",
       "path": "supabase/server/serverClient.ts"
@@ -69,14 +69,14 @@
     },
     {
       "id": "function:supabase/client/safeGetUser.ts#safeGetUser",
-      "degree": 192,
+      "degree": 193,
       "label": "safeGetUser",
       "type": "function",
       "path": "supabase/client/safeGetUser.ts"
     },
     {
       "id": "function:supabase/server/serverClient.ts#createServerClient",
-      "degree": 182,
+      "degree": 183,
       "label": "createServerClient",
       "type": "function",
       "path": "supabase/server/serverClient.ts"

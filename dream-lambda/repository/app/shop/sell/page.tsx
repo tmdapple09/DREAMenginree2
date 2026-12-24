@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
+import { capsTextStyle } from '@/utils/shared';
 
 const SHOP_SELL_DRAFT_KEY = 'de:shop:sell-draft';
 
@@ -106,7 +107,7 @@ export default function SellItemPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Item Title</span>
+                <span style={capsTextStyle}>Item Title</span>
                 <input
                   type="text"
                   value={title}
@@ -119,7 +120,7 @@ export default function SellItemPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Description</span>
+                <span style={capsTextStyle}>Description</span>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -132,7 +133,7 @@ export default function SellItemPage( ){
               
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Price ($)</span>
+                  <span style={capsTextStyle}>Price ($)</span>
                   <div style={{ position: 'relative' }}>
                     <DollarSign style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
                     <input
@@ -144,7 +145,7 @@ export default function SellItemPage( ){
                   </div>
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Stock</span>
+                  <span style={capsTextStyle}>Stock</span>
                   <div style={{ position: 'relative' }}>
                     <Package style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
                     <input
@@ -159,7 +160,7 @@ export default function SellItemPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Image URL (optional)</span>
+                <span style={capsTextStyle}>Image URL (optional)</span>
                 <div style={{ position: 'relative' }}>
                   <ImageIcon style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--de-text-dim)' }} />
                   <input

@@ -1,4 +1,5 @@
 import { slog, TORRIDITY_LEDGER_CONFIG } from '@/dreamr/runtime/torridityLedger';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -79,7 +80,7 @@ function shannonEntropy(values: number[]): number {
 function coarseGrainShift(deviations: number[]): number {
   if (deviations.length < 2) return 0;
   const half = Math.floor(deviations.length / 2);
-  const mean = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+  const mean = (arr: number[]) => sumOf(arr) / arr.length;
   return Math.abs(mean(deviations.slice(0, half)) - mean(deviations.slice(half)));
 }
 
@@ -129,7 +130,7 @@ function velocityFeatures(points: TouchPoint[]): { variance: number; jerk: numbe
     velocities.push(Math.sqrt(dx * dx + dy * dy) / dt);
   }
 
-  const mean = velocities.reduce((a, b) => a + b, 0) / velocities.length;
+  const mean = sumOf(velocities) / velocities.length;
   const rawVariance =
     velocities.reduce((acc, v: number) => acc + (v - mean) ** 2, 0) / velocities.length;
 
@@ -152,7 +153,7 @@ export function scoreSwipePath(
   const deviations = perpendicularDeviations(points);
   const avgDev =
     deviations.length > 0
-      ? deviations.reduce((a, b) => a + b, 0) / deviations.length
+      ? sumOf(deviations) / deviations.length
       : 0;
 
   

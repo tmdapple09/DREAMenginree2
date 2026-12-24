@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { toErrorMessage } from '@/utils/index';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
+import { capsTextStyle } from '@/utils/shared';
 
 
 
@@ -146,7 +147,7 @@ export default function MarketplaceSellPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Title *</span>
+                <span style={capsTextStyle}>Title *</span>
                 <input
                   type="text"
                   value={title}
@@ -161,7 +162,7 @@ export default function MarketplaceSellPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Description</span>
+                <span style={capsTextStyle}>Description</span>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -173,7 +174,7 @@ export default function MarketplaceSellPage( ){
 
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Category *</span>
+                <span style={capsTextStyle}>Category *</span>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
                   {CATEGORIES.map(({ value, label, desc }) => (
                     <button
@@ -201,7 +202,7 @@ export default function MarketplaceSellPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                <span style={capsTextStyle}>
                   Price (USD) — set 0 for free
                 </span>
                 <div style={{ position: 'relative' }}>
@@ -224,7 +225,7 @@ export default function MarketplaceSellPage( ){
 
               
               <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--de-text-dim)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                <span style={capsTextStyle}>
                   Tags <span style={{ fontWeight: 400 }}>(comma-separated, optional)</span>
                 </span>
                 <div style={{ position: 'relative' }}>

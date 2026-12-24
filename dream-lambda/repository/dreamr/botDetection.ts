@@ -1,4 +1,5 @@
 import { slog, slogEntropy, slogVariance } from '@/engine/slog';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -124,13 +125,13 @@ export function analyzeSwipe(points: Point[]): SwipeAnalysis {
   const lineX    = b; 
 
   const deviations = points.map((p) => perpDistance(p, m, b, vertical, lineX));
-  const meanDev    = deviations.reduce((a, c) => a + c, 0) / deviations.length;
+  const meanDev    = sumOf(deviations) / deviations.length;
 
   const half   = Math.floor(deviations.length / 2);
   const first  = deviations.slice(0, half);
   const second = deviations.slice(half);
-  const meanFirst  = first.reduce((a, c) => a + c, 0) / (first.length || 1);
-  const meanSecond = second.reduce((a, c) => a + c, 0) / (second.length || 1);
+  const meanFirst  = sumOf(first) / (first.length || 1);
+  const meanSecond = sumOf(second) / (second.length || 1);
   const coarseGrainDiff = Math.abs(meanFirst - meanSecond);
 
   const entropy = slogEntropy(deviations);
@@ -150,13 +151,13 @@ export function analyzeSwipe(points: Point[]): SwipeAnalysis {
     const dt = points[i + 1] ? points[i + 1].t - points[i].t : 1;
     jerks.push(Math.abs(velocities[i] - velocities[i - 1]) / (dt || 1));
   }
-  const slogJerk = jerks.length > 0 ? slog(jerks.reduce((a, c) => a + c, 0) / jerks.length) : 0;
+  const slogJerk = jerks.length > 0 ? slog(sumOf(jerks) / jerks.length) : 0;
 
   const normPath   = normalisePath(deviations);
   let crossSim     = 0;
   if (swipeHistory.length > 0) {
     const sims = swipeHistory.map((h) => cosineSimilarity(normPath, h));
-    crossSim = sims.reduce((a, c) => a + c, 0) / sims.length;
+    crossSim = sumOf(sims) / sims.length;
   }
   updateHistory(normPath);
 

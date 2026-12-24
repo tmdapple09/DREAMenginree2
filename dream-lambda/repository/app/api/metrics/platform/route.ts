@@ -2,6 +2,7 @@ import type { GetPlatformMetricsResponse } from '@/dreamr/activity/types';
 import { createServerClient, createServiceClient } from '@/supabase/server/serverClient';
 import { safeGetUser } from '@/supabase/client/safeGetUser';
 import { NextRequest, NextResponse } from 'next/server';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -29,7 +30,7 @@ function average(values: number[]): number {
     return 0;
   }
 
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
+  return sumOf(values) / values.length;
 }
 
 export async function GET(_req: NextRequest ): Promise<NextResponse> {

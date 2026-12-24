@@ -5,6 +5,7 @@ import {
   type RenderEnginLifecycleHooks,
   type RenderEnginScene,
 } from '@/engins/renderengin/webgpu';
+import { messageOf } from '@/utils/shared';
 
 
 export type RenderEnginGraphicsBackend = 'webgpu' | 'webgl2' | 'webgl' | 'canvas2d';
@@ -73,7 +74,7 @@ export async function initializeRenderEnginGraphicsRuntime(_powerPreference: GPU
       device: null,
       backend: fallbackBackend(),
       owner: 'RenderEngin',
-      reason: error instanceof Error ? error.message : String(error),
+      reason: messageOf(error),
     };
   }
 }

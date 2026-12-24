@@ -13,7 +13,7 @@ export const BUTTON_GROUPS = {
   account: [
     { label: "Profile",             href: "/account/profile" },
     { label: "Account Settings",    href: "/settings/account" },
-    { label: "Security",            href: "/account/security" },
+    { label: "Security",            href: "/settings/security" },
     { label: "Billing",             href: "/account/billing" },
     { label: "Subscriptions",       href: "/account/subscriptions" },
     { label: "Payment Methods",     href: "/account/payments" },
@@ -45,7 +45,7 @@ export const BUTTON_GROUPS = {
   product: [
     { label: "Dashboard",     href: "/dashboard" },
     { label: "My Projects",   href: "/engines/code/projects" },
-    { label: "My Dreams",     href: "/dreams" },
+    { label: "My Dreams",     href: "/settings/dreams" },
     { label: "Create New",    href: "/daydream/create" },
     { label: "Templates",     href: "/templates" },
     { label: "Integrations",  href: "/integrations" },

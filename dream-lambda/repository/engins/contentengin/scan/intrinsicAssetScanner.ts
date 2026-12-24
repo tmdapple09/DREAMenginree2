@@ -1,6 +1,7 @@
 import type { Mesh, Vec3 } from '@/engins/isosurfaceDualContouring';
 import { computeIndexedGeometryDigest, digestObject } from '@/engins/gameReadyIntegrity';
 import type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
+import { sumOf } from '@/utils/shared';
 export type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
 
 export const CONTENTENGIN_SCAN_VERSION = '2026.07.20-intrinsic-similarity-v2';
@@ -451,7 +452,7 @@ export function scanMeshForGameReadiness(mesh: Mesh, options: IntrinsicAssetScan
   const normals = normalSums.map(normalize);
   const degrees = adjacency.map((neighbors) => neighbors.size);
   const edgeLengths = adjacency.map((neighbors, vertex) => [...neighbors].map((neighbor) => length(sub(vertices[vertex]!, vertices[neighbor]!))));
-  const meanEdgeLength = edgeLengths.map((values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0);
+  const meanEdgeLength = edgeLengths.map((values) => values.length ? sumOf(values) / values.length : 0);
   const minEdgeLength = edgeLengths.map((values) => values.length ? Math.min(...values) : 0);
   const maxEdgeLength = edgeLengths.map((values) => values.length ? Math.max(...values) : 0);
   const edgeVariation = edgeLengths.map((values, vertex) => {
@@ -550,7 +551,7 @@ export function scanMeshForGameReadiness(mesh: Mesh, options: IntrinsicAssetScan
     vertices: vertexCount, triangles: Math.floor(mesh.indices.length / 3), validTriangles: triangleRecords.length, invalidTriangles, degenerateTriangles, skinnyTriangles,
     duplicateFaces, inconsistentWindingEdges, selfIntersections, duplicateVertices: duplicateVertices.size, isolatedVertices, boundaryEdges, boundaryLoops: boundary.loops,
     openBoundaryChains: boundary.openChains, nonManifoldEdges, connectedComponents: componentSizes.length, largestComponentVertices, estimatedBytes,
-    averageVertexDegree: degrees.length ? degrees.reduce((sum, value) => sum + value, 0) / degrees.length : 0,
+    averageVertexDegree: degrees.length ? sumOf(degrees) / degrees.length : 0,
     maxVertexDegree: degrees.reduce((largest, degree) => Math.max(largest, degree), 0), pivotOffsetRatio, largestDimension,
   };
 

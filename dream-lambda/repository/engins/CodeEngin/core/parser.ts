@@ -1,3 +1,4 @@
+export { parseCode } from '@/engins/codeengin-ui/core/parser';
 
 
 export interface ParseError {
@@ -54,27 +55,6 @@ function normaliseLanguage(raw: string): string {
   return LANG_ALIASES[lower] ?? lower;
 }
 
-function extractTSSymbols(lines: string[]): ParsedSymbol[] {
-  const symbols: ParsedSymbol[] = [];
-  const funcRe   = /(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/;
-  const arrowRe  = /(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(/;
-  const classRe  = /(?:export\s+)?(?:abstract\s+)?class\s+([A-Za-z_$][\w$]*)/;
-  const importRe = /^import\s+.+\s+from\s+['"]([^'"]+)['"]/;
-  const typeRe   = /(?:export\s+)?(?:type|interface)\s+([A-Za-z_$][\w$]*)/;
-  const varRe    = /(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*[:=]/;
-
-  lines.forEach((line, i: number) => {
-    const ln = i + 1;
-    let m: RegExpMatchArray | null;
-    if ((m = line.match(funcRe)))        symbols.push({ kind: 'function', name: m[1], line: ln });
-    else if ((m = line.match(arrowRe)))  symbols.push({ kind: 'function', name: m[1], line: ln });
-    else if ((m = line.match(classRe)))  symbols.push({ kind: 'class',    name: m[1], line: ln });
-    else if ((m = line.match(typeRe)))   symbols.push({ kind: 'type',     name: m[1], line: ln });
-    else if ((m = line.match(importRe))) symbols.push({ kind: 'import',   name: m[1], line: ln });
-    else if ((m = line.match(varRe)))    symbols.push({ kind: 'variable', name: m[1], line: ln });
-  });
-  return symbols;
-}
 
 function extractPythonSymbols(lines: string[]): ParsedSymbol[] {
   const symbols: ParsedSymbol[] = [];
@@ -93,50 +73,7 @@ function extractPythonSymbols(lines: string[]): ParsedSymbol[] {
   return symbols;
 }
 
-function extractGoSymbols(lines: string[]): ParsedSymbol[] {
-  const symbols: ParsedSymbol[] = [];
-  const funcRe   = /^func\s+(?:\([^)]+\)\s+)?([A-Za-z_][\w]*)/;
-  const typeRe   = /^type\s+([A-Za-z_][\w]*)/;
-  const importRe = /^\s*"([^"]+)"/;
 
-  let inImportBlock = false;
-  lines.forEach((line, i: number) => {
-    const ln = i + 1;
-    if (line.trim() === 'import (') { inImportBlock = true; return; }
-    if (inImportBlock && line.trim() === ')') { inImportBlock = false; return; }
-
-    let m: RegExpMatchArray | null;
-    if (inImportBlock) {
-      if ((m = line.match(importRe))) symbols.push({ kind: 'import',   name: m[1], line: ln });
-    } else if ((m = line.match(funcRe))) {
-      symbols.push({ kind: 'function', name: m[1], line: ln });
-    } else if ((m = line.match(typeRe))) {
-      symbols.push({ kind: 'type',     name: m[1], line: ln });
-    }
-  });
-  return symbols;
-}
-
-function extractRustSymbols(lines: string[]): ParsedSymbol[] {
-  const symbols: ParsedSymbol[] = [];
-  const fnRe     = /(?:pub\s+)?(?:async\s+)?fn\s+([a-z_][\w]*)/;
-  const structRe = /(?:pub\s+)?struct\s+([A-Za-z_][\w]*)/;
-  const enumRe   = /(?:pub\s+)?enum\s+([A-Za-z_][\w]*)/;
-  const traitRe  = /(?:pub\s+)?trait\s+([A-Za-z_][\w]*)/;
-  const useRe    = /^use\s+([^;]+)/;
-
-  lines.forEach((line, i: number) => {
-    const ln = i + 1;
-    const trimmed = line.trimStart();
-    let m: RegExpMatchArray | null;
-    if ((m = trimmed.match(fnRe)))         symbols.push({ kind: 'function', name: m[1], line: ln });
-    else if ((m = trimmed.match(structRe))) symbols.push({ kind: 'class',   name: m[1], line: ln });
-    else if ((m = trimmed.match(enumRe)))   symbols.push({ kind: 'type',    name: m[1], line: ln });
-    else if ((m = trimmed.match(traitRe)))  symbols.push({ kind: 'type',    name: m[1], line: ln });
-    else if ((m = trimmed.match(useRe)))    symbols.push({ kind: 'import',  name: m[1].trim(), line: ln });
-  });
-  return symbols;
-}
 
 function checkBracketBalance(content: string, lang: string): ParseError[] {
   if (!['typescript','javascript','json','rust','go','cpp','c','java','csharp'].includes(lang)) {
@@ -232,67 +169,3 @@ function checkPythonIndent(lines: string[]): ParseError[] {
   return warnings;
 }
 
-/**
- * parseCode(content, language)
- *
- * Analyses source code and returns a structured ParseResult.
- * Safe in any runtime: browser, edge, Node — no external deps.
- */
-export function parseCode(content: string, language: string): ParseResult {
-  const lang  = normaliseLanguage(language);
-  const lines = content.split('\n');
-
-  const errors:   ParseError[]   = [];
-  const warnings: ParseError[]   = [];
-  let   symbols:  ParsedSymbol[] = [];
-
-  switch (lang) {
-    case 'typescript':
-    case 'javascript':
-      symbols = extractTSSymbols(lines);
-      break;
-    case 'python':
-      symbols = extractPythonSymbols(lines);
-      break;
-    case 'go':
-      symbols = extractGoSymbols(lines);
-      break;
-    case 'rust':
-      symbols = extractRustSymbols(lines);
-      break;
-    default:
-      break;
-  }
-
-  if (lang === 'json') {
-    errors.push(...checkJSON(content));
-  } else {
-    const bracketErrs = checkBracketBalance(content, lang);
-    errors.push(...bracketErrs.filter((e) => e.severity === 'error'));
-    warnings.push(...bracketErrs.filter((e) => e.severity === 'warning'));
-  }
-
-  if (lang === 'python') {
-    warnings.push(...checkPythonIndent(lines));
-  }
-
-  lines.forEach((line, i: number) => {
-    if (line !== line.trimEnd()) {
-      warnings.push({
-        line: i + 1, col: line.trimEnd().length + 1,
-        message: 'Trailing whitespace',
-        severity: 'warning',
-      });
-    }
-  });
-
-  return {
-    ast:               null,
-    errors,
-    warnings,
-    symbols,
-    language:          lang,
-    lineCount:         lines.length,
-    structurallyValid: errors.length === 0,
-  };
-}

@@ -8,6 +8,7 @@ import {
 import { inferRootCause, type RootCauseAnalysis } from '@/engine/observability/rootCauseAnalyzer';
 import { v4 as uuidv4 } from 'uuid';
 import { toErrorMessage } from '@/utils/index';
+import { sumOf } from '@/utils/shared';
 
 
 
@@ -397,7 +398,7 @@ export function getLoopHealthSummary(iterations: readonly LoopIteration[]): Loop
   const failed = iterations.filter((i) => i.status === 'failed').length;
   const durations = iterations.filter((i) => i.duration_ms !== undefined).map((i) => i.duration_ms!);
   const avgDurationMs = durations.length > 0
-    ? durations.reduce((a, b) => a + b, 0) / durations.length
+    ? sumOf(durations) / durations.length
     : 0;
   return {
     total: iterations.length,

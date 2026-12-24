@@ -1,3 +1,4 @@
+import { messageOf } from '@/utils/shared';
 
 
 export const DB_NAME = 'dreamengin-offline';
@@ -481,7 +482,7 @@ export async function processSyncQueue(uploadFn: (entry: SyncQueueEntry) => Prom
         await enqueueSyncAction({
           ...entry,
           attempts: (entry.attempts ?? 0) + 1,
-          lastError: error instanceof Error ? error.message : String(error),
+          lastError: messageOf(error),
           nextAttemptAt: new Date(Date.now() + Math.min(60_000, 2 ** Math.min(8, entry.attempts ?? 0) * 1000)).toISOString(),
         });
         await removeSyncEntry(entry.id);

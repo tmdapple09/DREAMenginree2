@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-03T11:54:04.847Z",
+  "generated_at": "2026-12-24T22:37:56.887Z",
   "generator": "scripts/sync-build-memory.mjs",
-  "count": 123,
+  "count": 124,
   "surfaces": [
     {
       "type": "page",
@@ -1169,6 +1169,18 @@
       "file": "app/policy/page.tsx",
       "component": "PolicyPage",
       "imports": []
+    },
+    {
+      "type": "page",
+      "path": "/privacy",
+      "file": "app/privacy/page.tsx",
+      "component": "PrivacyPage",
+      "imports": [
+        {
+          "name": "PrivacyPanel",
+          "from": "@/components/panels/dream.panel.PrivacyPanel"
+        }
+      ]
     },
     {
       "type": "page",

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T22:30:51.788Z",
+  "generatedAt": "2026-12-24T22:37:57.290Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
-    "surface": 306,
-    "route-surface": 276,
+    "surface": 307,
+    "route-surface": 277,
     "dreamsurface": 15,
     "engin": 277,
     "engine-ruleset": 0,
@@ -2120,6 +2120,16 @@
       "id": "app/policy/page",
       "slot": "route-surface",
       "path": "app/policy/page.tsx",
+      "engine": "Universal",
+      "exports": [
+        "default",
+        "metadata"
+      ]
+    },
+    {
+      "id": "app/privacy/page",
+      "slot": "route-surface",
+      "path": "app/privacy/page.tsx",
       "engine": "Universal",
       "exports": [
         "default",
@@ -5417,6 +5427,15 @@
       ]
     },
     {
+      "id": "components/ui/dream.ToggleButton",
+      "slot": "surface",
+      "path": "components/ui/dream.ToggleButton.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ToggleButton"
+      ]
+    },
+    {
       "id": "components/universal-editor/dream.UniversalEditor",
       "slot": "surface",
       "path": "components/universal-editor/dream.UniversalEditor.tsx",
@@ -6435,6 +6454,9 @@
       "path": "engins/codeengin-ui/core/parser.ts",
       "engine": "CodeEngin",
       "exports": [
+        "extractGoSymbols",
+        "extractRustSymbols",
+        "extractTSSymbols",
         "parseCode",
         "ParsedSymbol",
         "ParseError",

@@ -1,3 +1,4 @@
+import { sumOf } from '@/utils/shared';
 
 
 export interface TranscriptWord {
@@ -259,7 +260,7 @@ function syllableProportionalWords(
   if (rawWords.length === 0) return [];
   const duration = endMs - startMs;
   const syllables = rawWords.map((w) => countSyllables(w));
-  const totalSyllables = syllables.reduce((a, b) => a + b, 0) || rawWords.length;
+  const totalSyllables = sumOf(syllables) || rawWords.length;
 
   const result: TranscriptWord[] = [];
   let cursor = startMs;

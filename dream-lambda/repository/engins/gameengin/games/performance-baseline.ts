@@ -1,3 +1,4 @@
+import { sumOf } from '@/utils/shared';
 export type GameRenderMode = 'webgpu' | 'babylon' | 'canvas' | 'dom';
 
 export type RendererBackend = 'webgpu' | 'webgl2' | 'canvas2d' | 'dom';
@@ -62,7 +63,7 @@ export function createPerformanceBaselineSampler(maxSamples = 90 ){
       frameHistory.push(frameMs);
       if (frameHistory.length > maxSamples) frameHistory.shift();
 
-      const avgFrameMs = frameHistory.reduce((sum, value) => sum + value, 0) / frameHistory.length;
+      const avgFrameMs = sumOf(frameHistory) / frameHistory.length;
       const fps = 1000 / frameMs;
       const avgFps = 1000 / avgFrameMs;
 
