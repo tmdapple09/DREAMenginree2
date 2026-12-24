@@ -5427,5 +5427,15 @@
   "D5426": "headingRowStyle",
   "D5427": "spreadCardStyle",
   "D5428": "dimSmallTextStyle",
-  "D5429": "publishingButtonFor"
+  "D5429": "publishingButtonFor",
+  "D5430": "ZapBox",
+  "D5431": "EditBox",
+  "D5432": "itemFor",
+  "D5433": "linkFor",
+  "D5434": "emojiLinkFor",
+  "D5435": "detailCardFor",
+  "D5436": "unknownHandler",
+  "D5437": "avatarCardStyle",
+  "D5438": "headingTextStyle",
+  "D5439": "mirrorConversationParticipants"
 }

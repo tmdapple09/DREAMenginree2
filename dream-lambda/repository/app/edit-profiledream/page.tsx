@@ -2,7 +2,6 @@
 
 import { ActivityProfile } from '@/components/activity/dream.ActivityProfile';
 import ProfileWidgetGrid, { DEFAULT_DREAMS, type ProfileDream } from '@/components/profile/dream.widget.ProfileWidgetGrid';
-import DreamWord from '@/components/ui/dream.DreamWord';
 import { createClient } from '@/supabase/client/client';
 import { safeGetUser } from '@/supabase/client/safeGetUser';
 import { ArrowLeft, Eye, Loader2, Share2 } from 'lucide-react';
@@ -16,6 +15,8 @@ import { settledOf } from '@/utils/shared';
 import { loadedOf } from '@/utils/shared';
 import { boldSmallCardStyle } from '@/utils/shared';
 import { publishingButtonFor } from '@/components/ui/dream.publishingButtonFor';
+import { avatarCardStyle } from '@/utils/shared';
+import { EditBox } from '@/components/ui/dream.EditBox';
 
 const PROFILE_EDIT_DRAFT_KEY = 'profile:edit-draft';
 
@@ -329,14 +330,7 @@ export default function EditProfileDreamPage( ){
             }}>
             <ArrowLeft size={16} style={{ color: 'rgba(200,220,255,0.85)' }} />
           </button>
-          <div style={{ flex: 1 }}>
-            <h1 style={{ fontSize: 18, fontWeight: 800, color: 'rgba(220,235,255,0.97)', margin: 0, lineHeight: 1.1 }}>
-              Edit Profile<DreamWord />
-            </h1>
-            <p style={{ fontSize: 11, color: 'rgba(140,170,220,0.60)', margin: 0, lineHeight: 1 }}>
-              Arrange Dreams and choose what View Profile exposes
-            </p>
-          </div>
+          <EditBox />
           
           {profile.handle && (
             <Link
@@ -444,16 +438,7 @@ export default function EditProfileDreamPage( ){
         <div style={{ padding: '16px 14px' }}>
 
           
-          <div style={{
-            background: 'rgba(255,255,255,0.70)',
-            backdropFilter: 'blur(20px)',
-            borderRadius: 22,
-            padding: '20px 16px',
-            marginBottom: 14,
-            border: '1px solid rgba(255,255,255,0.85)',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.07)',
-            display: 'flex', alignItems: 'center', gap: 16,
-          }}>
+          <div style={avatarCardStyle}>
             <button onClick={pickAvatar} style={{
               width: 72, height: 72, borderRadius: '50%', flexShrink: 0,
               overflow: 'hidden', cursor: 'pointer', border: 'none', padding: 0,

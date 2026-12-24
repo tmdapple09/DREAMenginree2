@@ -13,9 +13,9 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
-import { cardStyle } from '@/utils/shared';
 import { spreadCardStyle } from '@/utils/shared';
 import { dimSmallTextStyle } from '@/utils/shared';
+import { linkFor } from '@/components/ui/dream.linkFor';
 
 
 
@@ -489,28 +489,7 @@ export default async function CodeDaydreamPage() {
                 color: "#f59e0b",
               },
               { emoji: "📝", label: "Notes", href: "/notes", color: "#ec4899" },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                style={{ textDecoration: "none" }}
-              >
-                <div
-                  style={cardStyle(item)}
-                >
-                  <span style={{ fontSize: 24 }}>{item.emoji}</span>
-                  <span
-                    style={{
-                      fontSize: 13,
-                      fontWeight: 700,
-                      color: "var(--de-heading)",
-                    }}
-                  >
-                    {item.label}
-                  </span>
-                </div>
-              </Link>
-            ))}
+            ].map(linkFor())}
           </div>
 
           

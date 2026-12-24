@@ -10,6 +10,7 @@ import { toErrorMessage } from '@/utils/index';
 import { queueLocalFirstMutation } from '@/engine/offline/offlineCache';
 import { capsTextStyle } from '@/utils/shared';
 import { dollarSignStyle } from '@/utils/shared';
+import { itemFor } from '@/components/ui/dream.itemFor';
 
 
 
@@ -279,12 +280,7 @@ export default function MarketplaceSellPage( ){
                   'Add a detailed description — features, compatible versions, what\u2019s included.',
                   'Tags help buyers discover your listing — choose relevant keywords.',
                   'Set price to 0 to make it free and build reputation first.',
-                ].map((tip, i: number) => (
-                  <li key={i} className="de-row" style={{ borderBottom: 'none', paddingBlock: 4 }}>
-                    <span style={{ color: 'var(--de-gold)', fontWeight: 700, fontSize: 13, flexShrink: 0 }}>{i + 1}.</span>
-                    <span style={{ fontSize: 13, color: 'var(--de-text)' }}>{tip}</span>
-                  </li>
-                ))}
+                ].map(itemFor())}
               </ol>
             </div>
           </div>

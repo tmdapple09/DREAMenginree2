@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowButton } from '@/components/panels/dream.ArrowButton';
 import { headerStyle } from '@/components/panels/shared';
 import { headingRowStyle } from '@/components/panels/shared';
+import { headingTextStyle } from '@/utils/shared';
 
 
 
@@ -133,7 +134,7 @@ export default function AppearancePanel( ){
 
         
         <section style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--de-heading)', marginBottom: 12 }}>Theme Presets</div>
+          <div style={headingTextStyle}>Theme Presets</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {THEME_PRESETS.map((p) => (
               <PresetCard key={p.id} preset={p} isActive={presetId === p.id} onSelect={() => setPreset(p.id)} />

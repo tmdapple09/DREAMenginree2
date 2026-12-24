@@ -22,8 +22,8 @@ export const osArchitectureFlow = `User Action / Agent / CI
 
 export const osSlotCounts = {
   "core-surface": 4,
-  "daydream": 2,
-  "surface": 331,
+  "daydream": 3,
+  "surface": 337,
   "route-surface": 277,
   "dreamsurface": 15,
   "engin": 281,
@@ -390,8 +390,8 @@ export const osArchitectureGraph = {
   },
   "slotCounts": {
     "core-surface": 4,
-    "daydream": 2,
-    "surface": 331,
+    "daydream": 3,
+    "surface": 337,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 281,
@@ -3849,9 +3849,21 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "components/ui/dream.detailCardFor",
+      "slot": "surface",
+      "path": "components/ui/dream.detailCardFor.tsx",
+      "engine": "Universal"
+    },
+    {
       "id": "components/ui/dream.DreamWord",
       "slot": "surface",
       "path": "components/ui/dream.DreamWord.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.EditBox",
+      "slot": "surface",
+      "path": "components/ui/dream.EditBox.tsx",
       "engine": "Universal"
     },
     {
@@ -3876,6 +3888,18 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.InfinityIcon",
       "slot": "surface",
       "path": "components/ui/dream.InfinityIcon.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.itemFor",
+      "slot": "surface",
+      "path": "components/ui/dream.itemFor.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.linkFor",
+      "slot": "surface",
+      "path": "components/ui/dream.linkFor.tsx",
       "engine": "Universal"
     },
     {
@@ -3972,6 +3996,18 @@ export const osArchitectureStageEntries = {
       "id": "components/ui/dream.ToggleButton",
       "slot": "surface",
       "path": "components/ui/dream.ToggleButton.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.unknownHandler",
+      "slot": "surface",
+      "path": "components/ui/dream.unknownHandler.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "components/ui/dream.ZapBox",
+      "slot": "surface",
+      "path": "components/ui/dream.ZapBox.tsx",
       "engine": "Universal"
     },
     {
@@ -4158,6 +4194,12 @@ export const osArchitectureStageEntries = {
       "id": "daydreams/create/page",
       "slot": "route-surface",
       "path": "daydreams/create/page.tsx",
+      "engine": "Universal"
+    },
+    {
+      "id": "daydreams/emojiLinkFor",
+      "slot": "daydream",
+      "path": "daydreams/emojiLinkFor.tsx",
       "engine": "Universal"
     },
     {
@@ -6718,8 +6760,8 @@ User Action / Agent / CI
 | Slot | Count |
 | --- | ---: |
 | core-surface | 4 |
-| daydream | 2 |
-| surface | 331 |
+| daydream | 3 |
+| surface | 337 |
 | route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 281 |

@@ -10,6 +10,7 @@ import { PickOverlay } from '@/components/ui/dream.PickOverlay';
 import { settledOf } from '@/utils/shared';
 import { loadedOf } from '@/utils/shared';
 import { boldSmallCardStyle } from '@/utils/shared';
+import { avatarCardStyle } from '@/utils/shared';
 
 
 
@@ -239,12 +240,7 @@ export default function ProfilePanel( ){
       {activeTab === 'info' && (
         <div style={{ padding: '16px 14px' }}>
           
-          <div style={{
-            background: 'rgba(255,255,255,0.70)', backdropFilter: 'blur(20px)',
-            borderRadius: 22, padding: '20px 16px', marginBottom: 14,
-            border: '1px solid rgba(255,255,255,0.85)', boxShadow: '0 4px 20px rgba(0,0,0,0.07)',
-            display: 'flex', alignItems: 'center', gap: 16,
-          }}>
+          <div style={avatarCardStyle}>
             <button type="button" onClick={pickAvatar} style={{
               width: 72, height: 72, borderRadius: '50%', flexShrink: 0,
               overflow: 'hidden', cursor: 'pointer', border: 'none', padding: 0,

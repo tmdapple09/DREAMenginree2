@@ -7,6 +7,7 @@ import { toErrorMessage } from '@/utils/index';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createHash } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { mirrorConversationParticipants } from '@/utils/shared';
 
 type ProfileAgeRow = Record<string, unknown> | null;
 
@@ -61,22 +62,6 @@ async function getConversationForUser(
   return conversation;
 }
 
-async function mirrorConversationParticipants(
-  db: SupabaseClient,
-  conversationId: string,
-  participantIds: [string, string],
-): Promise<void> {
-  try {
-    await db
-      .from('conversation_participants')
-      .upsert(
-        participantIds.map((userId) => ({ conversation_id: conversationId, user_id: userId })),
-        { onConflict: 'conversation_id,user_id', ignoreDuplicates: true },
-      );
-  } catch {
-    
-  }
-}
 
 
 export async function GET(req: NextRequest): Promise<NextResponse> {

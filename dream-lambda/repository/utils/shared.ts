@@ -4,6 +4,7 @@ import type { PointerEventHandler } from 'react';
 import type { Vector3 } from '@/engine/navigation/manifold';
 import type { Widget } from '@/components/profile/dream.widget.ProfileWidgetGrid';
 import type { KeyboardEventHandler } from 'react';
+import type { SupabaseClient } from '@supabase/supabase-js';
 export function sumOf(values: readonly number[]) {
   return values.reduce((sum, value) => sum + value, 0);
 }
@@ -216,3 +217,33 @@ export const dimSmallTextStyle: CSSProperties = {
   textAlign: "center",
   padding: "12px 0",
 };
+
+export const avatarCardStyle: CSSProperties = {
+  background: 'rgba(255,255,255,0.70)',
+  backdropFilter: 'blur(20px)',
+  borderRadius: 22,
+  padding: '20px 16px',
+  marginBottom: 14,
+  border: '1px solid rgba(255,255,255,0.85)',
+  boxShadow: '0 4px 20px rgba(0,0,0,0.07)',
+  display: 'flex', alignItems: 'center', gap: 16,
+};
+
+export async function mirrorConversationParticipants(
+  db: SupabaseClient,
+  conversationId: string,
+  participantIds: [string, string],
+): Promise<void> {
+  try {
+    await db
+      .from('conversation_participants')
+      .upsert(
+        participantIds.map((userId) => ({ conversation_id: conversationId, user_id: userId })),
+        { onConflict: 'conversation_id,user_id', ignoreDuplicates: true },
+      );
+  } catch {
+    
+  }
+}
+
+export const headingTextStyle: CSSProperties = { fontSize: 15, fontWeight: 700, color: 'var(--de-heading)', marginBottom: 12 };

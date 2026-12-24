@@ -1,4 +1,5 @@
 import Parser from "rss-parser";
+import { unknownHandler } from '@/components/ui/dream.unknownHandler';
 
 
 
@@ -38,13 +39,13 @@ export function extractFirstImage(item: Record<string, any>): string | null {
 
   
   if (Array.isArray(item.mediaContent)) {
-    const mediaUrl = (item.mediaContent.find((x: Record<string, unknown>) => (x?.$ as { url?: string } | undefined)?.url)?.$ as { url?: string } | undefined)?.url;
+    const mediaUrl = (item.mediaContent.find(unknownHandler())?.$ as { url?: string } | undefined)?.url;
     if (mediaUrl) return mediaUrl;
   }
 
   
   if (Array.isArray(item.mediaThumbnail)) {
-    const thumbUrl = (item.mediaThumbnail.find((x: Record<string, unknown>) => (x?.$ as { url?: string } | undefined)?.url)?.$ as { url?: string } | undefined)?.url;
+    const thumbUrl = (item.mediaThumbnail.find(unknownHandler())?.$ as { url?: string } | undefined)?.url;
     if (thumbUrl) return thumbUrl;
   }
 

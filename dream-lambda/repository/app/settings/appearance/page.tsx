@@ -7,6 +7,7 @@ import { THEME_PRESETS } from '@/components/ui-system/theme-engine';
 import { ArrowLeft, Check, RotateCcw } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { headingTextStyle } from '@/utils/shared';
 
 
 
@@ -301,7 +302,7 @@ function BgImageSection( ){
 
   return (
     <section style={{ marginBottom: 24 }}>
-      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--de-heading)', marginBottom: 12 }}>
+      <div style={headingTextStyle}>
         Background Image
       </div>
       <div className="de-widget-tile" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -485,7 +486,7 @@ export default function AppearanceSettingsPage( ){
 
         
         <section style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--de-heading)', marginBottom: 12 }}>
+          <div style={headingTextStyle}>
             Theme Presets
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
@@ -552,7 +553,7 @@ export default function AppearanceSettingsPage( ){
 
         
         <section style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--de-heading)', marginBottom: 12 }}>
+          <div style={headingTextStyle}>
             Accent Color
           </div>
           <div className="de-widget-tile" style={{ padding: 16 }}>
@@ -616,7 +617,7 @@ export default function AppearanceSettingsPage( ){
 
         
         <section style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--de-heading)', marginBottom: 12 }}>
+          <div style={headingTextStyle}>
             Background Style
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
@@ -669,7 +670,7 @@ export default function AppearanceSettingsPage( ){
 
         
         <section style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--de-heading)', marginBottom: 12 }}>
+          <div style={headingTextStyle}>
             Live Preview
           </div>
           <div className="de-glass" style={{ borderRadius: 20, padding: 18 }}>

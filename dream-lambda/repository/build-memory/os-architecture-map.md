@@ -29,8 +29,8 @@ User Action / Agent / CI
 | Slot | Count |
 | --- | ---: |
 | core-surface | 4 |
-| daydream | 2 |
-| surface | 331 |
+| daydream | 3 |
+| surface | 337 |
 | route-surface | 277 |
 | dreamsurface | 15 |
 | engin | 281 |

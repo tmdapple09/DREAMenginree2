@@ -3,27 +3,12 @@ import { createServerClient } from '@/supabase/server/serverClient';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import { mirrorConversationParticipants } from '@/utils/shared';
 
 interface NewMessagePageProps {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }
 
-async function mirrorConversationParticipants(
-  db: SupabaseClient,
-  conversationId: string,
-  participantIds: [string, string],
-): Promise<void> {
-  try {
-    await db
-      .from('conversation_participants')
-      .upsert(
-        participantIds.map((userId) => ({ conversation_id: conversationId, user_id: userId })),
-        { onConflict: 'conversation_id,user_id', ignoreDuplicates: true },
-      );
-  } catch {
-    
-  }
-}
 
 export default async function NewMessagePage({ searchParams }: NewMessagePageProps) {
   await connection();

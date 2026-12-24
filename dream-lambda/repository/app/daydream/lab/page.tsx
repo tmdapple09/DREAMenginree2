@@ -13,9 +13,9 @@ import dynamic from "next/dynamic";
 import { connection } from "next/server";
 import { boldCardStyle } from '@/utils/shared';
 import { dimTextStyle } from '@/utils/shared';
-import { cardStyle } from '@/utils/shared';
 import { labCardStyle } from '@/utils/shared';
 import { dimSmallTextStyle } from '@/utils/shared';
+import { linkFor } from '@/components/ui/dream.linkFor';
 
 
 
@@ -338,28 +338,7 @@ export default async function LabDaydreamPage() {
                 href: "/engines/lab/quantum",
                 color: "#8b5cf6",
               },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                style={{ textDecoration: "none" }}
-              >
-                <div
-                  style={cardStyle(item)}
-                >
-                  <span style={{ fontSize: 24 }}>{item.emoji}</span>
-                  <span
-                    style={{
-                      fontSize: 13,
-                      fontWeight: 700,
-                      color: "var(--de-heading)",
-                    }}
-                  >
-                    {item.label}
-                  </span>
-                </div>
-              </Link>
-            ))}
+            ].map(linkFor())}
           </div>
 
           

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:12:22.406Z",
+  "generated_at": "2026-12-24T23:16:45.241Z",
   "generator": "scripts/sync-build-memory.mjs",
   "count": 124,
   "surfaces": [
@@ -187,6 +187,10 @@
         {
           "name": "CodeEngin",
           "from": "@/engins/engin.CodeEngin"
+        },
+        {
+          "name": "linkFor",
+          "from": "@/components/ui/dream.linkFor"
         }
       ]
     },
@@ -331,6 +335,10 @@
         {
           "name": "AuthenticatedPageHeader",
           "from": "@/components/ui/dream.AuthenticatedPageHeader"
+        },
+        {
+          "name": "linkFor",
+          "from": "@/components/ui/dream.linkFor"
         }
       ]
     },
@@ -519,10 +527,6 @@
           "from": "@/components/activity/dream.ActivityProfile"
         },
         {
-          "name": "DreamWord",
-          "from": "@/components/ui/dream.DreamWord"
-        },
-        {
           "name": "PickOverlay",
           "from": "@/components/ui/dream.PickOverlay"
         },
@@ -533,6 +537,10 @@
         {
           "name": "publishingButtonFor",
           "from": "@/components/ui/dream.publishingButtonFor"
+        },
+        {
+          "name": "EditBox",
+          "from": "@/components/ui/dream.EditBox"
         }
       ]
     },
@@ -1154,7 +1162,12 @@
       "path": "/marketplace/sell",
       "file": "app/marketplace/sell/page.tsx",
       "component": "MarketplaceSellPage",
-      "imports": []
+      "imports": [
+        {
+          "name": "itemFor",
+          "from": "@/components/ui/dream.itemFor"
+        }
+      ]
     },
     {
       "type": "page",
@@ -1484,7 +1497,12 @@
       "path": "/shop/sell",
       "file": "app/shop/sell/page.tsx",
       "component": "SellItemPage",
-      "imports": []
+      "imports": [
+        {
+          "name": "itemFor",
+          "from": "@/components/ui/dream.itemFor"
+        }
+      ]
     },
     {
       "type": "page",

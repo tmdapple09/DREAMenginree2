@@ -61,6 +61,14 @@ const ACCENT = '#ec4899';
 
 const centeredCardStyle: CSSProperties = { width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' };
 
+const smallInputStyle: CSSProperties = {
+  flex: 1, padding: '8px 12px', borderRadius: 9, fontSize: 12,
+  border: `1px solid ${ACCENT}25`, background: 'rgba(255,255,255,0.7)',
+  color: 'var(--de-heading)', outline: 'none',
+};
+
+const leaveCardStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.55)', border: `1px solid ${ACCENT}18`, cursor: 'pointer' };
+
 export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Props) {
   const brandBridge = useBrandingEnginBridge();
   const { record: forgeRecord } = useForgeActivity({ enginId: 'brand' });
@@ -444,7 +452,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
           <div className="de-widget-body">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <Link href="/settings/appearance" style={{ textDecoration: 'none' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.55)', border: `1px solid ${ACCENT}18`, cursor: 'pointer' }}
+                <div style={leaveCardStyle}
                   onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
                   onPointerUp={targetHandler()}
                   onPointerLeave={targetHandler()}>
@@ -459,7 +467,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 </div>
               </Link>
               <Link href={publicProfileHref} style={{ textDecoration: 'none' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.55)', border: `1px solid ${ACCENT}18`, cursor: 'pointer' }}
+                <div style={leaveCardStyle}
                   onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
                   onPointerUp={targetHandler()}
                   onPointerLeave={targetHandler()}>
@@ -484,7 +492,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
           <div className="de-widget-header"><span className="de-widget-title">Analytics</span></div>
           <div className="de-widget-body">
             <Link href="/settings/algorithm" style={{ textDecoration: 'none' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.55)', border: `1px solid ${ACCENT}18`, cursor: 'pointer' }}
+              <div style={leaveCardStyle}
                 onPointerDown={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(0.98)'; }}
                 onPointerUp={targetHandler()}
                 onPointerLeave={targetHandler()}>
@@ -734,11 +742,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 onChange={e => setNewSegName(e.target.value)}
                 onKeyDown={onEnter(handleCreateSegment)}
                 aria-label="New audience segment name"
-                style={{
-                  flex: 1, padding: '8px 12px', borderRadius: 9, fontSize: 12,
-                  border: `1px solid ${ACCENT}25`, background: 'rgba(255,255,255,0.7)',
-                  color: 'var(--de-heading)', outline: 'none',
-                }}
+                style={smallInputStyle}
               />
               <button
                 type="button"
@@ -769,11 +773,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 onChange={e => setVoicePrompt(e.target.value)}
                 onKeyDown={onEnter(handleVoiceGenerate)}
                 aria-label="Topic for brand voice generation"
-                style={{
-                  flex: 1, padding: '8px 12px', borderRadius: 9, fontSize: 12,
-                  border: `1px solid ${ACCENT}25`, background: 'rgba(255,255,255,0.7)',
-                  color: 'var(--de-heading)', outline: 'none',
-                }}
+                style={smallInputStyle}
               />
               <button
                 type="button"
@@ -847,11 +847,7 @@ export default function BrandingEngin({ onBack, instanceId: instanceIdProp }: Pr
                 onChange={e => setWatchHandle(e.target.value)}
                 onKeyDown={onEnter(handleAddCompetitor)}
                 aria-label="Competitor handle to watch"
-                style={{
-                  flex: 1, padding: '8px 12px', borderRadius: 9, fontSize: 12,
-                  border: `1px solid ${ACCENT}25`, background: 'rgba(255,255,255,0.7)',
-                  color: 'var(--de-heading)', outline: 'none',
-                }}
+                style={smallInputStyle}
               />
               <button
                 type="button"

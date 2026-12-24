@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T23:12:22.785Z",
+  "generatedAt": "2026-12-24T23:16:45.650Z",
   "totals": {
     "core-surface": 4,
-    "daydream": 2,
-    "surface": 331,
+    "daydream": 3,
+    "surface": 337,
     "route-surface": 277,
     "dreamsurface": 15,
     "engin": 281,
@@ -5461,12 +5461,30 @@
       ]
     },
     {
+      "id": "components/ui/dream.detailCardFor",
+      "slot": "surface",
+      "path": "components/ui/dream.detailCardFor.tsx",
+      "engine": "Universal",
+      "exports": [
+        "detailCardFor"
+      ]
+    },
+    {
       "id": "components/ui/dream.DreamWord",
       "slot": "surface",
       "path": "components/ui/dream.DreamWord.tsx",
       "engine": "Universal",
       "exports": [
         "default"
+      ]
+    },
+    {
+      "id": "components/ui/dream.EditBox",
+      "slot": "surface",
+      "path": "components/ui/dream.EditBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "EditBox"
       ]
     },
     {
@@ -5507,6 +5525,24 @@
         "InfinityColorScheme",
         "InfinityIconProps",
         "InfinityVariant"
+      ]
+    },
+    {
+      "id": "components/ui/dream.itemFor",
+      "slot": "surface",
+      "path": "components/ui/dream.itemFor.tsx",
+      "engine": "Universal",
+      "exports": [
+        "itemFor"
+      ]
+    },
+    {
+      "id": "components/ui/dream.linkFor",
+      "slot": "surface",
+      "path": "components/ui/dream.linkFor.tsx",
+      "engine": "Universal",
+      "exports": [
+        "linkFor"
       ]
     },
     {
@@ -5651,6 +5687,24 @@
       "engine": "Universal",
       "exports": [
         "ToggleButton"
+      ]
+    },
+    {
+      "id": "components/ui/dream.unknownHandler",
+      "slot": "surface",
+      "path": "components/ui/dream.unknownHandler.tsx",
+      "engine": "Universal",
+      "exports": [
+        "unknownHandler"
+      ]
+    },
+    {
+      "id": "components/ui/dream.ZapBox",
+      "slot": "surface",
+      "path": "components/ui/dream.ZapBox.tsx",
+      "engine": "Universal",
+      "exports": [
+        "ZapBox"
       ]
     },
     {
@@ -5985,6 +6039,15 @@
       "exports": [
         "default",
         "metadata"
+      ]
+    },
+    {
+      "id": "daydreams/emojiLinkFor",
+      "slot": "daydream",
+      "path": "daydreams/emojiLinkFor.tsx",
+      "engine": "Universal",
+      "exports": [
+        "emojiLinkFor"
       ]
     },
     {

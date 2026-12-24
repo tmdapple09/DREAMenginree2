@@ -18,6 +18,8 @@ import { SparklesBox } from '@/components/ui/dream.SparklesBox';
 import { SparklesCard } from '@/components/ui/dream.SparklesCard';
 import { HeadingBox } from '@/components/ui/dream.HeadingBox';
 import { cardFor } from '@/components/ui/dream.cardFor';
+import { ZapBox } from '@/components/ui/dream.ZapBox';
+import { detailCardFor } from '@/components/ui/dream.detailCardFor';
 
 
 
@@ -179,13 +181,7 @@ export default async function GamesDaydreamPage(props?: GamesDaydreamPageProps )
               <SparklesBox />
 
               <div className="de-widget" style={{ borderColor: 'rgba(42,138,184,0.28)', background: 'linear-gradient(180deg, rgba(11,23,45,0.96), rgba(22,37,72,0.9))', color: '#f8fbff' }}>
-                <div className="de-widget-header" style={{ borderBottomColor: 'rgba(125,211,252,0.18)' }}>
-                  <Zap className="w-4 h-4" style={{ color: '#7dd3fc' }} />
-                  <span className="de-widget-title ml-2" style={{ color: '#f8fbff' }}>GameEngin Console</span>
-                  <span className="ml-auto text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: 'rgba(125,211,252,0.12)', color: '#7dd3fc', border: '1px solid rgba(125,211,252,0.22)' }}>
-                    Runtime-first
-                  </span>
-                </div>
+                <ZapBox />
                 <div className="de-widget-body" style={{ paddingTop: 12 }}>
                   <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7dd3fc', marginBottom: 8 }}>GameEngin Ready</div>
                   <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fbff', marginBottom: 8 }}>The game, controls, and memory stay on one surface.</div>
@@ -193,12 +189,7 @@ export default async function GamesDaydreamPage(props?: GamesDaydreamPageProps )
                     Open GameEngin when you want the runtime view. The universal HUD, fullscreen shell, and saved-launch state all stay attached to the active session.
                   </div>
                   <div style={{ display: 'grid', gap: 10 }}>
-                    {CONSOLE_MODULES.map((module) => (
-                      <div key={module.title} style={{ borderRadius: 14, padding: '12px 14px', background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(125,211,252,0.14)' }}>
-                        <div style={{ fontSize: 12, fontWeight: 800, color: '#f8fbff', marginBottom: 4 }}>{module.title}</div>
-                        <div style={{ fontSize: 11, lineHeight: 1.55, color: 'rgba(226,232,240,0.72)' }}>{module.detail}</div>
-                      </div>
-                    ))}
+                    {CONSOLE_MODULES.map(detailCardFor())}
                   </div>
                 </div>
                 <div className="de-widget-actions">

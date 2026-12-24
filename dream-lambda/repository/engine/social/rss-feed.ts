@@ -1,5 +1,6 @@
 import type { FeedItemMedia, UnifiedFeedItem } from '@/types/connector';
 import Parser from 'rss-parser';
+import { unknownHandler } from '@/components/ui/dream.unknownHandler';
 
 
 
@@ -271,14 +272,14 @@ export function extractFirstImage(item: Record<string, unknown>): string | null 
     const urlResult = url?.$?.url;
     if (urlResult) return urlResult;
     
-    const anyUrl = (item.mediaContent.find((x: Record<string, unknown>) => (x?.$ as { url?: string } | undefined)?.url) as { $?: { url?: string } } | undefined)?.$?.url;
+    const anyUrl = (item.mediaContent.find(unknownHandler()) as { $?: { url?: string } } | undefined)?.$?.url;
     if (anyUrl) return anyUrl;
   }
 
   
   if (Array.isArray(item.mediaThumbnail)) {
 
-    const url = (item.mediaThumbnail.find((x: Record<string, unknown>) => (x?.$ as { url?: string } | undefined)?.url) as { $?: { url?: string } } | undefined)?.$?.url;
+    const url = (item.mediaThumbnail.find(unknownHandler()) as { $?: { url?: string } } | undefined)?.$?.url;
     if (url) return url;
   }
 

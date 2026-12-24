@@ -1,7 +1,7 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 125,
+ "rounds": 126,
  "refused": {
   "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
   "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers",
@@ -62,7 +62,13 @@
   "fold 6fe367bddfc65289": "leans on a private type",
   "fold 1bcc5dcbc5f8ef58": "leans on a private type",
   "fold 7816973586335832": "leans on a private type",
-  "fold 23fc4c7b2199ccbd": "did not compile: utils/shared.ts: Argument of type 'string | number' is not assignable to parameter of type 'never'.   Type 'string' is not assignable to type 'never'."
+  "fold 23fc4c7b2199ccbd": "did not compile: utils/shared.ts: Argument of type 'string | number' is not assignable to parameter of type 'never'.   Type 'string' is not assignable to type 'never'.",
+  "fold b5e4700ae08e2231": "leans on a private type",
+  "fold 536015c407c78d49": "leans on a private type",
+  "fold 413a333ba93c6914": "leans on a private type",
+  "share nmR 17d86d236e88dadf": "leans on something private",
+  "share nmI 518a90041b42e5b4": "leans on something private",
+  "fold 19a81d62cf793438": "leans on a private type"
  },
  "jobs": {
   "write": {
@@ -78,28 +84,28 @@
    "kept": 4
   },
   "share function": {
-   "tried": 19,
-   "kept": 19
+   "tried": 20,
+   "kept": 20
   },
   "fold jsx": {
-   "tried": 24,
-   "kept": 24
+   "tried": 26,
+   "kept": 26
   },
   "fold sum": {
    "tried": 20,
    "kept": 17
   },
   "fold style": {
-   "tried": 31,
-   "kept": 31
+   "tried": 35,
+   "kept": 35
   },
   "share hook": {
    "tried": 1,
    "kept": 1
   },
   "fold handler": {
-   "tried": 7,
-   "kept": 6
+   "tried": 12,
+   "kept": 11
   },
   "share value": {
    "tried": 3,
@@ -241,6 +247,16 @@
    "grew": [],
    "asked": 55,
    "size": 720433
+  },
+  {
+   "round": 126,
+   "first": 0.4862,
+   "ten": 0.9077,
+   "bits": 2.9243,
+   "kept": 12,
+   "grew": [],
+   "asked": 55,
+   "size": 720229
   }
  ],
  "made": [
@@ -1498,6 +1514,123 @@
    "files": [
     "engins/engin.LabEngin.tsx"
    ]
+  },
+  {
+   "round": 126,
+   "how": "fold a91ad396762723e6",
+   "what": "Wrote `smallInputStyle` in `engins/engin.BrandingEngin.tsx`. The same code was written out in 3 places in one file; they all use it now.",
+   "files": [
+    "engins/engin.BrandingEngin.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold 843e63dcdae4da86",
+   "what": "Wrote `leaveCardStyle` in `engins/engin.BrandingEngin.tsx`. The same code was written out in 3 places in one file; they all use it now.",
+   "files": [
+    "engins/engin.BrandingEngin.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold 4038e0fef2d80a64",
+   "what": "Wrote `avatarCardStyle` in `utils/shared.ts`. The same code was written out in 3 places in 3 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/edit-profiledream/page.tsx",
+    "components/panels/dream.panel.ProfilePanel.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold fa3beba5e4bd2f74",
+   "what": "Wrote `ZapBox` in `components/ui/dream.ZapBox.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.ZapBox.tsx",
+    "app/daydream/games/page.tsx",
+    "daydreams/games/page.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold 248dc9bae099dc23",
+   "what": "Wrote `EditBox` in `components/ui/dream.EditBox.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.EditBox.tsx",
+    "app/edit-profiledream/page.tsx",
+    "coresurfaces/dreamsurface.EditProfileDream.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "share mirrorConversationParticipants 4c056aa88d982748",
+   "what": "`mirrorConversationParticipants` was written out 2 times. Now it is written once, in `utils/shared.ts`.",
+   "files": [
+    "utils/shared.ts",
+    "app/api/messages/route.ts",
+    "app/messages/new/page.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold b6654dda79ec091e",
+   "what": "Wrote `detailCardFor` in `components/ui/dream.detailCardFor.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.detailCardFor.tsx",
+    "app/daydream/games/page.tsx",
+    "daydreams/games/page.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold 2108a9f30a509c4f",
+   "what": "Wrote `linkFor` in `components/ui/dream.linkFor.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.linkFor.tsx",
+    "app/daydream/code/page.tsx",
+    "app/daydream/lab/page.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold 7db3bc7c6151877c",
+   "what": "Wrote `headingTextStyle` in `utils/shared.ts`. The same code was written out in 6 places in 2 files; they all use it now.",
+   "files": [
+    "utils/shared.ts",
+    "app/settings/appearance/page.tsx",
+    "components/panels/dream.panel.AppearancePanel.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold b767e0bb3338d27b",
+   "what": "Wrote `emojiLinkFor` in `daydreams/emojiLinkFor.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "daydreams/emojiLinkFor.tsx",
+    "daydreams/code/page.tsx",
+    "daydreams/lab/page.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold a20164f5349864b7",
+   "what": "Wrote `itemFor` in `components/ui/dream.itemFor.tsx`. The same code was written out in 2 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.itemFor.tsx",
+    "app/marketplace/sell/page.tsx",
+    "app/shop/sell/page.tsx"
+   ]
+  },
+  {
+   "round": 126,
+   "how": "fold d3f980a5d24e27e8",
+   "what": "Wrote `unknownHandler` in `components/ui/dream.unknownHandler.tsx`. The same code was written out in 4 places in 2 files; they all use it now.",
+   "files": [
+    "components/ui/dream.unknownHandler.tsx",
+    "dreamr/social-feed.ts",
+    "engine/social/rss-feed.ts"
+   ]
   }
  ],
  "grown": [
@@ -1589,7 +1722,7 @@
   "file > file is in folder > folder holds file > file leans on file > file holds part": 1
  },
  "known": {
-  "print": "a4644289cdf4a00c",
+  "print": "f67838f8f5bcd106",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -1608,16 +1741,16 @@
   ]
  },
  "built": {
-  "print": "a4644289cdf4a00c",
+  "print": "f67838f8f5bcd106",
   "ok": true,
   "why": []
  },
  "units": 9,
- "tick": 600,
+ "tick": 640,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 600
+ "tick16": 640
 }
