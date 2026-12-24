@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-24T10:20:17.583Z",
+  "generatedAt": "2026-12-24T22:30:51.788Z",
   "totals": {
     "core-surface": 4,
     "daydream": 2,
     "surface": 306,
     "route-surface": 276,
     "dreamsurface": 15,
-    "engin": 276,
+    "engin": 277,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -9396,6 +9396,19 @@
         "UnifiedAction",
         "WebXRSession",
         "XRMode"
+      ]
+    },
+    {
+      "id": "engins/gameReadyIntegrity",
+      "slot": "engin",
+      "path": "engins/gameReadyIntegrity.ts",
+      "engine": "Universal",
+      "exports": [
+        "computeIndexedGeometryDigest",
+        "digestObject",
+        "sha256Hex",
+        "verifyGameReadyCertificate",
+        "verifySha256Integrity"
       ]
     },
     {

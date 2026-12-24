@@ -26,7 +26,7 @@ export const osSlotCounts = {
   "surface": 306,
   "route-surface": 276,
   "dreamsurface": 15,
-  "engin": 276,
+  "engin": 277,
   "engine-ruleset": 0,
   "dreamr": 4,
   "dreamdmbar": 16,
@@ -394,7 +394,7 @@ export const osArchitectureGraph = {
     "surface": 306,
     "route-surface": 276,
     "dreamsurface": 15,
-    "engin": 276,
+    "engin": 277,
     "engine-ruleset": 0,
     "dreamr": 4,
     "dreamdmbar": 16,
@@ -5618,6 +5618,12 @@ export const osArchitectureStageEntries = {
       "engine": "Universal"
     },
     {
+      "id": "engins/gameReadyIntegrity",
+      "slot": "engin",
+      "path": "engins/gameReadyIntegrity.ts",
+      "engine": "Universal"
+    },
+    {
       "id": "engins/isosurfaceAssetPipeline",
       "slot": "engin",
       "path": "engins/isosurfaceAssetPipeline.ts",
@@ -6536,7 +6542,7 @@ User Action / Agent / CI
 | surface | 306 |
 | route-surface | 276 |
 | dreamsurface | 15 |
-| engin | 276 |
+| engin | 277 |
 | engine-ruleset | 0 |
 | dreamr | 4 |
 | dreamdmbar | 16 |

@@ -1,4 +1,4 @@
-import { verifyGameReadyCertificate } from '@/lib/gameReadyIntegrity';
+import { verifyGameReadyCertificate } from '@/engins/gameReadyIntegrity';
 import type {
   AnimationClipDef,
   BoneDef,

@@ -211,6 +211,7 @@ export const engins = {
   "engins/gameengin/webgpu-runtime-shell": () => import("@/engins/gameengin/webgpu-runtime-shell"),
   "engins/gameengin/world-crdt": () => import("@/engins/gameengin/world-crdt"),
   "engins/gameengin/xr": () => import("@/engins/gameengin/xr"),
+  "engins/gameReadyIntegrity": () => import("@/engins/gameReadyIntegrity"),
   "engins/isosurfaceAssetPipeline": () => import("@/engins/isosurfaceAssetPipeline"),
   "engins/isosurfaceDualContouring": () => import("@/engins/isosurfaceDualContouring"),
   "engins/labengin/implicitSurface": () => import("@/engins/labengin/implicitSurface"),

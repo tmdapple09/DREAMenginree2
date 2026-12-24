@@ -1,5 +1,5 @@
 import { deflateSync } from 'zlib';
-import { verifyGameReadyCertificate } from '@/lib/gameReadyIntegrity';
+import { verifyGameReadyCertificate } from '@/engins/gameReadyIntegrity';
 import type { Mesh } from '@/engins/isosurfaceDualContouring';
 import type { ContentAsset, MaterialDef } from '../assetTypes';
 import { buildGeometry, type MeshGeometry } from '../builders/geometryBuilder';

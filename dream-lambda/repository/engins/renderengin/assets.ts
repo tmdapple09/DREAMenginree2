@@ -1,6 +1,6 @@
 import { authorizeDomainCapability, type DomainAuthorizationContext, type DomainCapability } from '@/engine/engin-runtime/EnginCapabilities';
 import type { DomainVisibility, JsonObject, JsonValue } from '@/engine/engin-runtime/EnginBaseState';
-import { computeIndexedGeometryDigest, verifyGameReadyCertificate } from '@/lib/gameReadyIntegrity';
+import { computeIndexedGeometryDigest, verifyGameReadyCertificate } from '@/engins/gameReadyIntegrity';
 import type { GameReadyAssetCertificate } from '@/types/gameReadyAsset';
 import { createMeshBuffers, createRenderAsset, validateMeshForRenderUpload, v3cross, v3normalize, v3sub, type MeshBuffers, type Vec2, type Vec3 } from './core';
 

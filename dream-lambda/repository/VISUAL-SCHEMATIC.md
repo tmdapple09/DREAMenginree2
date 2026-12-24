@@ -31,9 +31,9 @@ It shows every file, folder, symbol, and connection, including disconnected/floa
 ### Auto-Generated Repository Overview
 
 - **Total files:** 2306
-- **Total function/class nodes:** 4929
-- **Total edges:** 8727
-- **Orphan nodes:** 4180
+- **Total function/class nodes:** 4934
+- **Total edges:** 8746
+- **Orphan nodes:** 4179
 
 #### Top-Level Folder Connectivity (overview)
 ```mermaid
@@ -42,7 +42,7 @@ graph LR
   src["src"] -->|324| components["components"]
   engine["engine"] -->|314| components["components"]
   app["app"] -->|289| components["components"]
-  src["src"] -->|276| engins["engins"]
+  src["src"] -->|277| engins["engins"]
   src["src"] -->|271| app["app"]
   engine["engine"] -->|268| app["app"]
   app["app"] -->|253| engine["engine"]
@@ -82,7 +82,7 @@ graph LR
 
 #### File-Level Connectivity (auto-generated)
 
-<details><summary>engins/ (368 files)</summary>
+<details><summary>engins/ (369 files)</summary>
 
 | File | Type | Imports | Imported By | Top Importers | Top Imports |
 |---|---|---|---|---|---|
@@ -97,9 +97,9 @@ graph LR
 | `engins/gameengin/power-systems.ts` | ts | 1 | 15 | `engine/generated/engins.ts`, `engins/gameengin/core.ts`, `engins/gameengin/index.ts` | `engins/renderengin/webgpu.ts` |
 | `engins/forgeengin/forge/forgeIntelligence.ts` | ts | 1 | 12 | `components/daydream/dreamsurface.daydream.BrandDaydream.tsx`, `components/dreams/dreamsurface.dreamspace.tsx`, `engine/generated/engins.ts` | `engins/forgeengin/forge/forgeRegistry.ts` |
 | `engins/forgeengin/forge/useForgeActivity.ts` | ts | 1 | 12 | `components/daydream/dream.shell.DaydreamShell.tsx`, `components/daydream/dreamsurface.daydream.BrandDaydream.tsx`, `components/dream.universal_asset_registry.tsx` | `engins/forgeengin/forge/forgeRegistry.ts` |
-| `engins/contentengin/scan/intrinsicAssetScanner.ts` | ts | 2 | 11 | `components/contentengin/GameReadyScanPanel.tsx`, `engins/contentengin/assetTypes.ts`, `engins/contentengin/pipeline/build.ts` | `engins/isosurfaceDualContouring.ts`, `types/gameReadyAsset.ts` |
+| `engins/isosurfaceDualContouring.ts` | ts | 0 | 12 | `engins/gameReadyIntegrity.ts`, `engins/contentengin/AssetViewport.tsx`, `engins/contentengin/builders/meshBuilder.ts` | — |
+| `engins/contentengin/scan/intrinsicAssetScanner.ts` | ts | 3 | 11 | `components/contentengin/GameReadyScanPanel.tsx`, `engins/contentengin/assetTypes.ts`, `engins/contentengin/pipeline/build.ts` | `engins/isosurfaceDualContouring.ts`, `engins/gameReadyIntegrity.ts`, `types/gameReadyAsset.ts` |
 | `engins/gameengin/cartridges/loaders.ts` | ts | 16 | 11 | `app/daydream/game/dream.shell.ImmersiveGameShell.tsx`, `components/gameengin/dream.cartridge.CartridgeLauncher.tsx`, `engine/generated/engins.ts` | `engins/gameengin/cartridge.ts`, `engins/gameengin/cartridges/manifest.ts`, `engins/gameengin/cartridges/reactCartridge.ts` |
-| `engins/isosurfaceDualContouring.ts` | ts | 0 | 11 | `engins/contentengin/AssetViewport.tsx`, `engins/contentengin/builders/meshBuilder.ts`, `engins/contentengin/pipeline/exportGlb.ts` | — |
 | `engins/renderengin/webgpu.ts` | ts | 1 | 11 | `components/webgpu/renderer.ts`, `engine/rendering/webgpu.ts`, `engins/contentengin/AssetViewport.tsx` | `engins/renderengin/core.ts` |
 | `engins/codeengin/pathSafety.ts` | ts | 0 | 10 | `app/api/codeengin/diagnostics/route.ts`, `app/api/codeengin/file/route.ts`, `app/api/codeengin/git/route.ts` | — |
 | `engins/codeengin/workspaceStore.ts` | ts | 2 | 10 | `app/api/codeengin/file/route.ts`, `app/api/codeengin/upload/route.ts`, `app/api/codeengin/workspace/route.ts` | `engins/codeengin/pathSafety.ts`, `engins/codeengin/types.ts` |
@@ -123,13 +123,14 @@ graph LR
 | `engins/gameengin/games/catalog.ts` | ts | 3 | 7 | `components/engines/games/panels/dream.panel.LibraryPanel.tsx`, `components/games/dream.GamesHub.tsx`, `engine/generated/engins.ts` | `engins/gameengin/cartridges/manifest.ts`, `engins/gameengin/games/mobileControls.ts`, `engins/gameengin/games/performance-baseline.ts` |
 | `engins/gameengin/games/mobileControls.ts` | ts | 1 | 7 | `components/games/dream.EchoArena.tsx`, `components/games/dream.hud.GameHUD.tsx`, `components/games/dream.hud.MobileGameHUD.tsx` | `engins/gameengin/games/useRemoteChannel.ts` |
 | `engins/gameengin/games/performance-baseline.ts` | ts | 0 | 7 | `components/games/dream.EchoArena.tsx`, `components/games/dream.NeonDrift.tsx`, `engine/generated/engins.ts` | — |
+| `engins/gameReadyIntegrity.ts` | ts | 2 | 7 | `engins/contentengin/pipeline/exportGlb.ts`, `engins/contentengin/pipeline/validate.ts`, `engins/contentengin/scan/intrinsicAssetScanner.ts` | `engins/isosurfaceDualContouring.ts`, `types/gameReadyAsset.ts` |
 | `engins/starmakerengin/music/starmakerDaw.ts` | ts | 0 | 7 | `components/daydream/starmaker/dream.panel.CompingPanel.tsx`, `components/daydream/starmaker/dream.panel.PianoRollPanel.tsx`, `components/daydream/starmaker/dream.panel.SessionViewPanel.tsx` | — |
 | `engins/contentengin/builders/primitiveBuilder.ts` | ts | 1 | 6 | `engine/generated/engins.ts`, `engins/contentengin/builders/geometryBuilder.ts`, `engins/contentengin/builders/meshBuilder.ts` | `engins/contentengin/assetTypes.ts` |
 | `engins/contentengin/pipeline/paths.ts` | ts | 0 | 6 | `app/api/contentengin/assets/[assetId]/export/gameengin/route.ts`, `app/api/contentengin/assets/[assetId]/route.ts`, `engine/generated/engins.ts` | — |
-| `engins/contentengin/pipeline/validate.ts` | ts | 3 | 6 | `engine/generated/engins.ts`, `engins/contentengin/cli.ts`, `engins/contentengin/pipeline/build.ts` | `engins/contentengin/assetTypes.ts`, `engins/contentengin/builders/meshBuilder.ts`, `engins/contentengin/pipeline/exportGlb.ts` |
+| `engins/contentengin/pipeline/validate.ts` | ts | 4 | 6 | `engine/generated/engins.ts`, `engins/contentengin/cli.ts`, `engins/contentengin/pipeline/build.ts` | `engins/gameReadyIntegrity.ts`, `engins/contentengin/assetTypes.ts`, `engins/contentengin/builders/meshBuilder.ts` |
 | `engins/forgeengin/forge/engineForge.ts` | ts | 2 | 6 | `components/dream.ForgeDreamCanvas.tsx`, `components/forge/dream.EngineBuilderCanvas.tsx`, `engine/generated/engins.ts` | `engins/forgeengin/componentInventory.ts`, `engine/events/eventBus.ts` |
 | `engins/forgeengin/forge/forgeMomentum.ts` | ts | 1 | 6 | `components/dreams/dreamsurface.dreamspace.tsx`, `components/forge/dream.widget.ForgeMomentumWidget.tsx`, `engine/generated/engins.ts` | `engins/forgeengin/forge/forgeRegistry.ts` |
-| `engins/gameengin/assets/BundleManifest.ts` | ts | 2 | 6 | `engine/generated/engins.ts`, `engins/contentengin/cli.ts`, `engins/gameengin/assets/BundleCache.ts` | `types/gameReadyAsset.ts`, `engins/gameengin/cartridge.ts` |
+| `engins/gameengin/assets/BundleManifest.ts` | ts | 3 | 6 | `engine/generated/engins.ts`, `engins/contentengin/cli.ts`, `engins/gameengin/assets/BundleCache.ts` | `engins/gameReadyIntegrity.ts`, `types/gameReadyAsset.ts`, `engins/gameengin/cartridge.ts` |
 | `engins/gameengin/cartridges/reactCartridge.ts` | ts | 2 | 6 | `components/games/dream.AvenueOfMirrors.tsx`, `components/games/dream.MadMaxiWildfall.tsx`, `engine/generated/engins.ts` | `engins/gameengin/cartridge.ts`, `engins/gameengin/cartridges/manifest.ts` |
 | `engins/gameengin/GameRuntime.tsx` | tsx | 9 | 6 | `app/daydream/game/dream.shell.ImmersiveGameShell.tsx`, `components/gameengin/dream.cartridge.CartridgeLauncher.tsx`, `engine/generated/engins.ts` | `engine/runtime/channelMetrics.ts`, `engine/runtime/dreamOSBus.ts`, `engine/runtime/runtimeChannel.ts` |
 | `engins/gameengin/games/quality-plan.ts` | ts | 0 | 6 | `app/daydream/games/page.tsx`, `daydreams/games/page.tsx`, `engine/generated/engins.ts` | — |
@@ -140,7 +141,7 @@ graph LR
 | `engins/codeengin/ai/drEamsCodeAssist.ts` | ts | 0 | 5 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/code-dream-preview.test.ts` | — |
 | `engins/contentengin/assets/indexedDBStore.ts` | ts | 0 | 5 | `engine/generated/engins.ts`, `engins/contentengin/assets/assetOptimizer.ts`, `engins/contentengin/assets/localAssetLibrary.ts` | — |
 | `engins/contentengin/photo/imageAnalyzer.ts` | ts | 3 | 5 | `app/api/contentengin/upload/route.ts`, `engine/generated/engins.ts`, `engins/contentengin/cli.ts` | `engins/contentengin/assetTypes.ts`, `engins/contentengin/materials/paletteExtractor.ts`, `engins/contentengin/photo/pngDecoder.ts` |
-| `engins/contentengin/pipeline/exportGlb.ts` | ts | 4 | 5 | `engine/generated/engins.ts`, `engins/contentengin/pipeline/bundle.ts`, `engins/contentengin/pipeline/validate.ts` | `engins/isosurfaceDualContouring.ts`, `engins/contentengin/assetTypes.ts`, `engins/contentengin/builders/geometryBuilder.ts` |
+| `engins/contentengin/pipeline/exportGlb.ts` | ts | 5 | 5 | `engine/generated/engins.ts`, `engins/contentengin/pipeline/bundle.ts`, `engins/contentengin/pipeline/validate.ts` | `engins/gameReadyIntegrity.ts`, `engins/isosurfaceDualContouring.ts`, `engins/contentengin/assetTypes.ts` |
 | `engins/contentengin/scan/gameReadyMeshBuilder.ts` | ts | 3 | 5 | `components/contentengin/GameReadyScanPanel.tsx`, `engins/contentengin/useImplicitAssetWorkspace.ts`, `engins/isosurfaceAssetPipeline.ts` | `engins/isosurfaceDualContouring.ts`, `engins/isosurfaceAssetPipeline.ts`, `engins/contentengin/scan/intrinsicAssetScanner.ts` |
 | `engins/dream.ForgeEngin.tsx` | tsx | 11 | 5 | `app/daydream/forge/page.tsx`, `components/daydream/dream.StandaloneEnginSurface.tsx`, `components/runtime/dream.RuntimeView.tsx` | `components/daydream/dream.JourneyTrail.tsx`, `components/dream.BrandLogo.tsx`, `components/forge/dream.panel.AIBuilderPanel.tsx` |
 | `engins/dream.QuantumCircuitCanvas.tsx` | tsx | 0 | 5 | `components/engines/portfolio/panels/dream.panel.OptimizePanel.tsx`, `engine/generated/engins.ts`, `engins/engin.LabEngin.tsx` | — |
@@ -293,8 +294,8 @@ graph LR
 | `engins/gameengin/runtime/index.ts` | ts | 3 | 3 | `engine/generated/engins.ts`, `src/engin/generated/engins.ts`, `tests/gameengin-runtime-upgrade.test.ts` | `engins/gameengin/runtime/FrameBudget.ts`, `engins/gameengin/runtime/FrameClock.ts`, `engins/gameengin/runtime/RuntimeQuality.ts` |
 | `engins/gameengin/webgpu-runtime-shell.ts` | ts | 1 | 3 | `engine/generated/engins.ts`, `engins/gameengin/executionWiring.ts`, `src/engin/generated/engins.ts` | `engins/gameengin/dreamr-loader.ts` |
 | `engins/gameengin/xr.ts` | ts | 0 | 3 | `engine/generated/engins.ts`, `engins/gameengin/executionWiring.ts`, `src/engin/generated/engins.ts` | — |
-| `engins/renderengin/assets.ts` | ts | 4 | 3 | `engins/renderengin/RenderEnginViewport.tsx`, `engins/renderengin/index.ts`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginCapabilities.ts`, `engine/engin-runtime/EnginBaseState.ts`, `types/gameReadyAsset.ts` |
-| `engins/renderengin/diagnostics.ts` | ts | 5 | 3 | `engins/renderengin/RenderEnginViewport.tsx`, `engins/renderengin/index.ts`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginBaseState.ts`, `engins/contentengin/scan/intrinsicAssetScanner.ts`, `types/gameReadyAsset.ts` |
+| `engins/renderengin/assets.ts` | ts | 5 | 3 | `engins/renderengin/RenderEnginViewport.tsx`, `engins/renderengin/index.ts`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginCapabilities.ts`, `engine/engin-runtime/EnginBaseState.ts`, `engins/gameReadyIntegrity.ts` |
+| `engins/renderengin/diagnostics.ts` | ts | 6 | 3 | `engins/renderengin/RenderEnginViewport.tsx`, `engins/renderengin/index.ts`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginBaseState.ts`, `engins/contentengin/scan/intrinsicAssetScanner.ts`, `engins/gameReadyIntegrity.ts` |
 | `engins/renderengin/scene.ts` | ts | 2 | 3 | `engins/renderengin/index.ts`, `engins/renderengin/virtualization.ts`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginBaseState.ts`, `engins/renderengin/core.ts` |
 | `engins/rulesets/brand/useBrandEnginRuntime.ts` | ts | 3 | 3 | `engine/generated/engins.ts`, `engins/engin.BrandingEngin.tsx`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginIOAdapter.ts`, `engine/engin-runtime/EnginRuntime.ts`, `engins/rulesets/brand/brandEnginRuleSet.ts` |
 | `engins/rulesets/code/useCodeEnginRuntime.ts` | ts | 3 | 3 | `engine/generated/engins.ts`, `engins/engin.CodeEngin.tsx`, `src/engin/generated/engins.ts` | `engine/engin-runtime/EnginIOAdapter.ts`, `engine/engin-runtime/EnginRuntime.ts`, `engins/rulesets/code/codeEnginRuleSet.ts` |
@@ -1437,8 +1438,8 @@ graph LR
 | `types/module-manifest.ts` | ts | 1 | 12 | `components/draggable/dream.DraggableModule.tsx`, `components/universal-editor/dream.UniversalEditorWrapper.tsx`, `components/universal-editor/useTapHoldMove.ts` | `engine/engin-runtime/EnginBaseState.ts` |
 | `types/dreamArtifact.ts` | ts | 0 | 10 | `app/dreamdmbar/_components/DreamSpaceRegion.tsx`, `app/dreamdmbar/_components/HomeDreamRegion.tsx`, `components/dreams/dreamsurface.dreamspace.tsx` | — |
 | `types/ai-system.ts` | ts | 0 | 7 | `dr-eams/ai/boogie-verifier.ts`, `dr-eams/ai/capability-gate.ts`, `dr-eams/ai/confirm-token.ts` | — |
+| `types/gameReadyAsset.ts` | ts | 0 | 7 | `engins/gameReadyIntegrity.ts`, `engins/contentengin/scan/intrinsicAssetScanner.ts`, `engins/gameengin/assets/BundleManifest.ts` | — |
 | `types/journey.ts` | ts | 0 | 7 | `components/daydream/dream.JourneyTrail.tsx`, `components/daydream/dream.shell.DaydreamShell.tsx`, `engine/journey/journeyDots.ts` | — |
-| `types/gameReadyAsset.ts` | ts | 0 | 6 | `engins/contentengin/scan/intrinsicAssetScanner.ts`, `engins/gameengin/assets/BundleManifest.ts`, `engins/renderengin/RenderEnginViewport.tsx` | — |
 | `types/dream-window.ts` | ts | 1 | 3 | `components/dreams/dream.widget.SuperDreamWidget.tsx`, `engine/dream-window/useDreamWindowActions.ts`, `tests/phase8b-dream-windows.test.ts` | `engine/dream-window/DreamWindowLifecycle.ts` |
 | `types/widget-system-v2.ts` | ts | 0 | 3 | `app/api/dreams/feed/route.ts`, `app/api/dreams/instances/route.ts`, `engine/widgets/feed-resolver.ts` | — |
 | `types/widgets.ts` | ts | 0 | 3 | `app/dreamdmbar/_components/DreamWidgetGrid.tsx`, `components/connectors/dream.widget.ConnectorWidgetPicker.tsx`, `engine/runtime/moduleRegistry.ts` | — |
@@ -1489,7 +1490,7 @@ graph LR
 | `src/engin/generated/dreamdmbar.ts` | ts | 16 | 1 | `src/engin/generated/index.ts` | `dreamdmbar/dream.GlowingLight.tsx`, `dreamdmbar/dream.PhaseTrail.tsx`, `dreamdmbar/dreamsurface.dreamdmbar.tsx` |
 | `src/engin/generated/dreamr.ts` | ts | 4 | 1 | `src/engin/generated/index.ts` | `app/dreamr/page.tsx`, `components/dreamr/dream.CloseFriendsSettings.tsx`, `components/dreamr/dream.panel.DreamRChannelPanel.tsx` |
 | `src/engin/generated/dreamsurfaces.ts` | ts | 15 | 1 | `src/engin/generated/index.ts` | `components/dreams/dream.connectorlayer.tsx`, `components/dreams/dream.DraggableDream.tsx`, `components/dreams/dream.featurelayer.tsx` |
-| `src/engin/generated/engins.ts` | ts | 276 | 1 | `src/engin/generated/index.ts` | `engins/autoopen/dream.AutoOpenGameEngin.tsx`, `engins/brandingengin/identity/logos.ts`, `engins/codeengin-ui/core/parser.ts` |
+| `src/engin/generated/engins.ts` | ts | 277 | 1 | `src/engin/generated/index.ts` | `engins/autoopen/dream.AutoOpenGameEngin.tsx`, `engins/brandingengin/identity/logos.ts`, `engins/codeengin-ui/core/parser.ts` |
 | `src/engin/generated/homedream.ts` | ts | 1 | 1 | `src/engin/generated/index.ts` | `app/homedream/page.tsx` |
 | `src/engin/generated/hooks.ts` | ts | 13 | 1 | `src/engin/generated/index.ts` | `hooks/use-spatial.ts`, `hooks/useAccount.ts`, `hooks/useAppIntentPressureSurface.ts` |
 | `src/engin/generated/osArchitectureMap.ts` | ts | 0 | 1 | `src/engin/generated/index.ts` | — |
@@ -2048,6 +2049,7 @@ graph LR
   f_engins_gameengin_webgpu_runtime_shell_ts["webgpu-runtime-shell.ts"]
   f_engins_gameengin_world_crdt_ts["world-crdt.ts"]
   f_engins_gameengin_xr_ts["xr.ts"]
+  f_engins_gameReadyIntegrity_ts["gameReadyIntegrity.ts"]
   f_engins_isosurfaceAssetPipeline_ts["isosurfaceAssetPipeline.ts"]
   f_engins_isosurfaceDualContouring_ts["isosurfaceDualContouring.ts"]
   f_engins_labengin_implicitSurface_ts["implicitSurface.ts"]
@@ -2971,6 +2973,7 @@ graph LR
   f_src_engin_generated_engins_ts --> f_engins_gameengin_webgpu_runtime_shell_ts
   f_src_engin_generated_engins_ts --> f_engins_gameengin_world_crdt_ts
   f_src_engin_generated_engins_ts --> f_engins_gameengin_xr_ts
+  f_src_engin_generated_engins_ts --> f_engins_gameReadyIntegrity_ts
   f_src_engin_generated_engins_ts --> f_engins_isosurfaceAssetPipeline_ts
   f_src_engin_generated_engins_ts --> f_engins_isosurfaceDualContouring_ts
   f_src_engin_generated_engins_ts --> f_engins_labengin_implicitSurface_ts
@@ -3930,9 +3933,9 @@ _File-level graph omitted: 329 files exceeds Mermaid render budget. See table ab
 
 </details>
 
-<details><summary>engins/ — 368 files</summary>
+<details><summary>engins/ — 369 files</summary>
 
-_File-level graph omitted: 368 files exceeds Mermaid render budget. See table above._
+_File-level graph omitted: 369 files exceeds Mermaid render budget. See table above._
 
 </details>
 
@@ -4117,7 +4120,6 @@ _File-level graph omitted: 368 files exceeds Mermaid render budget. See table ab
 | `COREUX.md` | doc |
 | `COREVISION.md` | doc |
 | `daydreams/Agents-MUST-READ-ARCHITECTURE.md` | doc |
-| `deadtrigger2.apk` | file |
 | `deepseek_json_20260701_3ac1d7.json` | config |
 | `docs/ACTION_AUDIT.md` | doc |
 | `docs/ACTIVITY_FIRST_PROTOCOL.md` | doc |

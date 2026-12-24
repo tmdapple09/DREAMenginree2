@@ -1,6 +1,6 @@
 import type { JsonObject } from '@/engine/engin-runtime/EnginBaseState';
 import type { IntrinsicAssetScanReport } from '@/engins/contentengin/scan/intrinsicAssetScanner';
-import { verifyGameReadyCertificate } from '@/lib/gameReadyIntegrity';
+import { verifyGameReadyCertificate } from '@/engins/gameReadyIntegrity';
 import type { GameReadyAssetCertificate } from '@/types/gameReadyAsset';
 import type { MeshBuffers } from './core';
 import type { RenderEnginFrameStats } from './webgpu';

@@ -1,5 +1,5 @@
 import type { Mesh, Vec3 } from '@/engins/isosurfaceDualContouring';
-import { computeIndexedGeometryDigest, digestObject } from '@/lib/gameReadyIntegrity';
+import { computeIndexedGeometryDigest, digestObject } from '@/engins/gameReadyIntegrity';
 import type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
 export type { GameReadyAssetCertificate, GameReadyRepairId } from '@/types/gameReadyAsset';
 

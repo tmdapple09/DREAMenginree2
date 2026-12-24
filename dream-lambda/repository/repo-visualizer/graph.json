@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:20:18.862Z",
+  "generatedAt": "2026-12-24T22:30:52.684Z",
   "root": ".",
   "nodes": [
     {
@@ -10,6 +10,75 @@
       "parent": null,
       "loc": null,
       "isOrphan": false
+    },
+    {
+      "id": "folder:engins",
+      "label": "engins",
+      "type": "folder",
+      "path": "engins",
+      "parent": "folder:.",
+      "loc": null,
+      "isOrphan": false
+    },
+    {
+      "id": "function:engins/gameReadyIntegrity.ts#digestObject",
+      "label": "digestObject",
+      "type": "function",
+      "path": "engins/gameReadyIntegrity.ts",
+      "parent": "file:engins/gameReadyIntegrity.ts",
+      "loc": 4,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "function:engins/gameReadyIntegrity.ts#sha256Hex",
+      "label": "sha256Hex",
+      "type": "function",
+      "path": "engins/gameReadyIntegrity.ts",
+      "parent": "file:engins/gameReadyIntegrity.ts",
+      "loc": 8,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "function:engins/gameReadyIntegrity.ts#computeIndexedGeometryDigest",
+      "label": "computeIndexedGeometryDigest",
+      "type": "function",
+      "path": "engins/gameReadyIntegrity.ts",
+      "parent": "file:engins/gameReadyIntegrity.ts",
+      "loc": 12,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "function:engins/gameReadyIntegrity.ts#verifyGameReadyCertificate",
+      "label": "verifyGameReadyCertificate",
+      "type": "function",
+      "path": "engins/gameReadyIntegrity.ts",
+      "parent": "file:engins/gameReadyIntegrity.ts",
+      "loc": 16,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "function:engins/gameReadyIntegrity.ts#verifySha256Integrity",
+      "label": "verifySha256Integrity",
+      "type": "function",
+      "path": "engins/gameReadyIntegrity.ts",
+      "parent": "file:engins/gameReadyIntegrity.ts",
+      "loc": 21,
+      "isOrphan": false,
+      "exported": true
+    },
+    {
+      "id": "file:engins/gameReadyIntegrity.ts",
+      "label": "gameReadyIntegrity.ts",
+      "type": "ts",
+      "path": "engins/gameReadyIntegrity.ts",
+      "parent": "folder:engins",
+      "loc": null,
+      "isOrphan": false,
+      "tags": []
     },
     {
       "id": "folder:.ci",
@@ -25846,16 +25915,6 @@
       ]
     },
     {
-      "id": "file:deadtrigger2.apk",
-      "label": "deadtrigger2.apk",
-      "type": "file",
-      "path": "deadtrigger2.apk",
-      "parent": "folder:.",
-      "loc": null,
-      "isOrphan": true,
-      "tags": []
-    },
-    {
       "id": "file:deepseek_json_20260701_3ac1d7.json",
       "label": "deepseek_json_20260701_3ac1d7.json",
       "type": "config",
@@ -47387,15 +47446,6 @@
       "loc": null,
       "isOrphan": false,
       "tags": []
-    },
-    {
-      "id": "folder:engins",
-      "label": "engins",
-      "type": "folder",
-      "path": "engins",
-      "parent": "folder:.",
-      "loc": null,
-      "isOrphan": false
     },
     {
       "id": "file:engins/Agents-MUST-READ-ARCHITECTURE.md",
@@ -83028,6 +83078,16 @@
   ],
   "edges": [
     {
+      "source": "file:engins/gameReadyIntegrity.ts",
+      "target": "file:engins/isosurfaceDualContouring.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/gameReadyIntegrity.ts",
+      "target": "file:types/gameReadyAsset.ts",
+      "kind": "import"
+    },
+    {
       "source": "file:app/(internal)/idari-console/page.tsx",
       "target": "file:components/dream.panel.ChildSafetyPanel.tsx",
       "kind": "import"
@@ -102309,6 +102369,11 @@
     },
     {
       "source": "file:engins/contentengin/pipeline/exportGlb.ts",
+      "target": "file:engins/gameReadyIntegrity.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/contentengin/pipeline/exportGlb.ts",
       "target": "file:engins/isosurfaceDualContouring.ts",
       "kind": "import"
     },
@@ -102340,6 +102405,11 @@
     {
       "source": "file:engins/contentengin/pipeline/generateLods.ts",
       "target": "file:engins/contentengin/assetTypes.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/contentengin/pipeline/validate.ts",
+      "target": "file:engins/gameReadyIntegrity.ts",
       "kind": "import"
     },
     {
@@ -102435,6 +102505,11 @@
     {
       "source": "file:engins/contentengin/scan/intrinsicAssetScanner.ts",
       "target": "file:engins/isosurfaceDualContouring.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/contentengin/scan/intrinsicAssetScanner.ts",
+      "target": "file:engins/gameReadyIntegrity.ts",
       "kind": "import"
     },
     {
@@ -103240,6 +103315,11 @@
     {
       "source": "file:engins/gameengin/assets/BundleCache.ts",
       "target": "file:engins/gameengin/assets/BundleManifest.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/gameengin/assets/BundleManifest.ts",
+      "target": "file:engins/gameReadyIntegrity.ts",
       "kind": "import"
     },
     {
@@ -104204,6 +104284,11 @@
     },
     {
       "source": "file:engins/renderengin/assets.ts",
+      "target": "file:engins/gameReadyIntegrity.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/renderengin/assets.ts",
       "target": "file:types/gameReadyAsset.ts",
       "kind": "import"
     },
@@ -104240,6 +104325,11 @@
     {
       "source": "file:engins/renderengin/diagnostics.ts",
       "target": "file:engins/contentengin/scan/intrinsicAssetScanner.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:engins/renderengin/diagnostics.ts",
+      "target": "file:engins/gameReadyIntegrity.ts",
       "kind": "import"
     },
     {
@@ -106195,6 +106285,11 @@
     {
       "source": "file:src/engin/generated/engins.ts",
       "target": "file:engins/gameengin/xr.ts",
+      "kind": "import"
+    },
+    {
+      "source": "file:src/engin/generated/engins.ts",
+      "target": "file:engins/gameReadyIntegrity.ts",
       "kind": "import"
     },
     {
@@ -119408,6 +119503,11 @@
       "kind": "call"
     },
     {
+      "source": "file:engins/contentengin/pipeline/exportGlb.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#verifyGameReadyCertificate",
+      "kind": "call"
+    },
+    {
       "source": "file:engins/contentengin/pipeline/generateCollision.ts",
       "target": "function:engins/contentengin/builders/primitiveBuilder.ts#flattenParts",
       "kind": "call"
@@ -119420,6 +119520,11 @@
     {
       "source": "file:engins/contentengin/pipeline/validate.ts",
       "target": "function:engins/contentengin/pipeline/exportGlb.ts#inspectGlb",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/contentengin/pipeline/validate.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#verifyGameReadyCertificate",
       "kind": "call"
     },
     {
@@ -119455,6 +119560,16 @@
     {
       "source": "file:engins/contentengin/scan/gameReadyMeshBuilder.ts",
       "target": "function:engins/contentengin/scan/intrinsicAssetScanner.ts#compareAssetSimilarity",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/contentengin/scan/intrinsicAssetScanner.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#digestObject",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/contentengin/scan/intrinsicAssetScanner.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#computeIndexedGeometryDigest",
       "kind": "call"
     },
     {
@@ -120183,6 +120298,21 @@
       "kind": "call"
     },
     {
+      "source": "file:engins/gameengin/assets/BundleManifest.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#verifyGameReadyCertificate",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/gameengin/assets/BundleManifest.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#verifySha256Integrity",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/gameengin/assets/BundleManifest.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#sha256Hex",
+      "kind": "call"
+    },
+    {
       "source": "file:engins/gameengin/backendNegotiator.ts",
       "target": "function:engins/gameengin/runtime/RuntimeQuality.ts#decideRuntimeQuality",
       "kind": "call"
@@ -120865,6 +120995,21 @@
     {
       "source": "file:engins/renderengin/assets.ts",
       "target": "function:engine/engin-runtime/EnginCapabilities.ts#authorizeDomainCapability",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/renderengin/assets.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#verifyGameReadyCertificate",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/renderengin/assets.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#computeIndexedGeometryDigest",
+      "kind": "call"
+    },
+    {
+      "source": "file:engins/renderengin/diagnostics.ts",
+      "target": "function:engins/gameReadyIntegrity.ts#verifyGameReadyCertificate",
       "kind": "call"
     },
     {

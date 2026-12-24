@@ -5,20 +5,20 @@ export const BUTTON_GROUPS = {
     { label: "Sign In",           href: "/signin" },
     { label: "Create Account",    href: "/signup" },
     { label: "Forgot Password",   href: "/forgot-password" },
-    { label: "Reset Password",    href: "/reset-password" },
+    { label: "Reset Password",    href: "/auth/reset-password" },
     { label: "Verify Email",      href: "/verify-email" },
     { label: "Sign Out",          href: "/api/auth/logout" },
   ],
 
   account: [
     { label: "Profile",             href: "/account/profile" },
-    { label: "Account Settings",    href: "/account/settings" },
+    { label: "Account Settings",    href: "/settings/account" },
     { label: "Security",            href: "/account/security" },
     { label: "Billing",             href: "/account/billing" },
     { label: "Subscriptions",       href: "/account/subscriptions" },
     { label: "Payment Methods",     href: "/account/payments" },
     { label: "Connected Accounts",  href: "/account/connections" },
-    { label: "Delete Account",      href: "/account/delete" },
+    { label: "Delete Account",      href: "/settings/account" },
   ],
 
   securityPrivacy: [
@@ -32,7 +32,7 @@ export const BUTTON_GROUPS = {
   ],
 
   support: [
-    { label: "Help Center",       href: "/help" },
+    { label: "Help Center",       href: "/settings/help" },
     { label: "Contact Support",   href: "/support/contact" },
     { label: "Submit a Ticket",   href: "/support/ticket" },
     { label: "Report a Bug",      href: "/support/bug" },
@@ -44,9 +44,9 @@ export const BUTTON_GROUPS = {
 
   product: [
     { label: "Dashboard",     href: "/dashboard" },
-    { label: "My Projects",   href: "/projects" },
+    { label: "My Projects",   href: "/engines/code/projects" },
     { label: "My Dreams",     href: "/dreams" },
-    { label: "Create New",    href: "/create" },
+    { label: "Create New",    href: "/daydream/create" },
     { label: "Templates",     href: "/templates" },
     { label: "Integrations",  href: "/integrations" },
     { label: "Notifications", href: "/notifications" },

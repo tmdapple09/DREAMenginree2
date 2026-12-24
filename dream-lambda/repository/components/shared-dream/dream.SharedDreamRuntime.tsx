@@ -22,7 +22,7 @@ const ENGIN_SLOTS = [
     key: "engin:game",
     label: "GameEngin",
     icon: "🎮",
-    route: "/app/daydream/games",
+    route: "/daydream/games",
   },
   {
     key: "engin:starmaker",
@@ -34,25 +34,25 @@ const ENGIN_SLOTS = [
     key: "engin:lab",
     label: "LabEngin",
     icon: "🧪",
-    route: "/app/daydream/lab",
+    route: "/daydream/lab",
   },
   {
     key: "engin:code",
     label: "CodeEngin",
     icon: "💻",
-    route: "/app/daydream/code",
+    route: "/daydream/code",
   },
   {
     key: "engin:brand",
     label: "BrandEngin",
     icon: "✦",
-    route: "/app/daydream/brand",
+    route: "/daydream/brand",
   },
   {
     key: "engin:content",
     label: "ContentEngin",
     icon: "📸",
-    route: "/app/daydream/create",
+    route: "/daydream/create",
   },
 ] as const;
 

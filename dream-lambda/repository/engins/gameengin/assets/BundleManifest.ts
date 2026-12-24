@@ -1,4 +1,4 @@
-import { sha256Hex, verifyGameReadyCertificate, verifySha256Integrity } from '@/lib/gameReadyIntegrity';
+import { sha256Hex, verifyGameReadyCertificate, verifySha256Integrity } from '@/engins/gameReadyIntegrity';
 import type { GameReadyAssetCertificate } from '@/types/gameReadyAsset';
 import type { RendererBackendId } from '../cartridge';
 

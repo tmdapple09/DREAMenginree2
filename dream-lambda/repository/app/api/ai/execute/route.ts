@@ -111,7 +111,7 @@ async function dispatchIntent(
 
     case 'POST_CREATE': {
       const prefill = typeof payload.body === 'string' ? payload.body : '';
-      return { executed: true, action_type: 'navigate', action_payload: { route: '/create', prefill } };
+      return { executed: true, action_type: 'navigate', action_payload: { route: '/daydream/create', prefill } };
     }
 
     case 'DIAG_SCHEMA_SNAPSHOT': {

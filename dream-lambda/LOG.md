@@ -2,6 +2,169 @@
 
 Newest run first.
 
+## Run 4 (2026-12-24 22:32 UTC)
+
+**How well it knows your code: 43%.** That is how often its first guess is right about which part of the app belongs in a place it was never shown. Its never-trained twin gets 18%. The right answer is in its first ten guesses 88% of the time (the twin: 71%).
+
+| | Before this run | After |
+| --- | --- | --- |
+| Does the whole app build? | No | Yes |
+| Things the app asks for that are not there | 77 | 61 |
+| Compile errors | 10 | 4 |
+| Size of the code (words and symbols) | 725,794 | 725,872 |
+| Rounds in its life | 114 | 115 |
+
+### What it wrote (12 changes in 12 files)
+
+Every change was compiled with everything that leans on it, then run and compared with how things worked before. The whole app was built after every round that changed something.
+
+- Wrote the missing file `engins/gameReadyIntegrity.ts` with `computeIndexedGeometryDigest`, `digestObject`, `sha256Hex`, `verifyGameReadyCertificate`, `verifySha256Integrity`. 6 files were asking for it.
+- `/projects` led nowhere. 1 file that sent people there now sends them to `/engines/code/projects`. It was 98% sure.
+- `/reset-password` led nowhere. 1 file that sent people there now sends them to `/auth/reset-password`. It was 98% sure.
+- `/account/settings` led nowhere. 1 file that sent people there now sends them to `/settings/account`. It was 97% sure.
+- `/app/daydream/code` led nowhere. 1 file that sent people there now sends them to `/daydream/code`. It was 96% sure.
+- `/app/daydream/create` led nowhere. 1 file that sent people there now sends them to `/daydream/create`. It was 91% sure.
+- `/app/daydream/brand` led nowhere. 1 file that sent people there now sends them to `/daydream/brand`. It was 90% sure.
+- `/app/daydream/lab` led nowhere. 1 file that sent people there now sends them to `/daydream/lab`. It was 89% sure.
+- `/account/delete` led nowhere. 1 file that sent people there now sends them to `/settings/account`. It was 86% sure.
+- `/app/daydream/games` led nowhere. 1 file that sent people there now sends them to `/daydream/games`. It was 84% sure.
+- `/help` led nowhere. 1 file that sent people there now sends them to `/settings/help`. It was 78% sure.
+- `/create` led nowhere. 4 files that sent people there now send them to `/daydream/create`. It was 69% sure.
+
+<details><summary>Every file it changed (12)</summary>
+
+- `app/api/ai/execute/route.ts`
+- `app/daydream/create/page.tsx`
+- `components/shared-dream/dream.SharedDreamRuntime.tsx`
+- `coresurfaces/home/buttons/button-groups.ts`
+- `daydreams/create/page.tsx`
+- `engins/contentengin/pipeline/exportGlb.ts`
+- `engins/contentengin/pipeline/validate.ts`
+- `engins/contentengin/scan/intrinsicAssetScanner.ts`
+- `engins/gameReadyIntegrity.ts`
+- `engins/gameengin/assets/BundleManifest.ts`
+- `engins/renderengin/assets.ts`
+- `engins/renderengin/diagnostics.ts`
+
+</details>
+
+Brought up to date in what was already built, so it matches the new code:
+
+- `Dreamengin.names.json`
+- `VISUAL-SCHEMATIC.md`
+- `build-memory/os-architecture-map.md`
+- `build-memory/registry.json`
+- `repo-visualizer/graph-stats.json`
+- `repo-visualizer/graph.json`
+- `src/engin/generated/engins.ts`
+- `src/engin/generated/osArchitectureMap.ts`
+
+### Still missing (61)
+
+The app sends people to these addresses, or asks these services for something, and nothing in the app fits well enough. They need something new from you.
+
+| Address | Closest thing in the app | How sure |
+| --- | --- | --- |
+| `/game` | `GameRemote` | 67% |
+| `/forgot-password` | `/auth/reset-password` | 67% |
+| `/dreams` | `/settings/dreams` | 61% |
+| `/api/profiles/search` | `/api/close-friends` | 59% |
+| `/account/profile` | `/edit-profiledream` | 56% |
+| `/account/security` | `/settings/security` | 55% |
+| `/api/analytics` | `/api/connectors/status` | 51% |
+| `/privacy` | `PrivacyPanel` | 50% |
+| `/account/data-delete` | `/engines/lab/data` | 40% |
+| `/account/data-export` | `/engines/lab/data` | 38% |
+| `/notifications` | `/settings/notifications` | 37% |
+| `/account/sessions` | `/settings/account` | 36% |
+| `/api/settings/controls` | `/api/settings/feed` | 35% |
+| `/signup` | `/daydream/create` | 30% |
+| `/status` | `CrossEnginStatusPanel` | 30% |
+| `/account/connections` | `/settings/account` | 27% |
+| `/api/widgets` | `/api/profile` | 27% |
+| `/account/2fa` | `/settings/account` | 26% |
+| `/account/subscriptions` | `/settings/account` | 25% |
+| `/account/payments` | `/settings/account` | 24% |
+| `/api/account/delete` | `/api/notifications` | 23% |
+| `/lab/*/edit` | `/edit-profiledream` | 22% |
+| `/account/billing` | `/settings/account` | 22% |
+| `/app/daydream/music` | `/daydream/games` | 18% |
+| `/daydream/analytics` | nothing fits | 15% |
+| `/engines/game` | nothing fits | 12% |
+| `/cookies` | nothing fits | 11% |
+| `/support/feature` | nothing fits | 11% |
+| `/developer/webhooks` | nothing fits | 11% |
+| `/legal` | nothing fits | 11% |
+| `/templates` | nothing fits | 11% |
+| `/accessibility` | nothing fits | 11% |
+| `/developer/api-keys` | nothing fits | 11% |
+| `/affiliates` | nothing fits | 10% |
+| `/blog` | nothing fits | 10% |
+| `/careers` | nothing fits | 10% |
+| `/compliance` | nothing fits | 10% |
+| `/dashboard` | nothing fits | 10% |
+| `/faq` | nothing fits | 10% |
+| `/licensing` | nothing fits | 10% |
+| `/newsletter` | nothing fits | 10% |
+| `/partners` | nothing fits | 10% |
+| `/disclaimer` | nothing fits | 10% |
+| `/support/bug` | nothing fits | 10% |
+| `/integrations` | nothing fits | 10% |
+| `/updates` | nothing fits | 10% |
+| `/press` | nothing fits | 10% |
+| `/developer/sandbox` | nothing fits | 10% |
+| `/support/contact` | nothing fits | 10% |
+| `/developer/logs` | nothing fits | 10% |
+| `/developer/diagnostics` | nothing fits | 10% |
+| `/signin` | nothing fits | 10% |
+| `/verify-email` | nothing fits | 10% |
+| `/support/ticket` | nothing fits | 10% |
+| `/developer/usage` | nothing fits | 10% |
+| `/community` | nothing fits | 10% |
+| `/terms` | nothing fits | 10% |
+| `/developer` | nothing fits | 9% |
+| `/social` | nothing fits | 9% |
+| `/acceptable-use` | nothing fits | 9% |
+| `/search` | nothing fits | 3% |
+
+### How it built itself
+
+Each round it writes code, practises on what the app is now, and looks for new neurons: ways through the app that point to the right part. New ones only stay if they make the whole network better at connections it never practised on.
+
+| Round | Changes kept | Tried | Whole app builds | First guess right | In its top ten | New neurons |
+| --- | --- | --- | --- | --- | --- | --- |
+| 115 | 12 | 13 | yes | 43% | 88% | “the file it is in → files that lean on those → files those lean on → the parts in there”; “the words around it → parts named with those words → files that use them → files those lean on → the parts in there” |
+
+It now has 9 ring neurons and 17 evidence neurons (2 of them it grew itself), 747 weights, and reads 9,605 parts of the app and 17,516 places where they lean on each other. It has taken 200 steps of `DREAM16Joint` in its life.
+
+How often each kind of change has worked, in its whole life (this decides what it tries first):
+
+- fix an address that led nowhere: kept 11 of 11
+- write something missing: kept 1 of 1
+
+Why it threw ideas away this run (it remembers them, so it does not try them again):
+
+- 1 time: the closest service does not take the same questions or give the same answers
+
+Good to know:
+
+- The network from before (114 rounds) could not be carried over whole, because this one is built differently. It is kept in `dream-lambda/memory/second-network/`, and this one still reads what it learned about the words in your code.
+
+<details><summary>Which parts of DREAM16_Joint run, and what a computer cannot do</summary>
+
+- DREAMLambda (the sixteen equations and how they are linked)
+- DREAMRewrite (Kernel, Better, seek, Phi, install, undo, advance)
+- DREAMFusion (share, sharedJoint, the plan that picks the cheaper of two equal ways)
+- DREAMMachine (the network's own state and all its next… equations)
+- DREAMJoint (gain, guided, grid, pick, winner)
+- DREAMBridge (feed, opticalScale, DREAM16Joint)
+- Not possible to run as written: `automatic`, `autoRun` and `DREAM` choose their own budget by a search that Lean proves exists but cannot carry out. `DREAM16Joint` is the same step with the budget given, and that is what runs.
+- `stationary` in equation 02 speaks about every possible variation. A computer reports it for chosen directions only.
+- Equation 16 (light) is worked out on a ring of 16 points. That is the only approximation; everything else is exact up to rounding.
+- Proven, and used here: nothing is installed unless it is `Better`, so by its own score the app can never get worse; and `undo` puts back exactly what was there. Not proven: that it finds every improvement, or that it gets better every single time.
+
+</details>
+
 ## Run 3 (2026-12-24 10:20 UTC)
 
 - **Rounds:** 64 (114 in its life so far)

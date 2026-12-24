@@ -1,15 +1,161 @@
 {
  "version": 4,
  "runs": 4,
- "rounds": 114,
- "refused": {},
- "jobs": {},
- "history": [],
- "made": [],
- "grown": [],
+ "rounds": 115,
+ "refused": {
+  "ask /api/profiles/search at /api/close-friends": "the closest service does not take the same questions or give the same answers",
+  "ask /api/analytics at /api/connectors/status": "the closest service does not take the same questions or give the same answers"
+ },
+ "jobs": {
+  "write": {
+   "tried": 1,
+   "kept": 1
+  },
+  "open": {
+   "tried": 11,
+   "kept": 11
+  }
+ },
+ "history": [
+  {
+   "round": 115,
+   "first": 0.4296,
+   "ten": 0.8827,
+   "bits": 3.265,
+   "kept": 12,
+   "grew": [
+    "the file it is in → files that lean on those → files those lean on → the parts in there",
+    "the words around it → parts named with those words → files that use them → files those lean on → the parts in there"
+   ],
+   "asked": 61,
+   "size": 725872
+  }
+ ],
+ "made": [
+  {
+   "round": 115,
+   "how": "write @/lib/gameReadyIntegrity",
+   "what": "Wrote the missing file `engins/gameReadyIntegrity.ts` with `computeIndexedGeometryDigest`, `digestObject`, `sha256Hex`, `verifyGameReadyCertificate`, `verifySha256Integrity`. 6 files were asking for it.",
+   "files": [
+    "engins/gameReadyIntegrity.ts",
+    "engins/contentengin/pipeline/exportGlb.ts",
+    "engins/contentengin/pipeline/validate.ts",
+    "engins/contentengin/scan/intrinsicAssetScanner.ts",
+    "engins/gameengin/assets/BundleManifest.ts",
+    "engins/renderengin/assets.ts",
+    "engins/renderengin/diagnostics.ts"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /projects at /engines/code/projects",
+   "what": "`/projects` led nowhere. 1 file that sent people there now sends them to `/engines/code/projects`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /reset-password at /auth/reset-password",
+   "what": "`/reset-password` led nowhere. 1 file that sent people there now sends them to `/auth/reset-password`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /account/settings at /settings/account",
+   "what": "`/account/settings` led nowhere. 1 file that sent people there now sends them to `/settings/account`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /app/daydream/code at /daydream/code",
+   "what": "`/app/daydream/code` led nowhere. 1 file that sent people there now sends them to `/daydream/code`.",
+   "files": [
+    "components/shared-dream/dream.SharedDreamRuntime.tsx"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /app/daydream/create at /daydream/create",
+   "what": "`/app/daydream/create` led nowhere. 1 file that sent people there now sends them to `/daydream/create`.",
+   "files": [
+    "components/shared-dream/dream.SharedDreamRuntime.tsx"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /app/daydream/brand at /daydream/brand",
+   "what": "`/app/daydream/brand` led nowhere. 1 file that sent people there now sends them to `/daydream/brand`.",
+   "files": [
+    "components/shared-dream/dream.SharedDreamRuntime.tsx"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /app/daydream/lab at /daydream/lab",
+   "what": "`/app/daydream/lab` led nowhere. 1 file that sent people there now sends them to `/daydream/lab`.",
+   "files": [
+    "components/shared-dream/dream.SharedDreamRuntime.tsx"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /account/delete at /settings/account",
+   "what": "`/account/delete` led nowhere. 1 file that sent people there now sends them to `/settings/account`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /app/daydream/games at /daydream/games",
+   "what": "`/app/daydream/games` led nowhere. 1 file that sent people there now sends them to `/daydream/games`.",
+   "files": [
+    "components/shared-dream/dream.SharedDreamRuntime.tsx"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /help at /settings/help",
+   "what": "`/help` led nowhere. 1 file that sent people there now sends them to `/settings/help`.",
+   "files": [
+    "coresurfaces/home/buttons/button-groups.ts"
+   ]
+  },
+  {
+   "round": 115,
+   "how": "open /create at /daydream/create",
+   "what": "`/create` led nowhere. 4 files that sent people there now send them to `/daydream/create`.",
+   "files": [
+    "app/api/ai/execute/route.ts",
+    "app/daydream/create/page.tsx",
+    "coresurfaces/home/buttons/button-groups.ts",
+    "daydreams/create/page.tsx"
+   ]
+  }
+ ],
+ "grown": [
+  [
+   "file",
+   "file leaned on by file",
+   "file leans on file",
+   "file holds part"
+  ],
+  [
+   "near",
+   "word names part",
+   "part used by file",
+   "file leans on file",
+   "file holds part"
+  ]
+ ],
  "neurons_refused": {},
  "known": {
-  "print": "a0605305b2d1d2f2",
+  "print": "8c777f4b67eb6648",
   "errors": [
    [
     "dreamr/social-feed.ts",
@@ -17,42 +163,6 @@
      "2322|Type '{ id: {}; source: SocialSource; title: string; link: string; image: string | null; author: {} | null; pubDate: string | null; isoDate: string | null; description: string | null; }[]' is not assignable to type 'SocialFeedItem[]'.   Type '{ id: {}; source: SocialSource; title: string; link: stri",
      "2352|Conversion of type '{ \"media:content\": any; } & { mediaContent: any; } & { \"media:thumbnail\": any; } & { mediaThumbnail: any; } & { description: any; } & { \"content:encoded\": any; } & { contentEncoded: any; } & Item' to type 'Record<string, unknown>' may be a mistake because neither type sufficientl",
      "2345|Argument of type 'unknown' is not assignable to parameter of type 'string | null | undefined'."
-    ]
-   ],
-   [
-    "engins/contentengin/pipeline/exportGlb.ts",
-    [
-     "2307|Cannot find module '@/lib/gameReadyIntegrity' or its corresponding type declarations."
-    ]
-   ],
-   [
-    "engins/contentengin/pipeline/validate.ts",
-    [
-     "2307|Cannot find module '@/lib/gameReadyIntegrity' or its corresponding type declarations."
-    ]
-   ],
-   [
-    "engins/contentengin/scan/intrinsicAssetScanner.ts",
-    [
-     "2307|Cannot find module '@/lib/gameReadyIntegrity' or its corresponding type declarations."
-    ]
-   ],
-   [
-    "engins/gameengin/assets/BundleManifest.ts",
-    [
-     "2307|Cannot find module '@/lib/gameReadyIntegrity' or its corresponding type declarations."
-    ]
-   ],
-   [
-    "engins/renderengin/assets.ts",
-    [
-     "2307|Cannot find module '@/lib/gameReadyIntegrity' or its corresponding type declarations."
-    ]
-   ],
-   [
-    "engins/renderengin/diagnostics.ts",
-    [
-     "2307|Cannot find module '@/lib/gameReadyIntegrity' or its corresponding type declarations."
     ]
    ],
    [
@@ -64,19 +174,16 @@
   ]
  },
  "built": {
-  "print": "a0605305b2d1d2f2",
-  "ok": false,
-  "why": [
-   "Error: Turbopack build failed with 6 errors:",
-   "Module not found: Can't resolve '@/lib/gameReadyIntegrity'"
-  ]
+  "print": "8c777f4b67eb6648",
+  "ok": true,
+  "why": []
  },
  "units": 9,
- "tick": 160,
+ "tick": 200,
  "size": 0.12,
  "plan": [
   "reverse",
   true
  ],
- "tick16": 160
+ "tick16": 200
 }
