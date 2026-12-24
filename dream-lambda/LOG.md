@@ -2,6 +2,34 @@
 
 Newest run first.
 
+## Run 2 (2026-12-24 07:36 UTC)
+
+- **Rounds:** 18 (50 in its life so far)
+- **Size:** 120 to 2152 neurons, 27,616,618 connections
+- **Skill:** 86% to 91% right on links it never trained on, with the rest of the address hidden
+- **The copy:** 2,307 files. 30 of 49 broken references connected: 0 new, 0 corrected, 0 undone this run
+
+How it built itself:
+
+- Round 33: grew new neurons, 150 neurons, 88%
+- Round 34: kept its shape and practised, 150 neurons, 88%
+- Round 35: grew new neurons, 187 neurons, 90%
+- Round 36: grew new neurons, 233 neurons, 91%
+- Round 37: grew new neurons, 291 neurons, 91%
+- Round 38: grew new neurons, 363 neurons, 91%
+- Round 39: grew new neurons, 453 neurons, 92%
+- Round 40: grew new neurons, 566 neurons, 92%
+- Round 41: took bigger learning steps, 566 neurons, 92%
+- Round 42: grew new neurons, 707 neurons, 92%
+- Round 43: grew new neurons, 883 neurons, 92%
+- Round 44: grew new neurons, 1103 neurons, 92%
+- Round 45: grew new neurons, 1378 neurons, 92%
+- Round 46: took bigger learning steps, 1378 neurons, 92%
+- Round 47: took bigger learning steps, 1378 neurons, 92%
+- Round 48: grew new neurons, 1722 neurons, 91%
+- Round 49: grew new neurons, 2152 neurons, 92%
+- Round 50: took bigger learning steps, 2152 neurons, 91%
+
 ## Run 1 (2026-12-24 06:49 UTC)
 
 - **Rounds:** 32 (32 in its life so far)
